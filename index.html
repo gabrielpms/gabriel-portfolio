@@ -216,6 +216,15 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .th small{position:relative;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
 .th strong{position:relative;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1}
 .t1{background:linear-gradient(135deg,var(--g0),var(--g2));color:var(--on)}.t2{background:var(--ink);color:var(--mint)}.t3{background:#DCE6DF;color:var(--pink)}
+.th.vid{color:#fff}
+.th.vid .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.it:hover .th.vid .vimg{transform:scale(1.05)}
+.th.vid::before{z-index:1}
+.th .vshade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,16,12,.55),rgba(8,16,12,0) 38%,rgba(8,16,12,0) 55%,rgba(8,16,12,.78))}
+.th.vid small,.th.vid strong{z-index:2}
+.th .vplay{position:absolute;z-index:2;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .5s var(--ease)}
+.th .vplay::after{content:"";position:absolute;top:50%;left:50%;margin:-8px 0 0 -5px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #0e1a14}
+.it:hover .th .vplay{transform:scale(1.1)}
 .th.bk{aspect-ratio:4/5;transition:transform 1s var(--ease);color:#fff}
 .it:hover .th.bk{transform:scale(1.045)}
 .bkic{position:absolute;inset:0;width:100%;height:100%}
@@ -1048,7 +1057,7 @@ const BKICON={
  strategy:`<svg class="bkic" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><circle cx="16" cy="108" r="46" fill="none" stroke="#BFF0D2" stroke-width="2.4" opacity=".4"/><circle cx="16" cy="108" r="5" fill="#BFF0D2" opacity=".7"/></svg>`
 };
 const cont=document.getElementById("cont"),tabs=[...document.querySelectorAll(".tabs button")];
-function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));cont.innerHTML=CONT[t].map(([c,s,title,kind,h,p,u,bk])=>`<a class="it" href="${u}" target="_blank" rel="noopener"><div class="th ${bk?"bk bk-"+bk:c}">${bk?BKICON[bk]+`<span class="bkfade"></span>`:""}<small>${esc(s)}</small><strong>${esc(title)}</strong></div><div class="bd"><span class="k">${esc(kind)}</span><h4>${esc(h)}</h4><p>${esc(p)}</p></div></a>`).join("")}
+function showTab(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));cont.innerHTML=CONT[t].map(([c,s,title,kind,h,p,u,bk])=>{const yt=t==="palestras"&&(u.match(/[?&]v=([\w-]{11})/)||[])[1];return `<a class="it" href="${u}" target="_blank" rel="noopener"><div class="th ${bk?"bk bk-"+bk:c}${yt?" vid":""}">${bk?BKICON[bk]+`<span class="bkfade"></span>`:""}${yt?`<img class="vimg" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="Frame da palestra ${esc(h)}" loading="lazy" onerror="this.parentNode.classList.remove('vid');this.remove()"><span class="vshade"></span><span class="vplay" aria-hidden="true"></span>`:""}<small>${esc(s)}</small><strong>${esc(title)}</strong></div><div class="bd"><span class="k">${esc(kind)}</span><h4>${esc(h)}</h4><p>${esc(p)}</p></div></a>`}).join("")}
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));showTab("livros");
 
 /* ===== reveals, table, counters ===== */
