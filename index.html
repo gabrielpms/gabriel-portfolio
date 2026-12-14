@@ -255,23 +255,19 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .mail{font-family:var(--mono);font-size:12.5px;color:var(--on3);margin-top:16px;user-select:all}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 26px 8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on3)}
 /* experience (green) */
-.xt{position:relative;margin-top:8px}
-.xrail{position:absolute;left:0;right:0;top:6px;height:1px;background:linear-gradient(90deg,var(--line2) 0,var(--mint2) 70%,transparent)}
-.xcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
-.xe{position:relative;padding:28px 0 0}
-.xd{position:absolute;left:0;top:1px;width:11px;height:11px;border-radius:50%;background:var(--g0);border:1px solid var(--mint2)}
-.xe.cur{padding:28px 20px 22px;margin:-6px -20px 0;border-radius:18px;background:rgba(191,240,210,.06);border:1px solid rgba(191,240,210,.28)}
-.xe.cur .xd{left:20px;top:7px;width:16px;height:16px;background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 6px rgba(191,240,210,.16)}
-.xy{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--on3);margin-top:6px}
-.xe h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.05;margin-top:10px;color:var(--on)}
-.xc{color:var(--on2);font-size:13px;margin-top:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.xe ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.xe li{position:relative;padding-left:16px}
-.xe li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;box-sizing:border-box}
+.xt{position:relative;margin-top:0;border-top:1px solid var(--line2)}
+.xe{display:grid;grid-template-columns:clamp(110px,15vw,190px) 1fr;column-gap:clamp(24px,4vw,64px);padding:clamp(32px,4vw,52px) 0;border-bottom:1px solid var(--line2)}
+.xy{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--mint);margin-top:.9em;white-space:nowrap}
+.xb{min-width:0}
+.xe h3{font-family:var(--sans);font-style:normal;font-weight:800;font-size:clamp(30px,3.6vw,48px);line-height:1.02;letter-spacing:-.04em;color:var(--on);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.xc{color:var(--on2);font-size:clamp(15px,1.3vw,17px);margin-top:12px;max-width:34em}
+.xe ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;max-width:640px}
+.xe li{position:relative;padding:14px 0 14px 18px;border-top:1px solid var(--line)}
+.xe li::before{content:"";position:absolute;left:0;top:calc(14px + .62em);width:7px;height:7px;border-radius:50%;box-sizing:border-box}
 .xe li.xin::before{background:var(--mint)}
 .xe li.xco::before{border:1px solid var(--mint2)}
-.xe li b{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.01em}
-.xe li span{display:block;font-size:12.5px;color:var(--on2);margin-top:2px}
+.xe li b{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:-.015em}
+.xe li span{display:block;font-size:13.5px;color:var(--on2);margin-top:2px}
 .nowb{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0A3223;background:var(--mint);padding:2px 7px;border-radius:999px}
 .xleg{display:flex;gap:20px;margin-top:28px;font-size:12px;color:var(--on2)}
 .xleg span{display:flex;align-items:center;gap:7px}
@@ -282,8 +278,10 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .xs b{display:block;font-weight:800;font-size:clamp(28px,3vw,36px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .xs span{display:block;color:var(--on2);font-size:12.5px;margin-top:6px}
 .xstats a{color:var(--mint);font-weight:600;font-size:13.5px}.xstats a:hover{text-decoration:underline}
-@media (max-width:900px){.xcols{grid-template-columns:1fr 1fr;row-gap:40px}.xrail{display:none}.xe{padding-top:0}.xd{display:none}.xe.cur{margin:0;padding:20px}.xy{margin-top:0}}
-@media (max-width:560px){.xcols{grid-template-columns:1fr}}
+#experiencia .ttl{text-align:left;margin-bottom:clamp(36px,4.4vw,56px)}
+#experiencia .ttl h2{font-size:clamp(40px,6.2vw,88px);line-height:.98;max-width:12em}
+#experiencia .ttl p{margin-left:0}
+@media (max-width:640px){.xe{grid-template-columns:1fr;row-gap:10px}.xy{margin-top:0}.xe ul{grid-template-columns:1fr}}
 .golink{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 18px;border-radius:999px;background:var(--on);color:var(--g0);font-weight:600;font-size:13.5px;transition:transform .4s var(--ease)}
 .golink:hover{transform:translateX(4px)}
 .soon{display:inline-block;margin-top:18px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on3)}
@@ -609,7 +607,7 @@ body.qlock{overflow:hidden}
 <section class="panel green" id="experiencia">
   <div class="in">
     <div class="ttl rv"><span class="eyebrow">02 · Experiência</span><span class="s">dezenove anos</span><h2>transformando complexidade em valor.</h2><p>Do desenho de telas à construção de organizações de design, em empresas de produto e consultorias.</p></div>
-    <div class="xt rv" id="tl"><div class="xrail" aria-hidden="true"></div><div class="xcols"><article class="xe"><i class="xd" aria-hidden="true"></i><span class="xy">2008 — 2015</span><h3>Fundamentos</h3><p class="xc">Designer · Arquitetura de informação</p><ul><li class="xin"><b>Wine.com.br</b><span>Designer</span></li><li class="xin"><b>Autoglass</b><span>Designer</span></li></ul></article><article class="xe"><i class="xd" aria-hidden="true"></i><span class="xy">2015 — 2019</span><h3>Design como estratégia</h3><p class="xc">Design lead · Staff · Specialist</p><ul><li class="xin"><b>SKY</b><span>Designer</span></li><li class="xco"><b>Handmade</b><span>Liderança de design</span></li></ul></article><article class="xe"><i class="xd" aria-hidden="true"></i><span class="xy">2019 — 2023</span><h3>Liderança de times</h3><p class="xc">Coordenação · Gestão</p><ul><li class="xco"><b>Thoughtworks</b><span>Liderança de design</span></li><li class="xco"><b>Avanade</b><span>Liderança de design</span></li></ul></article><article class="xe cur"><i class="xd" aria-hidden="true"></i><span class="xy">2023 — hoje</span><h3>Liderança estratégica</h3><p class="xc">Design Manager · Head of Design</p><ul><li class="xin"><b>Involves</b><span>Head of Product Design</span></li><li class="xin"><b>Flutter Brazil<em class="nowb">Agora</em></b><span>Design Manager</span></li></ul></article></div>
+    <div class="xt rv" id="tl"><article class="xe"><span class="xy">2008 — 2015</span><div class="xb"><h3>Fundamentos</h3><p class="xc">Designer · Arquitetura de informação</p><ul><li class="xin"><b>Wine.com.br</b><span>Designer</span></li><li class="xin"><b>Autoglass</b><span>Designer</span></li></ul></div></article><article class="xe"><span class="xy">2015 — 2019</span><div class="xb"><h3>Design como estratégia</h3><p class="xc">Design lead · Staff · Specialist</p><ul><li class="xin"><b>SKY</b><span>Designer</span></li><li class="xco"><b>Handmade</b><span>Liderança de design</span></li></ul></div></article><article class="xe"><span class="xy">2019 — 2023</span><div class="xb"><h3>Liderança de times</h3><p class="xc">Coordenação · Gestão</p><ul><li class="xco"><b>Thoughtworks</b><span>Liderança de design</span></li><li class="xco"><b>Avanade</b><span>Liderança de design</span></li></ul></div></article><article class="xe"><span class="xy">2023 — hoje</span><div class="xb"><h3>Liderança estratégica</h3><p class="xc">Design Manager · Head of Design</p><ul><li class="xin"><b>Involves</b><span>Head of Product Design</span></li><li class="xin"><b>Flutter Brazil<em class="nowb">Agora</em></b><span>Design Manager</span></li></ul></div></article>
       <div class="xleg"><span><i class="xin"></i>Produto in-house</span><span><i class="xco"></i>Consultoria</span></div></div>
     <div class="xstats rv"><div class="xs"><div><b>6</b><span>anos liderando times</span></div><div><b>50+</b><span>pessoas mentoradas</span></div><div><b>40+</b><span>iniciativas lideradas</span></div><div><b>10+</b><span>setores</span></div></div>
       <a href="https://www.linkedin.com/in/gabriel-pinheiro-maciel/" target="_blank" rel="noopener">Histórico completo no LinkedIn →</a></div>
