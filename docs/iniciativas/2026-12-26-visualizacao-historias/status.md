@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** pronta para publicar
+**Etapa atual:** publicada
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -8,8 +8,8 @@
 | Design | designer | concluída | Protótipo conferido; dois ajustes registrados na spec |
 | Back-end | backend | não se aplica | |
 | Front-end | frontend | concluída | |
-| Teste | qa | aprovada na rodada 2 | Duas ressalvas baixas; Safari não testado |
-| Publicação | product-manager | a fazer | Depende do ok do Gabriel |
+| Teste | qa | aprovada na rodada 3 | Duas ressalvas baixas; Safari não testado |
+| Publicação | product-manager | concluída | Aprovada pelo Gabriel em 2026-12-26 |
 
 ## Histórico
 

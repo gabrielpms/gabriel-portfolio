@@ -91,4 +91,4 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 
 Os estados das faturas, os gráficos e o resto das telas não mudam. A nota da abertura passa a citar os valores.
 
-- [ ] CA12: nenhuma imagem publicada mostra os valores originais, e os retoques não se percebem na ampliação.
+- [x] CA12: nenhuma imagem publicada mostra os valores originais, e os retoques não se percebem na ampliação.

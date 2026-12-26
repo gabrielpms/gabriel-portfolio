@@ -1,5 +1,27 @@
 # QA
 
+## Rodada 3, 2026-12-26: aprovado
+
+Escopo: só o que mudou desde a rodada 2, ou seja, valores fictícios em três telas e a nota da abertura. Nenhuma falha nova. As duas ressalvas baixas da rodada 2 continuam.
+
+| Item | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA12, valores | passou | "Faturas", "Limite" e "Bateu Ganhou" mostram exatamente os valores da tabela da spec. Nenhum valor original visível nas cinco telas. |
+| CA12, retoque | passou | Comparado com os originais, com ampliação de 2 a 3 vezes: fonte, peso, cor, alinhamento e fundo acompanham a tela, sem emenda nem resto do texto anterior. |
+| CA4 | passou | "Início" e "Menu" são idênticas às da rodada 2. Nas cinco, as diferenças para os originais se limitam aos valores e aos dados pessoais já tratados. 738x1448, sem metadados. |
+| Coerência | passou | Total menos uso é igual ao disponível; a fatura aberta é igual ao uso em "Limite"; as faturas sobem como na curva; Ouro é maior que Prata. |
+| Nota da abertura | passou | Texto novo em português e inglês. É a única diferença no código da página. |
+| Teste rápido | passou | 1440 e 390px, nos dois idiomas: sem erro da página, sem rolagem horizontal, nenhuma imagem quebrada; a ampliação abre, avança e fecha. |
+| Dados em textos | passou | Nenhum dado pessoal ou valor original nos arquivos de texto, no histórico de textos nem nas mensagens de commit da branch. |
+
+### Observação, não reprova
+
+O histórico do Git, que é público, ainda guarda as versões anteriores das imagens: as da rodada 2, com os valores originais, e as antigas, que já estavam na `main`. O site publicado não as mostra. Tirá-las exige reescrever o histórico, uma decisão do Gabriel.
+
+### Não testado
+
+Os mesmos itens da rodada 2, com destaque para a ampliação em um iPhone.
+
 ## Rodada 2, 2026-12-26: aprovado
 
 As duas falhas altas e as demais da rodada 1 foram corrigidas. Restam só duas ressalvas baixas. Retestado no Chromium.
