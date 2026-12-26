@@ -13,4 +13,4 @@
 
 ## Histórico
 
-- 2026-12-27: iniciativa especificada.
+- 2026-12-26: iniciativa especificada.
