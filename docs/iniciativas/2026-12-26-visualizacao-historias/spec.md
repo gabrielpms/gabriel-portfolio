@@ -33,7 +33,7 @@ Com a mudança, as telas conduzem a história: aparecem logo no início, legíve
 - Os textos dos capítulos são mantidos. Só legendas, rótulos e controles podem ser novos, em português e inglês.
 - Fonte das imagens: cinco capturas originais de 738x1600 fornecidas pelo Gabriel (início, faturas, limite, Bateu Ganhou, menu). Não entram no repositório, que é público.
 - As versões publicadas trocam dados pessoais por fictícios, com a mesma tipografia e cor da tela: nome no cartão e no menu, trecho do CPF e final do cartão em todas as telas. Nada mais do conteúdo das telas é alterado. A barra de status e a barra de navegação do Android podem ser recortadas.
-- Uma nota discreta informa: "Telas do app em 2025. Nome, CPF e cartão são fictícios."
+- Uma nota discreta informa: "Telas do app em 2025. Nome e cartão são fictícios; CPF oculto."
 
 ## Critérios de aceite
 
@@ -75,3 +75,9 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 
 - O botão de ampliar não pode cobrir conteúdo da tela: em M.01 ele tampa parte do rótulo "Menu". Colocar no canto da área de fundo, fora da tela.
 - Em M.02 e M.03, no desktop, a legenda fica longe do texto e sobra um vazio no meio. Agrupar texto e legenda e centralizar na altura da tela.
+
+## Correções depois do QA, rodada 1
+
+- A tela ampliada nunca pode ficar menor do que na página. Largura definida pela janela (até 480px, sem passar de 738px do arquivo); quando a altura não couber, a tela rola na vertical dentro da ampliação, com fechar, anterior e próxima sempre visíveis.
+- As quatro imagens antigas desta história saem do site, porque mostravam dados pessoais.
+- A nota da abertura passa a dizer que o CPF está oculto, não que é fictício.

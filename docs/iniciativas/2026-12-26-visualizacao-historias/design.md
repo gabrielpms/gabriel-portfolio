@@ -72,7 +72,7 @@ Cinco arquivos `assets/img/santander-way-{inicio,fatura,limite,bateu-ganhou,menu
 | Rótulo e título | Menu | Menu |
 | Texto oculto dos links | Ampliar tela | Enlarge screen |
 | Legenda da abertura | Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu. | Já existe |
-| Nota da abertura | Telas do app em 2025. Nome, CPF e cartão são fictícios. | App screens from 2025. Name, tax ID and card number are fictitious. |
+| Nota da abertura | Telas do app em 2025. Nome e cartão são fictícios; CPF oculto. | App screens from 2025. Name and card number are fictitious; tax ID hidden. |
 | Legenda M.01 | Início e menu, ligados pela mesma barra de navegação. | Home and menu, connected by the same navigation bar. |
 | Legenda M.02 e ampliação | Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo. | Já existe |
 | Legenda M.03 e ampliação | Uso de crédito: limite total, disponível e a composição entre faturas e parcelas. | Já existe |
@@ -94,3 +94,7 @@ Cinco arquivos `assets/img/santander-way-{inicio,fatura,limite,bateu-ganhou,menu
 - Token `--tint` `#D5E5DA`: fundo de destaque sobre painel claro. O `--paper` não separa uma tela branca do fundo.
 - Token `--shot`: sombra esverdeada das telas.
 - Componentes `.mosaic`, `.mvt`, `.stage`, `.shot` e `.lb`.
+
+## Mudança depois do QA
+
+Na ampliação, a tela é dimensionada pela largura (até 480px) e rola na vertical quando não cabe. No celular e no tablet em pé, a legenda fica acima da imagem, para não se esconder abaixo da dobra.
