@@ -72,7 +72,7 @@ Cinco arquivos `assets/img/santander-way-{inicio,fatura,limite,bateu-ganhou,menu
 | Rótulo e título | Menu | Menu |
 | Texto oculto dos links | Ampliar tela | Enlarge screen |
 | Legenda da abertura | Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu. | Já existe |
-| Nota da abertura | Telas do app em 2025. Nome e cartão são fictícios; CPF oculto. | App screens from 2025. Name and card number are fictitious; tax ID hidden. |
+| Nota da abertura | Telas do app em 2025. Nome, cartão e valores são fictícios; CPF oculto. | App screens from 2025. Name, card number and amounts are fictitious; tax ID hidden. |
 | Legenda M.01 | Início e menu, ligados pela mesma barra de navegação. | Home and menu, connected by the same navigation bar. |
 | Legenda M.02 e ampliação | Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo. | Já existe |
 | Legenda M.03 e ampliação | Uso de crédito: limite total, disponível e a composição entre faturas e parcelas. | Já existe |

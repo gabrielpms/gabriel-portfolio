@@ -32,8 +32,8 @@ Com a mudança, as telas conduzem a história: aparecem logo no início, legíve
 
 - Os textos dos capítulos são mantidos. Só legendas, rótulos e controles podem ser novos, em português e inglês.
 - Fonte das imagens: cinco capturas originais de 738x1600 fornecidas pelo Gabriel (início, faturas, limite, Bateu Ganhou, menu). Não entram no repositório, que é público.
-- As versões publicadas trocam dados pessoais por fictícios, com a mesma tipografia e cor da tela: nome no cartão e no menu, trecho do CPF e final do cartão em todas as telas. Nada mais do conteúdo das telas é alterado. A barra de status e a barra de navegação do Android podem ser recortadas.
-- Uma nota discreta informa: "Telas do app em 2025. Nome e cartão são fictícios; CPF oculto."
+- As versões publicadas trocam dados pessoais e valores financeiros por fictícios, com a mesma tipografia e cor da tela: nome no cartão e no menu, trecho do CPF e final do cartão em todas as telas. Nada mais do conteúdo das telas é alterado. A barra de status e a barra de navegação do Android podem ser recortadas.
+- Uma nota discreta informa: "Telas do app em 2025. Nome, cartão e valores são fictícios; CPF oculto."
 
 ## Critérios de aceite
 
@@ -68,7 +68,6 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 - As imagens não são redesenhadas: as originais têm qualidade suficiente e são evidência real do trabalho.
 - Os resultados cortados no celular, já achados pelo QA em outras histórias, são corrigidos aqui só no Santander Way.
 - Desenvolvimento segue sem esperar o ok do protótipo, porque nada é publicado antes do ok do Gabriel no pull request.
-- Valores de limite e fatura ficam como na tela original, porque já estavam no site. O Gabriel pode pedir a troca.
 - O cabeçalho no celular passa a mostrar os dados do projeto em duas colunas, para a primeira tela aparecer mais cedo.
 
 ## Ajustes ao protótipo para o desenvolvimento
@@ -81,3 +80,15 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 - A tela ampliada nunca pode ficar menor do que na página. Largura definida pela janela (até 480px, sem passar de 738px do arquivo); quando a altura não couber, a tela rola na vertical dentro da ampliação, com fechar, anterior e próxima sempre visíveis.
 - As quatro imagens antigas desta história saem do site, substituídas pelas novas.
 - A nota da abertura passa a dizer que o CPF está oculto, não que é fictício.
+
+## Valores fictícios, a pedido do Gabriel
+
+| Tela | Valor publicado |
+| --- | --- |
+| Limite | total R$ 20.200,00; disponível R$ 20.020,00; faturas + compras recentes R$ 180,00; parcelas a vencer R$ 0,00 |
+| Faturas | Ago. R$ 150,00; Set. R$ 170,00; Out. R$ 180,00 |
+| Bateu Ganhou | Ouro R$ 2.000,00; Prata R$ 1.500,00 |
+
+Os estados das faturas, os gráficos e o resto das telas não mudam. A nota da abertura passa a citar os valores.
+
+- [ ] CA12: nenhuma imagem publicada mostra os valores originais, e os retoques não se percebem na ampliação.

@@ -17,6 +17,7 @@
 - 2026-12-26: imagens tratadas e protótipo prontos; desenvolvimento iniciado.
 - 2026-12-26: implementado em `cases/santander.html`; em teste. Incluída a tradução que faltava em "História 01 · Fintech".
 - 2026-12-26: QA reprovou a rodada 1 (duas falhas altas), corrigidas; aprovado na rodada 2.
+- 2026-12-26: Gabriel aprovou a publicação, com troca dos valores financeiros por fictícios.
 
 ## Próximas sugestões
 
