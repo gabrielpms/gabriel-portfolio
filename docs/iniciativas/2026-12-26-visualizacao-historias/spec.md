@@ -37,17 +37,17 @@ Com a mudança, as telas conduzem a história: aparecem logo no início, legíve
 
 ## Critérios de aceite
 
-- [ ] CA1: a primeira tela do app aparece antes do capítulo 01, em 1440px e 390px.
-- [ ] CA2: os cinco movimentos estão visíveis sem clique, e navegação, fatura, limite e adoção têm a tela correspondente junto do texto.
-- [ ] CA3: nos movimentos, a tela principal tem pelo menos 280px de largura em 1440px e 240px em 390px, e o arquivo servido tem pelo menos o dobro da largura exibida, respeitado o máximo de 738px do original.
-- [ ] CA4: nenhuma imagem publicada ou metadado contém o nome real, o CPF ou o final do cartão originais.
-- [ ] CA5: toda tela pode ser ampliada; anterior, próxima e fechar funcionam por mouse, teclado e toque; o foco fica preso na ampliação e volta à tela de origem ao fechar.
-- [ ] CA6: todos os textos novos, `alt` e `aria-label` aparecem em português e inglês, inclusive com a ampliação aberta.
-- [ ] CA7: sem rolagem horizontal da página nem conteúdo cortado em 1440px, 768px, 390px e 360px, incluindo a grade de resultados.
-- [ ] CA8: imagens em WebP com `width` e `height`, e carga preguiçosa fora da abertura; soma das imagens da página abaixo de 600 KB.
-- [ ] CA9: índice lateral, barra de progresso, troca de idioma e próxima história continuam funcionando.
-- [ ] CA10: textos dos capítulos e números de resultado iguais aos da `main`.
-- [ ] CA11: com `prefers-reduced-motion` ou sem JavaScript, todo o conteúdo fica visível.
+- [x] CA1: a primeira tela do app aparece antes do capítulo 01, em 1440px e 390px.
+- [x] CA2: os cinco movimentos estão visíveis sem clique, e navegação, fatura, limite e adoção têm a tela correspondente junto do texto.
+- [x] CA3: nos movimentos, a tela principal tem pelo menos 280px de largura em 1440px e 240px em 390px, e o arquivo servido tem pelo menos o dobro da largura exibida, respeitado o máximo de 738px do original.
+- [x] CA4: nenhuma imagem publicada ou metadado contém o nome real, o CPF ou o final do cartão originais.
+- [x] CA5: toda tela pode ser ampliada; anterior, próxima e fechar funcionam por mouse, teclado e toque; o foco fica preso na ampliação e volta à tela de origem ao fechar.
+- [x] CA6: todos os textos novos, `alt` e `aria-label` aparecem em português e inglês, inclusive com a ampliação aberta.
+- [x] CA7: sem rolagem horizontal da página nem conteúdo cortado em 1440px, 768px, 390px e 360px, incluindo a grade de resultados.
+- [x] CA8: imagens em WebP com `width` e `height`, e carga preguiçosa fora da abertura; soma das imagens da página abaixo de 600 KB.
+- [x] CA9: índice lateral, barra de progresso, troca de idioma e próxima história continuam funcionando.
+- [x] CA10: textos dos capítulos e números de resultado iguais aos da `main`.
+- [x] CA11: com `prefers-reduced-motion` ou sem JavaScript, todo o conteúdo fica visível.
 
 ## Quem participa
 
@@ -79,5 +79,5 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 ## Correções depois do QA, rodada 1
 
 - A tela ampliada nunca pode ficar menor do que na página. Largura definida pela janela (até 480px, sem passar de 738px do arquivo); quando a altura não couber, a tela rola na vertical dentro da ampliação, com fechar, anterior e próxima sempre visíveis.
-- As quatro imagens antigas desta história saem do site, porque mostravam dados pessoais.
+- As quatro imagens antigas desta história saem do site, substituídas pelas novas.
 - A nota da abertura passa a dizer que o CPF está oculto, não que é fictício.

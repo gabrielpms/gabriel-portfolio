@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** teste
+**Etapa atual:** pronta para publicar
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | Design | designer | concluída | Protótipo conferido; dois ajustes registrados na spec |
 | Back-end | backend | não se aplica | |
 | Front-end | frontend | concluída | |
-| Teste | qa | em andamento | |
+| Teste | qa | aprovada na rodada 2 | Duas ressalvas baixas; Safari não testado |
 | Publicação | product-manager | a fazer | Depende do ok do Gabriel |
 
 ## Histórico
@@ -16,3 +16,9 @@
 - 2026-12-26: iniciativa especificada; telas originais localizadas.
 - 2026-12-26: imagens tratadas e protótipo prontos; desenvolvimento iniciado.
 - 2026-12-26: implementado em `cases/santander.html`; em teste. Incluída a tradução que faltava em "História 01 · Fintech".
+- 2026-12-26: QA reprovou a rodada 1 (duas falhas altas), corrigidas; aprovado na rodada 2.
+
+## Próximas sugestões
+
+- Levar o padrão às demais histórias, começando pelas que têm capturas de celular.
+- Trocar "↑ MAU" e "↓ SAC" por números, se o Gabriel autorizar a publicação.

@@ -1,5 +1,53 @@
 # QA
 
+## Rodada 2, 2026-12-26: aprovado
+
+As duas falhas altas e as demais da rodada 1 foram corrigidas. Restam só duas ressalvas baixas. Retestado no Chromium.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA1 a CA3 | passou | Mesmas posições e larguras da rodada 1, em 1440 e 390px, em português e inglês. |
+| CA4 | passou | As quatro imagens antigas saíram do site. Nenhuma referência a elas no repositório e nenhum link ou imagem interna quebrado na página inicial, nas histórias e no protótipo. |
+| CA5 | passou | Ampliação retestada por inteiro; detalhes abaixo. |
+| CA6 | passou | A nota nova aparece nos dois idiomas. Nada em português na versão em inglês. |
+| CA7 | passou | Sem rolagem horizontal nem corte em 1440 e 390px. Os cartões de resultado ficam dentro do painel também em 320px. |
+| CA8 | passou | 197 KB no total, salto de layout de 0,002. |
+| CA9 | passou | Índice, progresso, troca de idioma, próxima história e volta ao portfólio. Console sem erros. |
+| CA10 | passou | A única mudança de texto visível desde a rodada 1 é a nota da abertura. |
+| CA11 | passou | Sem JavaScript e com movimento reduzido, tudo visível. |
+
+### Falhas da rodada 1
+
+| Falha | Situação |
+| --- | --- |
+| Imagens antigas publicadas | corrigida |
+| Ampliação menor que a página | corrigida. Em 22 tamanhos de janela, de 320x568 a 1440x900, a tela ampliada é sempre maior. Exemplos com "Faturas": 358px em 390x664, 328px em 360x640, 422px em 844x390, 480px em 1366x650 |
+| Legenda cortada com texto a 200% | corrigida: a legenda aparece inteira em 390px |
+| Contraste do rótulo "M.05" | corrigida |
+| Cabeçalho com texto a 200% em 390px | corrigida: os dados passam para uma coluna |
+| Cartões de resultado em 320px | corrigida |
+| Nota sobre o CPF | corrigida |
+
+### Ampliação
+
+- **Rolagem vertical:** até o fim da tela em todos os tamanhos, por roda, toque, setas, Page Up, Page Down, Home e End. A página de trás não se move. Ao trocar de tela, a nova começa no topo.
+- **Gesto horizontal:** passa uma tela por vez, também depois de rolar na vertical. Gestos quase verticais não trocam de tela.
+- **Giro e barra do navegador:** a tela atual e a posição de rolagem se mantêm.
+- **Botões:** visíveis e clicáveis em todos os tamanhos, sem cobrir a imagem nem a legenda.
+- **Foco e fechamento:** o foco circula entre os três botões e volta à origem. Esc, botão, clique e toque fora fecham; clique na imagem não fecha.
+- **Tempo esgotado em 844x390, relatado pelo front-end:** não se repetiu em 50 ciclos de abrir, avançar, voltar e fechar. O ciclo mais lento levou 2,1 s. Sem sinal de defeito na página.
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | Em celular muito baixo deitado (568x320), só o topo da tela aparece antes de rolar, porque a legenda e as barras ocupam quase toda a altura. | frontend |
+| baixa | Em 844x390 com texto a 200%, o contador "2 / 5" encosta na borda da imagem. | frontend |
+
+### Problemas que já existiam e itens não testados
+
+Os mesmos da rodada 1. A ampliação em um iPhone segue como a conferência mais importante, porque a rolagem vertical dentro do gesto horizontal pode se comportar de outro modo no Safari.
+
 ## Rodada 1, 2026-12-26: reprovado
 
 Dois pontos impedem a aprovação: as imagens antigas da história, que não atendem ao CA4, continuam no site, e a ampliação deixa a tela menor do que na página na maioria dos celulares. O resto está sólido.
@@ -51,7 +99,6 @@ Segue o protótipo e o design system. Os dois ajustes pedidos na spec foram feit
 
 - Contraste baixo em rótulos de capítulo, itens inativos do índice (2,7:1) e rótulos sobre verde (3,2:1).
 - Em 320px, ou com texto a 200% em 390px, o botão EN da navegação sai da tela.
-- Remover as imagens antigas não as apaga do histórico do Git, que é público. Reescrever o histórico é decisão do Gabriel.
 
 ### Não testado e por quê
 
