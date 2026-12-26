@@ -82,19 +82,10 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .meta em{font-style:normal;font-weight:600;font-size:14px}
 @media (max-width:900px){.chero .in{grid-template-columns:1fr}}
 
-/* artifact placeholders */
-.art{position:relative;border-radius:18px;border:1px dashed rgba(236,244,238,.28);background:repeating-linear-gradient(135deg,rgba(236,244,238,.03) 0 12px,transparent 12px 24px);display:grid;place-items:center;text-align:center;padding:24px;min-height:220px}
-.paper .art{border-color:rgba(14,26,20,.22);background:repeating-linear-gradient(135deg,rgba(14,26,20,.035) 0 12px,transparent 12px 24px)}
-.art .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid currentColor;opacity:.5}
-.art b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-.art span{display:block;font-family:var(--serif);font-style:italic;font-size:20px;margin-top:6px;opacity:.85}
-.phone{aspect-ratio:9/17;max-width:300px;width:100%;justify-self:end;border-radius:40px;border:1px solid var(--line2);background:rgba(0,0,0,.25);padding:12px;animation:rise 1.4s .3s both;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.phone .art{height:100%;border-radius:30px;min-height:0}
-@media (max-width:900px){.phone{justify-self:center;max-width:220px}}
-@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.ogrid{grid-template-columns:1fr}.o.big{min-height:0}.bet{padding:24px}.next{grid-template-columns:1fr}.mv summary{grid-template-columns:40px 1fr 28px}}
+@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.bet{padding:24px}.next{grid-template-columns:1fr}}
 
 /* doc layout */
-.doc .in{display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
+.doc .in{max-width:1288px;display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
 .toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px}
 .toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:13.5px;color:var(--pi3);border-top:1px solid var(--pline);transition:color .3s}
 .toc a:last-child{border-bottom:1px solid var(--pline)}
@@ -119,28 +110,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .bet .eyebrow{position:relative}
 .bet p{position:relative;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.18;margin-top:12px}
 .bet p em{color:var(--mint)}
-/* movements accordion */
-.mv{margin-top:30px;border-top:1px solid var(--pink)}
-.mv details{border-bottom:1px solid var(--pline)}
-.mv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 28px;gap:14px;align-items:center;padding:20px 0}
-.mv summary::-webkit-details-marker{display:none}
-.mv summary small{font-family:var(--mono);font-size:12px;color:var(--gd)}
-.mv summary h3{font-weight:700;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.025em}
-.mv summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--pline);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s,color .3s}
-.mv details[open] summary i{transform:rotate(45deg);background:var(--pink);color:var(--paper);border-color:var(--pink)}
-.phone.shot{padding:10px;aspect-ratio:auto;margin:0;overflow:hidden;max-width:280px}
-.phone.shot img{display:block;width:100%;height:auto;border-radius:30px;image-rendering:auto}
-.shotf{margin:0;display:flex;flex-direction:column;gap:10px}
-.shotf img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.shotf figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.mv .body.wide,.mv .body.one{grid-template-columns:1fr}
-.mv .body:not(.wide):not(.one) .shotf img{max-width:200px;justify-self:center;margin-inline:auto}
-.gallery{margin-top:30px;display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:end}
-@media (max-width:760px){.gallery{grid-template-columns:1fr}}
-.mv .body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 0 26px 62px}
-.mv .body p{color:var(--pi2);font-size:16px}
-.mv .body .art{min-height:160px;color:var(--pink)}
-@media (max-width:760px){.mv .body{grid-template-columns:1fr;padding-left:0}}
 /* role */
 .role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
 .role div{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 0 var(--pline)}
@@ -188,7 +157,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .achero .glow{position:absolute;left:50%;top:30%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(191,240,210,.26),transparent 65%);filter:blur(60px);z-index:0;pointer-events:none}
 .achero .ahshot{position:relative;z-index:1;border-radius:14px;overflow:hidden;box-shadow:0 50px 110px -36px rgba(0,0,0,.65)}
 .achero .ahshot img{display:block;width:100%;height:auto}
-.achero .ah-visual .phone{justify-self:unset;margin:0 auto}
 .achero .ah-meta{margin-top:clamp(2px,.4vw,5px);display:flex;flex-direction:column;align-items:center;gap:26px}
 .achero .ah-meta .meta{justify-content:center;gap:13px}
 .achero .ah-meta .meta span{padding:16px 22px;border-radius:22px}
@@ -199,15 +167,112 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 /* header sem imagem; imagens integradas ao conteúdo */
 .achero .in{gap:0}
 .achero .ah-meta{margin-top:clamp(36px,4.5vw,56px)}
-.cfig{margin:32px 0 0;display:flex;flex-direction:column;gap:12px}
-.cfig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cfig figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.cfig.phone1 img{max-width:269px;margin-inline:auto}.cfig.phone1 figcaption{text-align:center}
-.cphones{margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.cphones .cp{margin:0;display:flex;flex-direction:column;gap:8px}
-.cphones img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cphones figcaption{font-size:12px;color:var(--pi3);line-height:1.4}
-@media (max-width:760px){.cphones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== visualização de telas (padrão reaproveitável) ===== */
+:root{--tint:#D5E5DA;--shot:0 0 0 1px rgba(9,13,11,.1),0 40px 70px -34px rgba(6,30,20,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* abertura: recortes legíveis em volta da tela inteira */
+.open::after{content:"";position:absolute;z-index:0;inset:-10% 10%;background:radial-gradient(closest-side,rgba(21,101,63,.6),transparent);pointer-events:none}
+.open .in{max-width:1288px;padding-block:clamp(56px,6vw,88px)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);align-items:start}
+.tile{display:block;position:relative}
+.crop{display:block;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;aspect-ratio:var(--ar);transition:transform .8s var(--ease)}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
+.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px;font-size:14px;font-weight:600;color:var(--on2);transition:color .3s}
+.tile:hover .crop{transform:translateY(-4px)}.tile:hover .tl{color:var(--mint)}
+/* --ar = 738 / altura do recorte; --y = topo do recorte / (1448 - altura do recorte) */
+.t-inicio{grid-area:1/2/4/3;--ar:738/1448;--y:0%}
+.t-fatura{grid-area:1/1/2/2;--ar:738/650;--y:15%}
+.t-menu{grid-area:2/1/4/2;--ar:738/672;--y:50.9%}
+.t-limite{grid-area:1/3/3/4;--ar:738/748;--y:50%}
+.t-bateu-ganhou{grid-area:3/3/4/4;--ar:738/574;--y:64%}
+.t-fatura .tl,.t-limite .tl{padding-bottom:26px}
+.onote{display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px;font-size:13.5px;color:var(--on2)}
+@media (max-width:900px){
+  .open .in{padding-inline:0;padding-block:28px 30px}
+  .mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 0;scrollbar-width:none}
+  .mosaic::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+  .crop{aspect-ratio:738/1448}
+  .tile .tl{padding-bottom:18px}
+  .onote{margin:0 18px;flex-direction:column}
+}
+/* movimentos */
+.mvs{container-type:inline-size;margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(56px,7vw,104px)}
+.mvt{display:grid;gap:22px clamp(28px,4vw,56px)}
+.mvt small{font-family:var(--mono);font-size:12px;color:var(--gd)}
+.mvt h3{font-weight:800;font-size:clamp(27px,2.7vw,38px);line-height:1.06;letter-spacing:-.04em;margin-top:10px}
+.mvt header p{color:var(--pi2);font-size:17px;margin-top:16px;max-width:36em}
+.mvt .cap{font-size:14px;line-height:1.5;color:var(--pi2);max-width:34em}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,56px) 28px;border-radius:20px;overflow:clip}
+.s-green{background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
+.s-tint{background:var(--tint)}.s-ink{background:var(--grain),var(--ink)}
+/* .shot sem position: o botão .exp se ancora no canto do .stage, fora da tela */
+.shot{display:block;flex:none;width:min(320px,100%);border-radius:22px}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.shot:hover img{transform:translateY(-4px)}
+.exp{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--g0);box-shadow:0 0 0 1px rgba(14,26,20,.12),0 10px 24px -8px rgba(6,30,20,.5);transition:background .3s}
+.shot:hover .exp{background:var(--mint)}
+.full .shot+.shot{margin-top:72px}
+.full .shot:first-child .exp{right:auto;left:12px}
+.full .shot{width:min(320px,calc(50% - 20px))}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:1fr auto auto 1fr}
+.split header{grid-area:2/1}.split .cap{grid-area:3/1;border-top:1px solid var(--pline);padding-top:16px}.split .stage{grid-area:1/2/-1/3}
+.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.flip header,.flip .cap{grid-column:2}.flip .stage{grid-column:1}
+.inset{overflow:clip;background:var(--tint);border-radius:20px;padding:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) auto}
+.inset .stage{padding:0 60px 0 0;overflow:visible}.inset .stage .shot{width:320px}.inset .exp{right:0;bottom:0}
+.inset header p,.inset .cap{color:#3D4D44}.inset .cap{border-color:rgba(14,26,20,.16)}
+.text{grid-template-columns:1fr;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--on);border-radius:20px;padding:clamp(28px,5vw,64px)}
+.text small{color:var(--mint2)}
+.text h3{font-size:clamp(30px,4vw,54px);max-width:11em}
+.text header p{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);line-height:1.24;letter-spacing:0;color:var(--on);max-width:27em;margin-top:clamp(24px,3vw,40px)}
+.paper :focus-visible{outline-color:var(--gd)}.s-green :focus-visible,.s-ink :focus-visible{outline-color:var(--mint)}
+.shot:focus-visible{border-radius:22px}
+/* sem folga ao lado da tela, o botão vai para baixo dela */
+@container (max-width:839px){.stage{padding-bottom:72px}}
+@container (max-width:680px){
+  .split,.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .split header,.split .stage,.split .cap{grid-area:auto;grid-column:1}
+  .split .cap{border:0;padding:0}
+  .inset .stage{padding:8px 0 60px}
+  .inset .stage .shot{width:min(320px,100%)}
+}
+@container (max-width:560px){
+  .stage{padding:28px 28px 72px}
+  .full .stage{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:28px 24px 72px;scrollbar-width:none}
+  .full .stage::-webkit-scrollbar{display:none}
+  .full .shot{position:relative;width:min(280px,83%);scroll-snap-align:start}.full .shot+.shot{margin-top:0}
+  .full .shot .exp,.full .shot:first-child .exp{left:auto;right:0;bottom:-58px}
+}
+/* ampliação */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(7,14,11,.97);color:var(--on);overflow:hidden}
+.lb::backdrop{background:rgba(7,14,11,.9)}
+.lb[open]{animation:fade .35s var(--ease)}
+.lbt{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lbt::-webkit-scrollbar{display:none}
+.lbs{flex:0 0 100%;height:100%;margin:0;padding:32px 120px;display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(28px,4vw,64px);align-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.lbs img{grid-column:2;display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 64px);border-radius:24px;box-shadow:0 0 0 1px var(--line2)}
+.lbs figcaption{max-width:20em;font-size:16px;color:var(--on2)}
+.lbs b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;color:var(--on);margin-bottom:12px}
+.lbs span{display:block}
+.lbn{position:absolute;z-index:2;top:32px;left:36px;font-family:var(--mono);font-size:13px;color:var(--on2);line-height:44px}
+.lbb{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--on);background:rgba(20,40,31,.9);border:1px solid var(--line2);transition:background .3s,color .3s}
+.lbb:hover{background:var(--on);color:var(--g0)}
+.lbb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.lb .x{top:30px;right:36px}.lb .p{left:36px;top:calc(50% - 24px)}.lb .n{right:36px;top:calc(50% - 24px)}
+@media (max-width:900px){
+  .lbs{padding:68px 16px 20px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;justify-items:center}
+  .lbs img{grid-column:1;max-height:calc(100dvh - 68px - 132px);border-radius:18px}
+  .lbs figcaption{width:100%;max-width:none;height:96px;padding-inline:60px;text-align:center;font-size:14px;line-height:1.4}
+  .lbs b{font-size:24px;margin-bottom:4px}
+  .lbn{top:10px;left:20px}.lb .x{top:10px;right:14px}
+  .lb .p,.lb .n{top:auto;bottom:44px}.lb .p{left:14px}.lb .n{right:14px}
+}
+@media (max-width:900px) and (max-height:520px){.lbs{grid-template-columns:1fr 1fr;grid-template-rows:1fr;padding:12px 76px}.lbs img{max-height:calc(100dvh - 24px)}.lbs figcaption{height:auto;padding:0;text-align:left}}
+/* resultados: sem corte no celular */
+@media (max-width:560px){.ogrid{grid-template-columns:1fr}.o,.o.big,.o.s2{grid-column:1;padding:22px}.o.big{gap:28px}}
+/* cabeçalho no celular: dados em duas colunas, para a primeira tela chegar antes */
+@media (max-width:560px){.chero.achero .in{padding-bottom:40px}.achero .ah-meta{width:100%}.achero .ah-meta .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:0}.achero .ah-meta .meta span{padding:12px 14px;border-radius:14px;text-align:left}.achero .ah-meta .meta span:first-child{grid-column:1/-1}.achero .ah-meta .meta small{font-size:10px}.achero .ah-meta .meta em{font-size:15px}}
 </style>
 
 <nav class="fnav" aria-label="História"><a class="back" href="/" target="_top">← Portfólio</a><div class="navr"><div class="prog" aria-hidden="true"><span class="lbl" id="plbl">Complexidade</span><span class="bar"><i id="pbar"></i></span></div><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></nav>
@@ -218,6 +283,20 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
     <div class="ah-meta"><div class="meta"><span><small>Papel</small><em>Design Manager · Handmade</em></span><span><small>Duração</small><em>1 ano e meio</em></span><span><small>Time</small><em>13 pessoas</em></span><span><small>Escala</small><em>10 mi de usuários</em></span><span><small>Complexidade</small><em>Intermediária</em></span></div></div>
   </div>
 </header>
+
+<!-- abertura visual -->
+<section class="panel ink open" aria-label="Telas do app">
+  <div class="in">
+    <div class="mosaic">
+      <a class="tile t-inicio" href="/assets/img/santander-way-inicio.webp" data-shot="0"><span class="crop"><img src="/assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" decoding="async"></span><span class="tl">Início <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-fatura" href="/assets/img/santander-way-fatura.webp" data-shot="1"><span class="crop"><img src="/assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" decoding="async"></span><span class="tl">Faturas <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-limite" href="/assets/img/santander-way-limite.webp" data-shot="2"><span class="crop"><img src="/assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" decoding="async"></span><span class="tl">Limite <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-bateu-ganhou" href="/assets/img/santander-way-bateu-ganhou.webp" data-shot="3"><span class="crop"><img src="/assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" decoding="async"></span><span class="tl">Bateu Ganhou <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-menu" href="/assets/img/santander-way-menu.webp" data-shot="4"><span class="crop"><img src="/assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" decoding="async"></span><span class="tl">Menu <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+    </div>
+    <div class="onote"><p>Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu.</p><p>Telas do app em 2025. Nome, CPF e cartão são fictícios.</p></div>
+  </div>
+</section>
 
 <section class="panel paper doc">
   <div class="in">
@@ -237,16 +316,15 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
         <span class="eyebrow">03 · A aposta estratégica</span><span class="s">organizar antes</span><h2>de acelerar.</h2>
         <div class="bet rv"><span class="eyebrow">A aposta</span><p>Se a arquitetura e o sistema de design sustentassem o crescimento, cada nova feature deixaria de fragmentar o app e passaria a <em>somar valor ao todo.</em></p></div>
         <p class="t rv">Em vez de tratar cada frente como um projeto isolado, conduzimos as cinco como um sistema. <b>Pesquisa e experimentação vinham antes de qualquer caminho definido</b>, para não investir esforço em soluções que não resolveriam problemas reais.</p>
-        <figure class="cfig rv phone1"><img src="/assets/img/ec43912c61e6.webp" alt="Tela principal do app Santander Way" width="538" height="1084" loading="lazy" decoding="async"><figcaption>Tela principal do app Santander Way</figcaption></figure>
       </article>
       <article class="chap" id="movimentos" data-l="Movimentos">
         <span class="eyebrow">04 · Movimentos</span><span class="s">cinco frentes,</span><h2>um mesmo sistema.</h2>
-        <div class="mv rv">
-          <details open><summary><small>M.01</small><h3>Navegação e arquitetura do app</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>Reorganizar a estrutura de navegação para que o crescimento contínuo de features não comprometesse a clareza e a usabilidade do app.</p><figure class="shotf"><img src="/assets/img/d5e5817be647.webp" alt="Telas do Santander Way: início, faturas, limite, Bateu Ganhou e menu" loading="lazy" decoding="async"><figcaption>Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu.</figcaption></figure></div></details>
-          <details><summary><small>M.02</small><h3>Gestão de fatura</h3><i aria-hidden="true">+</i></summary><div class="body"><p>Tornar a visualização e a gestão da fatura mais compreensíveis, reduzindo a confusão sobre valores, parcelas e vencimentos e, com isso, o volume de ligações para a central de atendimento.</p><figure class="shotf"><img style="max-width:174px;margin-inline:auto" src="/assets/img/6c5a2edeadd8.webp" alt="Tela de acompanhamento de fatura" loading="lazy" decoding="async"><figcaption>Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.</figcaption></figure></div></details>
-          <details><summary><small>M.03</small><h3>Gestão de limite</h3><i aria-hidden="true">+</i></summary><div class="body"><p>Simplificar o entendimento e a gestão do limite disponível, dando transparência sobre como o limite é composto e aumentando a adoção da gestão de limite em tempo real.</p><figure class="shotf"><img style="max-width:173px;margin-inline:auto" src="/assets/img/3baaf141f46f.webp" alt="Tela de uso de crédito e limite disponível" loading="lazy" decoding="async"><figcaption>Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.</figcaption></figure></div></details>
-          <details><summary><small>M.04</small><h3>Adoção de novas features</h3><i aria-hidden="true">+</i></summary><div class="body one"><p>Garantir que as novas funcionalidades do Santander Way, o programa de metas Bateu Ganhou, a geração de cartões virtuais e o programa de benefícios Esfera, tivessem experiências de descoberta, ativação e uso que se convertessem em adoção real na base.</p></div></details>
-          <details><summary><small>M.05</small><h3>Design System entre squads</h3><i aria-hidden="true">+</i></summary><div class="body one"><p>Criar e manter uma célula de Design System capaz de garantir consistência visual, de componentes e de processos entre os três squads que atuavam simultaneamente no Santander Way.</p></div></details>
+        <div class="mvs">
+          <section class="mvt full rv"><header><small>M.01</small><h3>Navegação e arquitetura do app</h3><p>Reorganizar a estrutura de navegação para que o crescimento contínuo de features não comprometesse a clareza e a usabilidade do app.</p></header><div class="stage s-green"><a class="shot" href="/assets/img/santander-way-inicio.webp" data-shot="0"><img src="/assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a><a class="shot" href="/assets/img/santander-way-menu.webp" data-shot="4"><img src="/assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Início e menu, ligados pela mesma barra de navegação.</p></section>
+          <section class="mvt split rv"><header><small>M.02</small><h3>Gestão de fatura</h3><p>Tornar a visualização e a gestão da fatura mais compreensíveis, reduzindo a confusão sobre valores, parcelas e vencimentos e, com isso, o volume de ligações para a central de atendimento.</p></header><div class="stage s-tint"><a class="shot" href="/assets/img/santander-way-fatura.webp" data-shot="1"><img src="/assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.</p></section>
+          <section class="mvt split flip rv"><header><small>M.03</small><h3>Gestão de limite</h3><p>Simplificar o entendimento e a gestão do limite disponível, dando transparência sobre como o limite é composto e aumentando a adoção da gestão de limite em tempo real.</p></header><div class="stage s-ink"><a class="shot" href="/assets/img/santander-way-limite.webp" data-shot="2"><img src="/assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.</p></section>
+          <section class="mvt split inset rv"><header><small>M.04</small><h3>Adoção de novas features</h3><p>Garantir que as novas funcionalidades do Santander Way, o programa de metas Bateu Ganhou, a geração de cartões virtuais e o programa de benefícios Esfera, tivessem experiências de descoberta, ativação e uso que se convertessem em adoção real na base.</p></header><div class="stage"><a class="shot" href="/assets/img/santander-way-bateu-ganhou.webp" data-shot="3"><img src="/assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Bateu Ganhou: escolha da meta de gastos mensais.</p></section>
+          <section class="mvt text rv"><header><small>M.05</small><h3>Design System entre squads</h3><p>Criar e manter uma célula de Design System capaz de garantir consistência visual, de componentes e de processos entre os três squads que atuavam simultaneamente no Santander Way.</p></header></section>
         </div>
       </article>
       <article class="chap" id="papel" data-l="Meu papel">
@@ -289,6 +367,22 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 
 <a class="panel green nextp" href="/cases/banco-bv" target="_top" style="display:block"><div class="next"><div><span class="eyebrow">Próxima história</span><span class="s" style="margin-top:12px">Banco BV</span><h3>Da taxa de juros ao ecossistema.</h3></div><span class="go" aria-hidden="true">→</span></div></a>
 
+<!-- ampliação das telas -->
+<dialog class="lb" id="lb" aria-label="Telas do app ampliadas">
+  <p class="lbn"><span id="lbi">1</span> / 5</p>
+  <button type="button" class="lbb x" aria-label="Fechar">✕</button>
+  <div class="lbt">
+    <figure class="lbs"><img src="/assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Início</b><span>Tela principal do app Santander Way</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Faturas</b><span>Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Limite</b><span>Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Bateu Ganhou</b><span>Bateu Ganhou: escolha da meta de gastos mensais.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Menu</b><span>Menu: perfil, atendimento e lista de produtos.</span></figcaption></figure>
+  </div>
+  <button type="button" class="lbb p" aria-label="Tela anterior">←</button>
+  <button type="button" class="lbb n" aria-label="Próxima tela">→</button>
+  <p class="sr" aria-live="polite" id="lbl"></p>
+</dialog>
+
 <script>
 document.documentElement.classList.add("js");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -303,11 +397,37 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.fo
 </script>
 
 <script>
+/* ===== ampliação das telas ===== */
+(()=>{
+const lb=document.getElementById("lb");if(!lb||!lb.showModal)return; /* sem suporte: o link abre a imagem */
+const track=lb.querySelector(".lbt"),slides=[...lb.querySelectorAll(".lbs")],num=document.getElementById("lbi"),live=document.getElementById("lbl");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+let cur=0,from=null,lock=false,lt=0;
+function mark(i){cur=i;num.textContent=i+1;slides.forEach((s,k)=>s.inert=k!==i);live.textContent=slides[i].querySelector("b").textContent}
+function go(i,smooth){const n=slides.length,to=(i+n)%n,near=Math.abs(to-cur)===1;mark(to);lock=true;clearTimeout(lt);lt=setTimeout(()=>{lock=false;sync()},700);
+ track.scrollTo({left:slides[to].offsetLeft,behavior:smooth&&near&&!reduce.matches?"smooth":"instant"})}
+document.querySelectorAll("[data-shot]").forEach(a=>{a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();from=a;lb.showModal();document.documentElement.style.overflow="hidden";go(+a.dataset.shot,false);lb.querySelector(".x").focus()})});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.querySelector(".p").addEventListener("click",()=>go(cur-1,true));
+lb.querySelector(".n").addEventListener("click",()=>go(cur+1,true));
+lb.addEventListener("click",e=>{if(!e.target.closest("button,img,figcaption"))lb.close()});
+lb.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(cur+(e.key==="ArrowRight"?1:-1),true)}
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+function sync(){if(lock||!lb.open)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&slides[i])mark(i)}
+track.addEventListener("scroll",sync,{passive:true});
+addEventListener("resize",()=>{if(lb.open)go(cur,false)});
+lb.addEventListener("close",()=>{document.documentElement.style.overflow="";live.textContent="";if(from)from.focus({preventScroll:true})});
+})();
+</script>
+
+<script>
 /* ===== i18n (PT/EN) ===== */
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TITLE_PT=document.title;
-const EN={"História Santander Way":"Santander Way Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","cinco frentes de complexidade,":"five fronts of complexity,","um só valor.":"one single value.","é quanto os clientes que usam o app transacionam a mais que o restante da base.":"is how much more customers who use the app transact, compared with the rest of the base.","Papel":"Role","Duração":"Duration","1 ano e meio":"1.5 years","Time":"Team","13 pessoas":"13 people","Escala":"Scale","10 mi de usuários":"10M users","10 mi":"10M","Intermediária":"Medium","Tela principal do app Santander Way":"Santander Way app home screen","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","O que mudar":"What to change","A aposta":"The bet","Movimentos":"Movements","Meu papel":"My role","O valor gerado":"The value created","Valor gerado":"Value created","Aprendizados":"Learnings","01 · A complexidade":"01 · The complexity","crescer rápido":"growing fast","sem perder o produto.":"without losing the product.","Entre 2019 e 2020, o Santander Way recebeu uma sequência de novas funcionalidades. O app cresceu, mas cresceu sem ordem.":"Between 2019 and 2020, Santander Way received a steady stream of new features. The app grew, but it grew without order.","Chegaram o programa de metas":"Along came the rewards program",", a geração de pontos":", the points program",", os cartões virtuais, a fatura em tempo real e a gestão de limite. Cada uma fazia sentido sozinha. Juntas, fragmentavam a experiência de 10 milhões de pessoas: navegação confusa, dúvidas sobre fatura e limite, e novidades que eram lançadas mas não viravam uso.":", virtual cards, real-time billing and limit management. Each one made sense on its own. Together, they fragmented the experience of 10 million people: confusing navigation, questions about bills and limits, and new features that launched but never turned into real use.","de usuários no app":"users on the app","frentes de produto em paralelo":"product fronts running in parallel","squads trabalhando ao mesmo tempo":"squads working at the same time","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","falta de feature.":"a lack of features.","O app precisava de uma estrutura capaz de absorver crescimento sem perder clareza.":"The app needed a structure able to absorb growth without losing clarity.","Fatura e limite precisavam ser compreensíveis, para reduzir dúvidas e ligações para a central.":"Billing and limit needed to be understandable, to reduce questions and calls to the call center.","As novas features precisavam virar uso de verdade, e não só lançamento.":"New features needed to turn into real use, not just a launch.","Três squads precisavam entregar como se fossem um só produto.":"Three squads needed to ship as if they were a single product.","03 · A aposta estratégica":"03 · The strategic bet","organizar antes":"organizing before","de acelerar.":"accelerating.","Se a arquitetura e o sistema de design sustentassem o crescimento, cada nova feature deixaria de fragmentar o app e passaria a":"If the architecture and design system could support growth, each new feature would stop fragmenting the app and start to","somar valor ao todo.":"add value to the whole.","Em vez de tratar cada frente como um projeto isolado, conduzimos as cinco como um sistema.":"Instead of treating each front as an isolated project, we ran all five as a single system.","Pesquisa e experimentação vinham antes de qualquer caminho definido":"Research and experimentation came before any direction was set",", para não investir esforço em soluções que não resolveriam problemas reais.":", so we wouldn't invest effort in solutions that wouldn't solve real problems.","04 · Movimentos":"04 · Movements","cinco frentes,":"five fronts,","um mesmo sistema.":"one single system.","Navegação e arquitetura do app":"Navigation and app architecture","Reorganizar a estrutura de navegação para que o crescimento contínuo de features não comprometesse a clareza e a usabilidade do app.":"Reorganize the navigation structure so continuous feature growth wouldn't compromise the app's clarity and usability.","Telas do Santander Way: início, faturas, limite, Bateu Ganhou e menu":"Santander Way screens: home, bills, limit, Bateu Ganhou and menu","Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu.":"Main screens after the restructuring: home, bills, limit, Bateu Ganhou and menu.","Gestão de fatura":"Billing management","Tornar a visualização e a gestão da fatura mais compreensíveis, reduzindo a confusão sobre valores, parcelas e vencimentos e, com isso, o volume de ligações para a central de atendimento.":"Make viewing and managing the bill easier to understand, reducing confusion about amounts, installments and due dates and, with it, the volume of calls to the call center.","Tela de acompanhamento de fatura":"Bill-tracking screen","Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.":"Bill tracking: overdue, closed and open bills on a single timeline.","Gestão de limite":"Limit management","Simplificar o entendimento e a gestão do limite disponível, dando transparência sobre como o limite é composto e aumentando a adoção da gestão de limite em tempo real.":"Simplify understanding and managing the available limit, giving transparency into how the limit is made up and increasing adoption of real-time limit management.","Tela de uso de crédito e limite disponível":"Credit use and available limit screen","Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.":"Credit use: total limit, available limit and the breakdown between bills and installments.","Adoção de novas features":"Adoption of new features","Garantir que as novas funcionalidades do Santander Way, o programa de metas Bateu Ganhou, a geração de cartões virtuais e o programa de benefícios Esfera, tivessem experiências de descoberta, ativação e uso que se convertessem em adoção real na base.":"Make sure Santander Way's new features — the Bateu Ganhou rewards program, virtual card issuance and the Esfera benefits program — had discovery, activation and usage experiences that converted into real adoption across the base.","Design System entre squads":"Design System across squads","Criar e manter uma célula de Design System capaz de garantir consistência visual, de componentes e de processos entre os três squads que atuavam simultaneamente no Santander Way.":"Create and maintain a Design System team able to ensure visual, component and process consistency across the three squads working on Santander Way at the same time.","05 · Meu papel":"05 · My role","liderança com":"leadership with","a mão no produto.":"hands on the product.","Coordenei 13 designers, do júnior ao sênior, junto com um PM sênior, em frentes que avançavam ao mesmo tempo.":"I coordinated 13 designers, from junior to senior, alongside a senior PM, across fronts moving forward at the same time.","Estratégia":"Strategy","Conduzir as cinco frentes como um sistema":"Run the five fronts as one system","Priorizar, conectar dependências e manter o objetivo de negócio no centro de cada decisão.":"Prioritize, connect dependencies, and keep the business goal at the center of every decision.","Estrutura":"Structure","Criar a célula de Design System":"Create the Design System team","A espinha dorsal que deu autonomia aos designers sem perder consistência.":"The backbone that gave designers autonomy without losing consistency.","Liderar 13 designers em 4 frentes":"Lead 13 designers across 4 fronts","Prototipação, design system, design ops e growth, com rituais de alinhamento entre squads.":"Prototyping, design system, design ops and growth, with alignment rituals across squads.","Junto do discovery ao protótipo":"Alongside the team from discovery to prototype","Pesquisa, experimentação e revisão de fluxos e telas com o time.":"Research, experimentation and review of flows and screens with the team.","06 · O valor gerado":"06 · The value created","para o cliente":"for the client","e para o negócio.":"and for the business.","Resultado principal":"Main result","de transações dos clientes que usam o Santander Way, frente ao restante da base.":"more transactions from customers who use Santander Way, compared with the rest of the base.","Adoção":"Adoption","Milhões":"Millions","de cartões virtuais criados":"virtual cards created","Engajamento":"Engagement","acessos ao programa de benefícios Esfera":"visits to the Esfera benefits program","Uso":"Usage","mais usuários ativos por mês":"more monthly active users","Custo":"Cost","menos ligações para a central":"fewer calls to the call center","três squads, um produto consistente":"three squads, one consistent product","O resultado mais importante foi estrutural: o app saiu de um crescimento desordenado para uma plataforma com arquitetura clara, capaz de continuar evoluindo sem repetir os problemas que originaram o projeto.":"The most important result was structural: the app went from disordered growth to a platform with clear architecture, able to keep evolving without repeating the problems that started the project.","07 · Aprendizados":"07 · Learnings","“O sucesso não veio só da qualidade de cada solução, mas de":"“Success didn't come only from the quality of each solution, but from","manter o todo coeso.":"keeping the whole cohesive.","Liderar o Santander Way foi um exercício de gestão de complexidade. Não havia uma frente para resolver, mas cinco, com times diferentes, dependências cruzadas e um produto em produção. Qualquer decisão em uma frente impactava as outras.":"Leading Santander Way was an exercise in managing complexity. There wasn't one front to solve, but five, with different teams, crossed dependencies and a live product. Any decision on one front affected the others.","Esse é o tipo de resultado que só acontece quando experiência e negócio andam juntos, e quando a liderança sustenta ambição e consistência ao longo do tempo.":"This is the kind of result that only happens when experience and business move together, and when leadership sustains ambition and consistency over time.","Próxima história":"Next story","Da taxa de juros ao ecossistema.":"From interest rates to an ecosystem."};
+const EN={"História 01 · Fintech":"Story 01 · Fintech","História":"Story","Idioma":"Language","História Santander Way":"Santander Way Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","cinco frentes de complexidade,":"five fronts of complexity,","um só valor.":"one single value.","é quanto os clientes que usam o app transacionam a mais que o restante da base.":"is how much more customers who use the app transact, compared with the rest of the base.","Papel":"Role","Duração":"Duration","1 ano e meio":"1.5 years","Time":"Team","13 pessoas":"13 people","Escala":"Scale","10 mi de usuários":"10M users","10 mi":"10M","Intermediária":"Medium","Tela principal do app Santander Way":"Santander Way app home screen","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","O que mudar":"What to change","A aposta":"The bet","Movimentos":"Movements","Meu papel":"My role","O valor gerado":"The value created","Valor gerado":"Value created","Aprendizados":"Learnings","01 · A complexidade":"01 · The complexity","crescer rápido":"growing fast","sem perder o produto.":"without losing the product.","Entre 2019 e 2020, o Santander Way recebeu uma sequência de novas funcionalidades. O app cresceu, mas cresceu sem ordem.":"Between 2019 and 2020, Santander Way received a steady stream of new features. The app grew, but it grew without order.","Chegaram o programa de metas":"Along came the rewards program",", a geração de pontos":", the points program",", os cartões virtuais, a fatura em tempo real e a gestão de limite. Cada uma fazia sentido sozinha. Juntas, fragmentavam a experiência de 10 milhões de pessoas: navegação confusa, dúvidas sobre fatura e limite, e novidades que eram lançadas mas não viravam uso.":", virtual cards, real-time billing and limit management. Each one made sense on its own. Together, they fragmented the experience of 10 million people: confusing navigation, questions about bills and limits, and new features that launched but never turned into real use.","de usuários no app":"users on the app","frentes de produto em paralelo":"product fronts running in parallel","squads trabalhando ao mesmo tempo":"squads working at the same time","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","falta de feature.":"a lack of features.","O app precisava de uma estrutura capaz de absorver crescimento sem perder clareza.":"The app needed a structure able to absorb growth without losing clarity.","Fatura e limite precisavam ser compreensíveis, para reduzir dúvidas e ligações para a central.":"Billing and limit needed to be understandable, to reduce questions and calls to the call center.","As novas features precisavam virar uso de verdade, e não só lançamento.":"New features needed to turn into real use, not just a launch.","Três squads precisavam entregar como se fossem um só produto.":"Three squads needed to ship as if they were a single product.","03 · A aposta estratégica":"03 · The strategic bet","organizar antes":"organizing before","de acelerar.":"accelerating.","Se a arquitetura e o sistema de design sustentassem o crescimento, cada nova feature deixaria de fragmentar o app e passaria a":"If the architecture and design system could support growth, each new feature would stop fragmenting the app and start to","somar valor ao todo.":"add value to the whole.","Em vez de tratar cada frente como um projeto isolado, conduzimos as cinco como um sistema.":"Instead of treating each front as an isolated project, we ran all five as a single system.","Pesquisa e experimentação vinham antes de qualquer caminho definido":"Research and experimentation came before any direction was set",", para não investir esforço em soluções que não resolveriam problemas reais.":", so we wouldn't invest effort in solutions that wouldn't solve real problems.","04 · Movimentos":"04 · Movements","cinco frentes,":"five fronts,","um mesmo sistema.":"one single system.","Navegação e arquitetura do app":"Navigation and app architecture","Reorganizar a estrutura de navegação para que o crescimento contínuo de features não comprometesse a clareza e a usabilidade do app.":"Reorganize the navigation structure so continuous feature growth wouldn't compromise the app's clarity and usability.","Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu.":"Main screens after the restructuring: home, bills, limit, Bateu Ganhou and menu.","Gestão de fatura":"Billing management","Tornar a visualização e a gestão da fatura mais compreensíveis, reduzindo a confusão sobre valores, parcelas e vencimentos e, com isso, o volume de ligações para a central de atendimento.":"Make viewing and managing the bill easier to understand, reducing confusion about amounts, installments and due dates and, with it, the volume of calls to the call center.","Tela de acompanhamento de fatura":"Bill-tracking screen","Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.":"Bill tracking: overdue, closed and open bills on a single timeline.","Gestão de limite":"Limit management","Simplificar o entendimento e a gestão do limite disponível, dando transparência sobre como o limite é composto e aumentando a adoção da gestão de limite em tempo real.":"Simplify understanding and managing the available limit, giving transparency into how the limit is made up and increasing adoption of real-time limit management.","Tela de uso de crédito e limite disponível":"Credit use and available limit screen","Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.":"Credit use: total limit, available limit and the breakdown between bills and installments.","Adoção de novas features":"Adoption of new features","Garantir que as novas funcionalidades do Santander Way, o programa de metas Bateu Ganhou, a geração de cartões virtuais e o programa de benefícios Esfera, tivessem experiências de descoberta, ativação e uso que se convertessem em adoção real na base.":"Make sure Santander Way's new features — the Bateu Ganhou rewards program, virtual card issuance and the Esfera benefits program — had discovery, activation and usage experiences that converted into real adoption across the base.","Design System entre squads":"Design System across squads","Criar e manter uma célula de Design System capaz de garantir consistência visual, de componentes e de processos entre os três squads que atuavam simultaneamente no Santander Way.":"Create and maintain a Design System team able to ensure visual, component and process consistency across the three squads working on Santander Way at the same time.","05 · Meu papel":"05 · My role","liderança com":"leadership with","a mão no produto.":"hands on the product.","Coordenei 13 designers, do júnior ao sênior, junto com um PM sênior, em frentes que avançavam ao mesmo tempo.":"I coordinated 13 designers, from junior to senior, alongside a senior PM, across fronts moving forward at the same time.","Estratégia":"Strategy","Conduzir as cinco frentes como um sistema":"Run the five fronts as one system","Priorizar, conectar dependências e manter o objetivo de negócio no centro de cada decisão.":"Prioritize, connect dependencies, and keep the business goal at the center of every decision.","Estrutura":"Structure","Criar a célula de Design System":"Create the Design System team","A espinha dorsal que deu autonomia aos designers sem perder consistência.":"The backbone that gave designers autonomy without losing consistency.","Liderar 13 designers em 4 frentes":"Lead 13 designers across 4 fronts","Prototipação, design system, design ops e growth, com rituais de alinhamento entre squads.":"Prototyping, design system, design ops and growth, with alignment rituals across squads.","Junto do discovery ao protótipo":"Alongside the team from discovery to prototype","Pesquisa, experimentação e revisão de fluxos e telas com o time.":"Research, experimentation and review of flows and screens with the team.","06 · O valor gerado":"06 · The value created","para o cliente":"for the client","e para o negócio.":"and for the business.","Resultado principal":"Main result","de transações dos clientes que usam o Santander Way, frente ao restante da base.":"more transactions from customers who use Santander Way, compared with the rest of the base.","Adoção":"Adoption","Milhões":"Millions","de cartões virtuais criados":"virtual cards created","Engajamento":"Engagement","acessos ao programa de benefícios Esfera":"visits to the Esfera benefits program","Uso":"Usage","mais usuários ativos por mês":"more monthly active users","Custo":"Cost","menos ligações para a central":"fewer calls to the call center","três squads, um produto consistente":"three squads, one consistent product","O resultado mais importante foi estrutural: o app saiu de um crescimento desordenado para uma plataforma com arquitetura clara, capaz de continuar evoluindo sem repetir os problemas que originaram o projeto.":"The most important result was structural: the app went from disordered growth to a platform with clear architecture, able to keep evolving without repeating the problems that started the project.","07 · Aprendizados":"07 · Learnings","“O sucesso não veio só da qualidade de cada solução, mas de":"“Success didn't come only from the quality of each solution, but from","manter o todo coeso.":"keeping the whole cohesive.","Liderar o Santander Way foi um exercício de gestão de complexidade. Não havia uma frente para resolver, mas cinco, com times diferentes, dependências cruzadas e um produto em produção. Qualquer decisão em uma frente impactava as outras.":"Leading Santander Way was an exercise in managing complexity. There wasn't one front to solve, but five, with different teams, crossed dependencies and a live product. Any decision on one front affected the others.","Esse é o tipo de resultado que só acontece quando experiência e negócio andam juntos, e quando a liderança sustenta ambição e consistência ao longo do tempo.":"This is the kind of result that only happens when experience and business move together, and when leadership sustains ambition and consistency over time.","Próxima história":"Next story","Da taxa de juros ao ecossistema.":"From interest rates to an ecosystem.","Telas do app":"App screens","Início":"Home","Faturas":"Bills","Limite":"Limit","Bateu Ganhou":"Bateu Ganhou","Menu":"Menu","Ampliar tela":"Enlarge screen","Telas do app em 2025. Nome, CPF e cartão são fictícios.":"App screens from 2025. Name, tax ID and card number are fictitious.","Início e menu, ligados pela mesma barra de navegação.":"Home and menu, connected by the same navigation bar.","Bateu Ganhou: escolha da meta de gastos mensais.":"Bateu Ganhou: choosing a monthly spending goal.","Menu: perfil, atendimento e lista de produtos.":"Menu: profile, support and product list.","Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos":"Santander Way home screen: card, bill, available limit and shortcuts","Tela do programa Bateu Ganhou com as metas de gastos mensais":"Bateu Ganhou program screen with the monthly spending goals","Menu do Santander Way: perfil, atendimento e lista de produtos":"Santander Way menu: profile, support and product list","Telas do app ampliadas":"Enlarged app screens","Fechar":"Close","Tela anterior":"Previous screen","Próxima tela":"Next screen"};
 const ORIG=new WeakMap(),ATTR=new WeakMap();let lang="pt";
 const norm=t=>t.replace(/\s+/g," ").trim();
 function trText(n){const pe=n.parentElement;if(!pe||pe.closest("script,style"))return;
