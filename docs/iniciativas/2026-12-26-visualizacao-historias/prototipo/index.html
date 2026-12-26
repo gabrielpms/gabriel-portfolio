@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protótipo: História Santander Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{color-scheme:dark;
+  --page:#090D0B;--ink:#0F1512;--line:rgba(236,244,238,.1);--line2:rgba(236,244,238,.16);
+  --on:#ECF4EE;--on2:rgba(236,244,238,.72);--on3:rgba(236,244,238,.48);
+  --g0:#0A3223;--g1:#0F4A32;--g2:#15653F;--mint:#BFF0D2;--mint2:#86D9A8;
+  --paper:#EEF2EE;--pink:#0E1A14;--pi2:#4A5A51;--pi3:#8A968F;--pline:#D5DDD7;--gd:#16623D;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);--pad:clamp(20px,4.4vw,64px);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--on);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.011em;padding:12px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+.panel{position:relative;border-radius:24px;overflow:hidden;overflow:clip;margin-bottom:12px;isolation:isolate}
+.green{background:linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
+.green::before,.ink::before{content:"";position:absolute;inset:0;background-image:var(--grain);pointer-events:none;z-index:0}
+.ink{background:var(--ink)}
+.paper{background:var(--paper);color:var(--pink)}
+.in{position:relative;z-index:1;max-width:1160px;margin-inline:auto;padding:clamp(72px,8vw,112px) var(--pad)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--on3)}
+.paper .eyebrow{color:var(--pi3)}
+.rv{transition:transform 1.1s var(--ease)}.js .rv:not(.vis){transform:translateY(28px)}
+@keyframes rise{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:.001}to{opacity:1}}
+
+/* nav */
+.fnav{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 26px);left:32px;right:32px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.fnav>*{pointer-events:auto}
+.fnav{transition:transform .5s var(--ease),opacity .4s}
+@media (max-width:999px){.fnav.hide{transform:translateY(-140%);opacity:0}}
+.back{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on);transition:background .3s}
+.back:hover{background:rgba(24,40,32,.85)}
+.prog{display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on2)}
+.prog .bar{width:90px;height:2px;border-radius:2px;background:rgba(236,244,238,.15);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:640px){.prog .lbl{display:none}.fnav{left:22px;right:22px;top:20px}}
+
+/* language switch */
+.navr{display:flex;align-items:center;gap:8px}
+.lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line2)}
+.lang button{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.1em;padding:8px 11px;border-radius:999px;color:var(--on3);transition:background .3s,color .3s}
+.lang button:hover{color:var(--on)}
+.lang button[aria-pressed="true"]{background:var(--on);color:var(--g0)}
+.lang button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.i18n-fade{animation:i18n .45s var(--ease)}
+@keyframes i18n{from{opacity:.35}to{opacity:1}}
+@media (max-width:640px){.lang button{padding:8px 9px}}
+
+/* hero */
+.chero .in{padding-top:clamp(120px,14vw,168px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end}
+.chero .client{display:flex;align-items:center;gap:12px;animation:rise 1s both}
+.chero .client b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--mint);background:rgba(191,240,210,.1);border:1px solid var(--line2)}
+.chero .s{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,48px);color:var(--on2);line-height:1;margin-top:34px;animation:rise 1.1s .1s both}
+.chero h1{font-weight:800;font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:-.05em;margin-top:8px;animation:rise 1.2s .18s both}
+.kpi{margin-top:36px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;animation:rise 1.2s .3s both}
+.kpi b{font-weight:800;font-size:clamp(96px,13vw,190px);line-height:.8;letter-spacing:-.07em;background:linear-gradient(90deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{color:var(--on2);max-width:16em;font-size:15.5px;padding-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;animation:rise 1.2s .4s both}
+.meta span{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.meta small{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--on3)}
+.meta em{font-style:normal;font-weight:600;font-size:14px}
+@media (max-width:900px){.chero .in{grid-template-columns:1fr}}
+
+@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.ogrid{grid-template-columns:1fr}.o.big{min-height:0}.bet{padding:24px}.next{grid-template-columns:1fr}}
+
+/* doc layout */
+.doc .in{display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
+.toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:13.5px;color:var(--pi3);border-top:1px solid var(--pline);transition:color .3s}
+.toc a:last-child{border-bottom:1px solid var(--pline)}
+.toc a small{font-family:var(--mono);font-size:10.5px;min-width:22px}
+.toc a.on{color:var(--pink);font-weight:600}.toc a.on small{color:var(--gd)}
+.chap{padding-bottom:clamp(56px,7vw,96px);scroll-margin-top:90px}
+.chap+.chap{padding-top:clamp(56px,7vw,96px);border-top:1px solid var(--pline)}
+.chap .s{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,36px);color:var(--pi2);line-height:1;margin-top:12px}
+.chap h2{font-weight:800;font-size:clamp(32px,3.6vw,50px);line-height:1.02;letter-spacing:-.045em;margin-top:6px}
+.chap .lead{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.22;margin-top:28px;max-width:30em}
+.chap p.t{color:var(--pi2);font-size:17px;margin-top:18px;max-width:40em}
+.chap p.t b{color:var(--pink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+.facts div{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 0 var(--pline)}
+.facts b{display:block;font-weight:800;font-size:clamp(30px,3vw,42px);letter-spacing:-.045em;line-height:1}
+.facts span{color:var(--pi2);font-size:13.5px;display:block;margin-top:8px}
+.chg{list-style:none;padding:0;margin:28px 0 0;counter-reset:c}
+.chg li{counter-increment:c;display:grid;grid-template-columns:48px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--pline);font-size:17px}
+.chg li::before{content:"0" counter(c);font-family:var(--mono);font-size:12px;color:var(--gd);padding-top:4px}
+.bet{margin-top:30px;border-radius:20px;padding:30px 32px;background:var(--pink);color:var(--on);position:relative;overflow:hidden}
+.bet::before{content:"";position:absolute;inset:0;background-image:var(--grain)}
+.bet .eyebrow{position:relative}
+.bet p{position:relative;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.18;margin-top:12px}
+.bet p em{color:var(--mint)}
+/* role */
+.role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.role div{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 0 var(--pline)}
+.role small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gd)}
+.role h4{font-weight:700;font-size:18px;letter-spacing:-.02em;margin-top:10px}
+.role p{color:var(--pi2);font-size:15px;margin-top:6px}
+@media (max-width:760px){.role,.facts{grid-template-columns:1fr}}
+@media (max-width:900px){.doc .in{grid-template-columns:1fr}.toc{display:none}}
+
+/* outcome (green) */
+.oc .head{text-align:center;margin-bottom:44px}
+.oc .head .s{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,46px);color:var(--on2);line-height:1;margin-top:14px}
+.oc .head h2{font-weight:800;font-size:clamp(36px,4.8vw,64px);letter-spacing:-.045em;line-height:1;margin-top:6px}
+.ogrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.o{border-radius:18px;background:rgba(0,0,0,.18);border:1px solid var(--line);padding:26px}
+.o.big{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.o{grid-column:span 3}
+.o.s2{grid-column:span 2}
+.o b{display:block;font-weight:800;font-size:clamp(40px,4.4vw,60px);letter-spacing:-.05em;line-height:.95;background:linear-gradient(90deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.o.big b{font-size:clamp(90px,11vw,160px)}
+.o span{display:block;color:var(--on2);font-size:14.5px;margin-top:10px}
+.o small{display:block;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--on3)}
+@media (max-width:860px){.ogrid{grid-template-columns:1fr 1fr}.o,.o.big,.o.s2{grid-column:span 1}.o.big{grid-column:1/-1;min-height:0}}
+.struct{margin-top:10px;border-radius:18px;padding:26px 28px;background:rgba(191,240,210,.08);border:1px solid rgba(191,240,210,.16);font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.25}
+/* learnings (ink) */
+.lr{text-align:center}
+.lr blockquote{margin:22px auto 0;max-width:22em;font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em}
+.lr blockquote em{font-style:italic;color:var(--mint)}
+.lr p{color:var(--on2);max-width:38em;margin:26px auto 0;font-size:17px;text-align:left}
+.lr p+p{margin-top:14px}
+/* next */
+.next{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:clamp(40px,5vw,64px) var(--pad);max-width:1160px;margin-inline:auto;position:relative;z-index:1}
+.next .s{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,36px);color:var(--on2);display:block}
+.next h3{font-weight:800;font-size:clamp(36px,5vw,72px);letter-spacing:-.05em;line-height:1;margin-top:6px}
+.next .go{width:72px;height:72px;border-radius:50%;background:var(--on);color:var(--g0);display:grid;place-items:center;font-size:24px;transition:transform .5s var(--ease)}
+.nextp:hover .go{transform:rotate(-45deg) scale(1.06)}
+.note{font-size:12.5px;color:var(--on3);text-align:center;padding:14px 20px 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.vis){transform:none}}
+.achero .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(110px,13vw,152px)}
+.achero .ah-top{max-width:640px;display:flex;flex-direction:column;align-items:center}
+.achero .client{align-self:center}
+.achero .s{margin-top:16px}
+.achero h1{margin-top:6px;font-size:clamp(38px,5.4vw,72px)}
+.achero .ah-visual{position:relative;width:100%;max-width:1060px;margin-top:clamp(36px,4.5vw,52px)}
+.achero .glow{position:absolute;left:50%;top:30%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(191,240,210,.26),transparent 65%);filter:blur(60px);z-index:0;pointer-events:none}
+.achero .ahshot{position:relative;z-index:1;border-radius:14px;overflow:hidden;box-shadow:0 50px 110px -36px rgba(0,0,0,.65)}
+.achero .ahshot img{display:block;width:100%;height:auto}
+.achero .ah-visual .phone{justify-self:unset;margin:0 auto}
+.achero .ah-meta{margin-top:clamp(2px,.4vw,5px);display:flex;flex-direction:column;align-items:center;gap:26px}
+.achero .ah-meta .meta{justify-content:center;gap:13px}
+.achero .ah-meta .meta span{padding:16px 22px;border-radius:22px}
+.achero .ah-meta .meta small{font-size:16px}
+.achero .ah-meta .meta em{font-size:22px}
+@media (max-width:760px){.achero h1{font-size:clamp(32px,7.5vw,48px)}}
+
+/* header sem imagem; imagens integradas ao conteúdo */
+.achero .in{gap:0}
+.achero .ah-meta{margin-top:clamp(36px,4.5vw,56px)}
+
+/* ===== NOVO: visualização de telas (padrão reaproveitável) ===== */
+:root{--tint:#D5E5DA;--shot:0 0 0 1px rgba(9,13,11,.1),0 40px 70px -34px rgba(6,30,20,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* abertura: recortes legíveis em volta da tela inteira */
+.open::after{content:"";position:absolute;z-index:0;inset:-10% 10%;background:radial-gradient(closest-side,rgba(21,101,63,.6),transparent);pointer-events:none}
+.open .in{max-width:1288px;padding-block:clamp(56px,6vw,88px)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);align-items:start}
+.tile{display:block;position:relative}
+.crop{display:block;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;aspect-ratio:var(--ar);transition:transform .8s var(--ease)}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
+.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px;font-size:14px;font-weight:600;color:var(--on2);transition:color .3s}
+.tile:hover .crop{transform:translateY(-4px)}.tile:hover .tl{color:var(--mint)}
+/* --ar = 738 / altura do recorte; --y = topo do recorte / (1448 - altura do recorte) */
+.t-inicio{grid-area:1/2/4/3;--ar:738/1448;--y:0%}
+.t-fatura{grid-area:1/1/2/2;--ar:738/650;--y:15%}
+.t-menu{grid-area:2/1/4/2;--ar:738/672;--y:50.9%}
+.t-limite{grid-area:1/3/3/4;--ar:738/748;--y:50%}
+.t-bateu-ganhou{grid-area:3/3/4/4;--ar:738/574;--y:64%}
+.t-fatura .tl,.t-limite .tl{padding-bottom:26px}
+.onote{display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px;font-size:13.5px;color:var(--on2)}
+@media (max-width:900px){
+  .open .in{padding-inline:0;padding-block:28px 30px}
+  .mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 0;scrollbar-width:none}
+  .mosaic::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+  .crop{aspect-ratio:738/1448}
+  .tile .tl{padding-bottom:18px}
+  .onote{margin:0 18px;flex-direction:column}
+}
+/* movimentos */
+.doc .in{max-width:1288px}
+.mvs{container-type:inline-size;margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(56px,7vw,104px)}
+.mvt{display:grid;gap:22px clamp(28px,4vw,56px)}
+.mvt small{font-family:var(--mono);font-size:12px;color:var(--gd)}
+.mvt h3{font-weight:800;font-size:clamp(27px,2.7vw,38px);line-height:1.06;letter-spacing:-.04em;margin-top:10px}
+.mvt header p{color:var(--pi2);font-size:17px;margin-top:16px;max-width:36em}
+.mvt .cap{font-size:14px;line-height:1.5;color:var(--pi2);max-width:34em}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,56px) 28px;border-radius:20px;overflow:clip}
+.s-green{background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
+.s-tint{background:var(--tint)}.s-ink{background:var(--grain),var(--ink)}
+.shot{position:relative;display:block;flex:none;width:min(320px,100%);border-radius:22px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.shot img{display:block;width:100%;height:auto;border-radius:22px}
+.shot:hover{transform:translateY(-4px)}
+.exp{position:absolute;right:-16px;bottom:-16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--g0);box-shadow:0 0 0 1px rgba(14,26,20,.12),0 10px 24px -8px rgba(6,30,20,.5);transition:background .3s}
+.shot:hover .exp{background:var(--mint)}
+.full .shot+.shot{margin-top:72px}
+.full .shot{width:min(320px,calc(50% - 20px))}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr}
+.split .stage{grid-area:1/2/3/3}.split .cap{align-self:end;border-top:1px solid var(--pline);padding-top:16px}
+.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.flip .stage{grid-area:1/1/3/2}.flip header,.flip .cap{grid-column:2}
+.inset{background:var(--tint);border-radius:20px;padding:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) auto}
+.inset .stage{padding:0 16px 16px 0;overflow:visible}.inset .stage .shot{width:320px}
+.inset header p,.inset .cap{color:#3D4D44}.inset .cap{border-color:rgba(14,26,20,.16)}
+.text{grid-template-columns:1fr;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--on);border-radius:20px;padding:clamp(28px,5vw,64px)}
+.text small{color:var(--mint2)}
+.text h3{font-size:clamp(30px,4vw,54px);max-width:11em}
+.text header p{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);line-height:1.24;letter-spacing:0;color:var(--on);max-width:27em;margin-top:clamp(24px,3vw,40px)}
+.paper :focus-visible{outline-color:var(--gd)}.s-green :focus-visible,.s-ink :focus-visible{outline-color:var(--mint)}
+.shot:focus-visible{border-radius:22px}
+@container (max-width:680px){
+  .split,.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .split>*,.split .stage,.flip .stage,.flip header,.flip .cap{grid-area:auto;grid-column:1}
+  .split .cap{border:0;padding:0}
+  .inset .stage{padding:8px 0 16px}
+  .inset .stage .shot{width:min(320px,calc(100% - 16px))}
+}
+@container (max-width:560px){
+  .stage{padding:28px}
+  .full .stage{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:28px 24px 44px;scrollbar-width:none}
+  .full .shot{width:min(280px,83%);scroll-snap-align:start}.full .shot+.shot{margin-top:0}
+}
+/* ampliação */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(7,14,11,.97);color:var(--on);overflow:hidden}
+.lb::backdrop{background:rgba(7,14,11,.9)}
+.lb[open]{animation:fade .35s var(--ease)}
+.lbt{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lbt::-webkit-scrollbar{display:none}
+.lbs{flex:0 0 100%;height:100%;margin:0;padding:32px 120px;display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(28px,4vw,64px);align-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.lbs img{grid-column:2;display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 64px);border-radius:24px;box-shadow:0 0 0 1px var(--line2)}
+.lbs figcaption{max-width:20em;font-size:16px;color:var(--on2)}
+.lbs b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;color:var(--on);margin-bottom:12px}
+.lbs span{display:block}
+.lbn{position:absolute;z-index:2;top:32px;left:36px;font-family:var(--mono);font-size:13px;color:var(--on2);line-height:44px}
+.lbb{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--on);background:rgba(20,40,31,.9);border:1px solid var(--line2);transition:background .3s,color .3s}
+.lbb:hover{background:var(--on);color:var(--g0)}
+.lbb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.lb .x{top:30px;right:36px}.lb .p{left:36px;top:calc(50% - 24px)}.lb .n{right:36px;top:calc(50% - 24px)}
+@media (max-width:900px){
+  .lbs{padding:68px 16px 20px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;justify-items:center}
+  .lbs img{grid-column:1;max-height:calc(100dvh - 68px - 132px);border-radius:18px}
+  .lbs figcaption{width:100%;max-width:none;height:96px;padding-inline:60px;text-align:center;font-size:14px;line-height:1.4}
+  .lbs b{font-size:24px;margin-bottom:4px}
+  .lbn{top:10px;left:20px}.lb .x{top:10px;right:14px}
+  .lb .p,.lb .n{top:auto;bottom:44px}.lb .p{left:14px}.lb .n{right:14px}
+}
+@media (max-width:900px) and (max-height:520px){.lbs{grid-template-columns:1fr 1fr;grid-template-rows:1fr;padding:12px 76px}.lbs img{max-height:calc(100dvh - 24px)}.lbs figcaption{height:auto;padding:0;text-align:left}}
+/* resultados: sem corte no celular */
+@media (max-width:560px){.ogrid{grid-template-columns:1fr}.o,.o.big,.o.s2{grid-column:1;padding:22px}.o.big{gap:28px}}
+/* cabeçalho no celular: dados em duas colunas, para a primeira tela chegar antes */
+@media (max-width:560px){.chero.achero .in{padding-bottom:40px}.achero .ah-meta{width:100%}.achero .ah-meta .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:0}.achero .ah-meta .meta span{padding:12px 14px;border-radius:14px;text-align:left}.achero .ah-meta .meta span:first-child{grid-column:1/-1}.achero .ah-meta .meta small{font-size:10px}.achero .ah-meta .meta em{font-size:15px}}
+</style>
+
+<nav class="fnav" aria-label="História"><a class="back" href="../../../../index.html" target="_top">← Portfólio</a><div class="navr"><div class="prog" aria-hidden="true"><span class="lbl" id="plbl">Complexidade</span><span class="bar"><i id="pbar"></i></span></div><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></nav>
+
+<header class="panel green chero achero">
+  <div class="in">
+    <div class="ah-top"><div class="client"><b>S</b><div><div class="eyebrow">História 01 · Fintech</div><div style="font-weight:600;font-size:15px;margin-top:2px">Santander Way</div></div></div><span class="s">cinco frentes de complexidade,</span><h1>um só valor.</h1></div>
+    <div class="ah-meta"><div class="meta"><span><small>Papel</small><em>Design Manager · Handmade</em></span><span><small>Duração</small><em>1 ano e meio</em></span><span><small>Time</small><em>13 pessoas</em></span><span><small>Escala</small><em>10 mi de usuários</em></span><span><small>Complexidade</small><em>Intermediária</em></span></div></div>
+  </div>
+</header>
+
+<!-- NOVO: abertura visual -->
+<section class="panel ink open" aria-label="Telas do app">
+  <div class="in">
+    <div class="mosaic">
+      <a class="tile t-inicio" href="../../../../assets/img/santander-way-inicio.webp" data-shot="0"><span class="crop"><img src="../../../../assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" decoding="async"></span><span class="tl">Início<span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-fatura" href="../../../../assets/img/santander-way-fatura.webp" data-shot="1"><span class="crop"><img src="../../../../assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" decoding="async"></span><span class="tl">Faturas<span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-limite" href="../../../../assets/img/santander-way-limite.webp" data-shot="2"><span class="crop"><img src="../../../../assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" decoding="async"></span><span class="tl">Limite<span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-bateu-ganhou" href="../../../../assets/img/santander-way-bateu-ganhou.webp" data-shot="3"><span class="crop"><img src="../../../../assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" decoding="async"></span><span class="tl">Bateu Ganhou<span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-menu" href="../../../../assets/img/santander-way-menu.webp" data-shot="4"><span class="crop"><img src="../../../../assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" decoding="async"></span><span class="tl">Menu<span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+    </div>
+    <div class="onote"><p>Principais telas depois da reestruturação: início, faturas, limite, Bateu Ganhou e menu.</p><p>Telas do app em 2025. Nome, cartão e valores são fictícios; CPF oculto.</p></div>
+  </div>
+</section>
+
+<section class="panel paper doc">
+  <div class="in">
+    <nav class="toc" aria-label="Capítulos"><a href="#necessidade"><small>01</small>A complexidade</a><a href="#mudar"><small>02</small>O que precisava mudar</a><a href="#aposta"><small>03</small>A aposta</a><a href="#movimentos"><small>04</small>Movimentos</a><a href="#papel"><small>05</small>Meu papel</a><a href="#outcome"><small>06</small>O valor gerado</a><a href="#aprendizados"><small>07</small>Aprendizados</a></nav>
+    <div>
+      <article class="chap" id="necessidade" data-l="Complexidade">
+        <span class="eyebrow">01 · A complexidade</span><span class="s">crescer rápido</span><h2>sem perder o produto.</h2>
+        <p class="lead rv">Entre 2019 e 2020, o Santander Way recebeu uma sequência de novas funcionalidades. O app cresceu, mas cresceu sem ordem.</p>
+        <p class="t rv">Chegaram o programa de metas <b>Bateu Ganhou</b>, a geração de pontos <b>Esfera</b>, os cartões virtuais, a fatura em tempo real e a gestão de limite. Cada uma fazia sentido sozinha. Juntas, fragmentavam a experiência de 10 milhões de pessoas: navegação confusa, dúvidas sobre fatura e limite, e novidades que eram lançadas mas não viravam uso.</p>
+        <div class="facts rv"><div><b>10 mi</b><span>de usuários no app</span></div><div><b>5</b><span>frentes de produto em paralelo</span></div><div><b>3</b><span>squads trabalhando ao mesmo tempo</span></div></div>
+      </article>
+      <article class="chap" id="mudar" data-l="O que mudar">
+        <span class="eyebrow">02 · O que precisava mudar</span><span class="s">o problema não era</span><h2>falta de feature.</h2>
+        <ol class="chg rv"><li>O app precisava de uma estrutura capaz de absorver crescimento sem perder clareza.</li><li>Fatura e limite precisavam ser compreensíveis, para reduzir dúvidas e ligações para a central.</li><li>As novas features precisavam virar uso de verdade, e não só lançamento.</li><li>Três squads precisavam entregar como se fossem um só produto.</li></ol>
+      </article>
+      <article class="chap" id="aposta" data-l="A aposta">
+        <span class="eyebrow">03 · A aposta estratégica</span><span class="s">organizar antes</span><h2>de acelerar.</h2>
+        <div class="bet rv"><span class="eyebrow">A aposta</span><p>Se a arquitetura e o sistema de design sustentassem o crescimento, cada nova feature deixaria de fragmentar o app e passaria a <em>somar valor ao todo.</em></p></div>
+        <p class="t rv">Em vez de tratar cada frente como um projeto isolado, conduzimos as cinco como um sistema. <b>Pesquisa e experimentação vinham antes de qualquer caminho definido</b>, para não investir esforço em soluções que não resolveriam problemas reais.</p>
+      </article>
+      <article class="chap" id="movimentos" data-l="Movimentos">
+        <span class="eyebrow">04 · Movimentos</span><span class="s">cinco frentes,</span><h2>um mesmo sistema.</h2>
+        <div class="mvs">
+          <section class="mvt full rv"><header><small>M.01</small><h3>Navegação e arquitetura do app</h3><p>Reorganizar a estrutura de navegação para que o crescimento contínuo de features não comprometesse a clareza e a usabilidade do app.</p></header><div class="stage s-green"><a class="shot" href="../../../../assets/img/santander-way-inicio.webp" data-shot="0"><img src="../../../../assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a><a class="shot" href="../../../../assets/img/santander-way-menu.webp" data-shot="4"><img src="../../../../assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Início e menu, ligados pela mesma barra de navegação.</p></section>
+          <section class="mvt split rv"><header><small>M.02</small><h3>Gestão de fatura</h3><p>Tornar a visualização e a gestão da fatura mais compreensíveis, reduzindo a confusão sobre valores, parcelas e vencimentos e, com isso, o volume de ligações para a central de atendimento.</p></header><div class="stage s-tint"><a class="shot" href="../../../../assets/img/santander-way-fatura.webp" data-shot="1"><img src="../../../../assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.</p></section>
+          <section class="mvt split flip rv"><header><small>M.03</small><h3>Gestão de limite</h3><p>Simplificar o entendimento e a gestão do limite disponível, dando transparência sobre como o limite é composto e aumentando a adoção da gestão de limite em tempo real.</p></header><div class="stage s-ink"><a class="shot" href="../../../../assets/img/santander-way-limite.webp" data-shot="2"><img src="../../../../assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.</p></section>
+          <section class="mvt split inset rv"><header><small>M.04</small><h3>Adoção de novas features</h3><p>Garantir que as novas funcionalidades do Santander Way, o programa de metas Bateu Ganhou, a geração de cartões virtuais e o programa de benefícios Esfera, tivessem experiências de descoberta, ativação e uso que se convertessem em adoção real na base.</p></header><div class="stage s-none"><a class="shot" href="../../../../assets/img/santander-way-bateu-ganhou.webp" data-shot="3"><img src="../../../../assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Bateu Ganhou: escolha da meta de gastos mensais.</p></section>
+          <section class="mvt text rv"><header><small>M.05</small><h3>Design System entre squads</h3><p>Criar e manter uma célula de Design System capaz de garantir consistência visual, de componentes e de processos entre os três squads que atuavam simultaneamente no Santander Way.</p></header></section>
+        </div>
+      </article>
+      <article class="chap" id="papel" data-l="Meu papel">
+        <span class="eyebrow">05 · Meu papel</span><span class="s">liderança com</span><h2>a mão no produto.</h2>
+        <p class="lead rv">Coordenei 13 designers, do júnior ao sênior, junto com um PM sênior, em frentes que avançavam ao mesmo tempo.</p>
+        <div class="role rv">
+          <div><small>Estratégia</small><h4>Conduzir as cinco frentes como um sistema</h4><p>Priorizar, conectar dependências e manter o objetivo de negócio no centro de cada decisão.</p></div>
+          <div><small>Estrutura</small><h4>Criar a célula de Design System</h4><p>A espinha dorsal que deu autonomia aos designers sem perder consistência.</p></div>
+          <div><small>Time</small><h4>Liderar 13 designers em 4 frentes</h4><p>Prototipação, design system, design ops e growth, com rituais de alinhamento entre squads.</p></div>
+          <div><small>Hands-on</small><h4>Junto do discovery ao protótipo</h4><p>Pesquisa, experimentação e revisão de fluxos e telas com o time.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="panel green oc" id="outcome" data-l="Valor gerado">
+  <div class="in">
+    <div class="head rv"><span class="eyebrow">06 · O valor gerado</span><span class="s">para o cliente</span><h2>e para o negócio.</h2></div>
+    <div class="ogrid rv">
+      <div class="o big"><small>Resultado principal</small><div><b>+30%</b><span>de transações dos clientes que usam o Santander Way, frente ao restante da base.</span></div></div>
+      <div class="o"><small>Adoção</small><b>Milhões</b><span>de cartões virtuais criados</span></div>
+      <div class="o"><small>Engajamento</small><b>2×</b><span>acessos ao programa de benefícios Esfera</span></div>
+      <div class="o s2"><small>Uso</small><b>↑ MAU</b><span>mais usuários ativos por mês</span></div>
+      <div class="o s2"><small>Custo</small><b>↓ SAC</b><span>menos ligações para a central</span></div>
+      <div class="o s2"><small>Escala</small><b>3 → 1</b><span>três squads, um produto consistente</span></div>
+    </div>
+    <p class="struct rv">O resultado mais importante foi estrutural: o app saiu de um crescimento desordenado para uma plataforma com arquitetura clara, capaz de continuar evoluindo sem repetir os problemas que originaram o projeto.</p>
+  </div>
+</section>
+
+<section class="panel ink lr" id="aprendizados" data-l="Aprendizados">
+  <div class="in">
+    <span class="eyebrow">07 · Aprendizados</span>
+    <blockquote class="rv">“O sucesso não veio só da qualidade de cada solução, mas de <em>manter o todo coeso.</em>”</blockquote>
+    <p class="rv">Liderar o Santander Way foi um exercício de gestão de complexidade. Não havia uma frente para resolver, mas cinco, com times diferentes, dependências cruzadas e um produto em produção. Qualquer decisão em uma frente impactava as outras.</p>
+    <p class="rv">Esse é o tipo de resultado que só acontece quando experiência e negócio andam juntos, e quando a liderança sustenta ambição e consistência ao longo do tempo.</p>
+  </div>
+</section>
+
+<a class="panel green nextp" href="../../../../cases/banco-bv.html" target="_top" style="display:block"><div class="next"><div><span class="eyebrow">Próxima história</span><span class="s" style="margin-top:12px">Banco BV</span><h3>Da taxa de juros ao ecossistema.</h3></div><span class="go" aria-hidden="true">→</span></div></a>
+
+<!-- NOVO: ampliação das telas -->
+<dialog class="lb" id="lb" aria-label="Telas do app ampliadas">
+  <p class="lbn"><span id="lbi">1</span> / 5</p>
+  <button type="button" class="lbb x" aria-label="Fechar">✕</button>
+  <div class="lbt">
+    <figure class="lbs"><img src="../../../../assets/img/santander-way-inicio.webp" alt="Tela inicial do Santander Way: cartão, fatura, limite disponível e atalhos" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Início</b><span>Tela principal do app Santander Way</span></figcaption></figure>
+    <figure class="lbs"><img src="../../../../assets/img/santander-way-fatura.webp" alt="Tela de acompanhamento de fatura" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Faturas</b><span>Acompanhamento de fatura: faturas em atraso, fechadas e abertas numa mesma linha do tempo.</span></figcaption></figure>
+    <figure class="lbs"><img src="../../../../assets/img/santander-way-limite.webp" alt="Tela de uso de crédito e limite disponível" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Limite</b><span>Uso de crédito: limite total, disponível e a composição entre faturas e parcelas.</span></figcaption></figure>
+    <figure class="lbs"><img src="../../../../assets/img/santander-way-bateu-ganhou.webp" alt="Tela do programa Bateu Ganhou com as metas de gastos mensais" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Bateu Ganhou</b><span>Bateu Ganhou: escolha da meta de gastos mensais.</span></figcaption></figure>
+    <figure class="lbs"><img src="../../../../assets/img/santander-way-menu.webp" alt="Menu do Santander Way: perfil, atendimento e lista de produtos" width="738" height="1448" loading="lazy" decoding="async"><figcaption><b>Menu</b><span>Menu: perfil, atendimento e lista de produtos.</span></figcaption></figure>
+  </div>
+  <button type="button" class="lbb p" aria-label="Tela anterior">←</button>
+  <button type="button" class="lbb n" aria-label="Próxima tela">→</button>
+  <p class="sr" aria-live="polite" id="lbl"></p>
+</dialog>
+
+<script>
+document.documentElement.classList.add("js");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pbar=document.getElementById("pbar"),plbl=document.getElementById("plbl");
+const secs=[...document.querySelectorAll("[data-l]")],toc=[...document.querySelectorAll(".toc a")];
+function frame(){const h=document.documentElement.scrollHeight-innerHeight;pbar.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+ let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s;plbl.textContent=cur.dataset.l;
+ toc.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur.id))}
+const fnav=document.querySelector('.fnav');let lastY=scrollY;function navHide(){const y=scrollY;if(y>lastY+4&&y>200)fnav.classList.add('hide');if(y<lastY-4||y<200)fnav.classList.remove('hide');lastY=y}
+let t=false;addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(()=>{frame();navHide();t=false})}},{passive:true});frame();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(e=>io.observe(e))}else document.querySelectorAll(".rv").forEach(e=>e.classList.add("vis"));
+</script>
+
+<script>
+/* ===== NOVO: ampliação das telas ===== */
+(()=>{
+const lb=document.getElementById("lb");if(!lb||!lb.showModal)return; /* sem suporte: o link abre a imagem */
+const track=lb.querySelector(".lbt"),slides=[...lb.querySelectorAll(".lbs")],num=document.getElementById("lbi"),live=document.getElementById("lbl");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+let cur=0,from=null,lock=false,lt=0;
+function mark(i){cur=i;num.textContent=i+1;slides.forEach((s,k)=>s.inert=k!==i);live.textContent=slides[i].querySelector("b").textContent}
+function go(i,smooth){const n=slides.length,to=(i+n)%n,near=Math.abs(to-cur)===1;mark(to);lock=true;clearTimeout(lt);lt=setTimeout(()=>lock=false,700);
+ track.scrollTo({left:slides[to].offsetLeft,behavior:smooth&&near&&!reduce.matches?"smooth":"instant"})}
+document.querySelectorAll("[data-shot]").forEach(a=>{a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();from=a;lb.showModal();document.documentElement.style.overflow="hidden";go(+a.dataset.shot,false);lb.querySelector(".x").focus()})});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.querySelector(".p").addEventListener("click",()=>go(cur-1,true));
+lb.querySelector(".n").addEventListener("click",()=>go(cur+1,true));
+lb.addEventListener("click",e=>{if(!e.target.closest("button,img,figcaption"))lb.close()});
+lb.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(cur+(e.key==="ArrowRight"?1:-1),true)}
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+track.addEventListener("scroll",()=>{if(lock)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&slides[i])mark(i)},{passive:true});
+addEventListener("resize",()=>{if(lb.open)go(cur,false)});
+lb.addEventListener("close",()=>{document.documentElement.style.overflow="";if(from)from.focus({preventScroll:true})});
+})();
+</script>
+
+</html>
