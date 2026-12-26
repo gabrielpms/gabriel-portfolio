@@ -33,7 +33,7 @@ Com a mudança, as telas conduzem a história: aparecem logo no início, legíve
 - Os textos dos capítulos são mantidos. Só legendas, rótulos e controles podem ser novos, em português e inglês.
 - Fonte das imagens: cinco capturas originais de 738x1600 fornecidas pelo Gabriel (início, faturas, limite, Bateu Ganhou, menu). Não entram no repositório, que é público.
 - As versões publicadas trocam dados pessoais por fictícios, com a mesma tipografia e cor da tela: nome no cartão e no menu, trecho do CPF e final do cartão em todas as telas. Nada mais do conteúdo das telas é alterado. A barra de status e a barra de navegação do Android podem ser recortadas.
-- Uma nota discreta informa: "Telas do app em 2025, com dados pessoais fictícios."
+- Uma nota discreta informa: "Telas do app em 2025. Nome, CPF e cartão são fictícios."
 
 ## Critérios de aceite
 
@@ -68,3 +68,10 @@ No Clarity, já instalado: profundidade de rolagem até o capítulo de resultado
 - As imagens não são redesenhadas: as originais têm qualidade suficiente e são evidência real do trabalho.
 - Os resultados cortados no celular, já achados pelo QA em outras histórias, são corrigidos aqui só no Santander Way.
 - Desenvolvimento segue sem esperar o ok do protótipo, porque nada é publicado antes do ok do Gabriel no pull request.
+- Valores de limite e fatura ficam como na tela original, porque já estavam no site. O Gabriel pode pedir a troca.
+- O cabeçalho no celular passa a mostrar os dados do projeto em duas colunas, para a primeira tela aparecer mais cedo.
+
+## Ajustes ao protótipo para o desenvolvimento
+
+- O botão de ampliar não pode cobrir conteúdo da tela: em M.01 ele tampa parte do rótulo "Menu". Colocar no canto da área de fundo, fora da tela.
+- Em M.02 e M.03, no desktop, a legenda fica longe do texto e sobra um vazio no meio. Agrupar texto e legenda e centralizar na altura da tela.
