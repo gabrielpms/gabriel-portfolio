@@ -139,7 +139,7 @@ As legendas das telas são as atuais, e todas já existem no `EN`. O `alt` descr
 Telas de celular: como no Santander Way. As demais (horizontais, `fluxos-categorias`, `produto-concierge` e fotos) usam a variação abaixo.
 
 - **Disposição:** uma coluna. Legenda embaixo da imagem no computador e acima no celular. A imagem usa a largura livre, até a largura do arquivo. Se não couber na altura, o slide rola na vertical.
-- **Quando mostrar "Aproximar":** se a imagem aparece com menos de 60% da largura do arquivo. Nunca nas telas de celular nem nas fotos.
+- **Quando mostrar "Aproximar":** se a imagem aparece com menos de 75% da largura do arquivo. Nunca nas telas de celular nem nas fotos.
 - **Botão:** pílula de 48px de altura, com ícone de lupa e o texto "Aproximar". Mesmo fundo e hover de `.lbb`. Fica no centro da barra de baixo no celular, entre as setas; no computador, embaixo no centro, a 24px da borda. Não cobre a legenda: reservar 84px embaixo do slide.
 - **Aproximada:** a imagem vai para 100% da largura do arquivo, limitada a 1400px no celular. Rola nos dois eixos dentro da área entre as barras, começando no canto superior esquerdo, onde está o título. A legenda some, o raio vira 0 e o texto do botão vira "Afastar", com lupa de menos.
 - **Gesto:** aproximada, o arrasto só rola a imagem e a troca por deslize fica desligada. Botões e setas do teclado trocam de imagem e voltam ao tamanho ajustado. Ao trocar, fechar ou afastar, a rolagem zera.
