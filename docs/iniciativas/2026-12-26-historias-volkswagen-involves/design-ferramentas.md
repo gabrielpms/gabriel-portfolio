@@ -54,7 +54,7 @@ O capítulo 03 perde a figura `.cfig`, que sobe para a abertura.
 | Lugar | Bloco | Fundo | Imagem | Trecho no celular (`--iw --x --y --w --h`) |
 | --- | --- | --- | --- | --- |
 | Abertura | `.open`, `.tile.solo` | escuro | `ferramentas-lista.webp` | 1144 12 225 373 610 |
-| M.01 Critic companion | `.full.wide` | `.s-tint` | `ferramentas-critic-companion.webp` | 1107 375 330 360 409 |
+| M.01 Critic companion | `.full.wide` | `.s-tint` | `ferramentas-critic-companion.webp` | 1107 375 470 360 269 |
 | M.02 Discovery planner | `.full.wide` | `.s-green` | `ferramentas-discovery-planner.webp` | 1142 170 495 500 203 |
 | M.03 OKRs companion | `.full.wide` | `.s-tint` | `ferramentas-okr-companion.webp` | 1122 356 24 424 211 |
 | M.04 Track finder | `.plain` | | sem imagem | |
