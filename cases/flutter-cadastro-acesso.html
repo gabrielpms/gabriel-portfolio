@@ -56,6 +56,17 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .prog .bar i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
 @media (max-width:640px){.prog .lbl{display:none}.fnav{left:22px;right:22px;top:20px}}
 
+/* language switch */
+.navr{display:flex;align-items:center;gap:8px}
+.lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line2)}
+.lang button{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.1em;padding:8px 11px;border-radius:999px;color:var(--on3);transition:background .3s,color .3s}
+.lang button:hover{color:var(--on)}
+.lang button[aria-pressed="true"]{background:var(--on);color:var(--g0)}
+.lang button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.i18n-fade{animation:i18n .45s var(--ease)}
+@keyframes i18n{from{opacity:.35}to{opacity:1}}
+@media (max-width:640px){.lang button{padding:8px 9px}}
+
 /* hero */
 .chero .in{padding-top:clamp(120px,14vw,168px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end}
 .chero .client{display:flex;align-items:center;gap:12px;animation:rise 1s both}
@@ -71,19 +82,10 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .meta em{font-style:normal;font-weight:600;font-size:14px}
 @media (max-width:900px){.chero .in{grid-template-columns:1fr}}
 
-/* artifact placeholders */
-.art{position:relative;border-radius:18px;border:1px dashed rgba(236,244,238,.28);background:repeating-linear-gradient(135deg,rgba(236,244,238,.03) 0 12px,transparent 12px 24px);display:grid;place-items:center;text-align:center;padding:24px;min-height:220px}
-.paper .art{border-color:rgba(14,26,20,.22);background:repeating-linear-gradient(135deg,rgba(14,26,20,.035) 0 12px,transparent 12px 24px)}
-.art .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid currentColor;opacity:.5}
-.art b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-.art span{display:block;font-family:var(--serif);font-style:italic;font-size:20px;margin-top:6px;opacity:.85}
-.phone{aspect-ratio:9/17;max-width:300px;width:100%;justify-self:end;border-radius:40px;border:1px solid var(--line2);background:rgba(0,0,0,.25);padding:12px;animation:rise 1.4s .3s both;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.phone .art{height:100%;border-radius:30px;min-height:0}
-@media (max-width:900px){.phone{justify-self:center;max-width:220px}}
-@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.ogrid{grid-template-columns:1fr}.o.big{min-height:0}.bet{padding:24px}.next{grid-template-columns:1fr}.mv summary{grid-template-columns:40px 1fr 28px}}
+@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.bet{padding:24px}.next{grid-template-columns:1fr}}
 
 /* doc layout */
-.doc .in{display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
+.doc .in{max-width:1288px;display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
 .toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px}
 .toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:13.5px;color:var(--pi3);border-top:1px solid var(--pline);transition:color .3s}
 .toc a:last-child{border-bottom:1px solid var(--pline)}
@@ -108,28 +110,13 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .bet .eyebrow{position:relative}
 .bet p{position:relative;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.18;margin-top:12px}
 .bet p em{color:var(--mint)}
-/* movements accordion */
-.mv{margin-top:30px;border-top:1px solid var(--pink)}
-.mv details{border-bottom:1px solid var(--pline)}
-.mv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 28px;gap:14px;align-items:center;padding:20px 0}
-.mv summary::-webkit-details-marker{display:none}
-.mv summary small{font-family:var(--mono);font-size:12px;color:var(--gd)}
-.mv summary h3{font-weight:700;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.025em}
-.mv summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--pline);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s,color .3s}
-.mv details[open] summary i{transform:rotate(45deg);background:var(--pink);color:var(--paper);border-color:var(--pink)}
-.phone.shot{padding:10px;aspect-ratio:auto;margin:0;overflow:hidden;max-width:280px}
-.phone.shot img{display:block;width:100%;height:auto;border-radius:30px;image-rendering:auto}
-.shotf{margin:0;display:flex;flex-direction:column;gap:10px}
-.shotf img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.shotf figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.mv .body.wide,.mv .body.one{grid-template-columns:1fr}
-.mv .body:not(.wide):not(.one) .shotf img{max-width:200px;justify-self:center;margin-inline:auto}
-.gallery{margin-top:30px;display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:end}
-@media (max-width:760px){.gallery{grid-template-columns:1fr}}
-.mv .body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 0 26px 62px}
-.mv .body p{color:var(--pi2);font-size:16px}
-.mv .body .art{min-height:160px;color:var(--pink)}
-@media (max-width:760px){.mv .body{grid-template-columns:1fr;padding-left:0}}
+.tension{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:30px}
+.tension div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 var(--pline)}
+.tension small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pi3)}
+.tension div:last-child small{color:var(--gd)}
+.tension p{margin-top:8px;font-size:15.5px;color:var(--pink);line-height:1.45}
+.tension i{align-self:center;font-style:normal;font-size:22px;color:var(--gd)}
+@media (max-width:760px){.tension{grid-template-columns:1fr}.tension i{justify-self:center;transform:rotate(90deg)}}
 /* role */
 .role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
 .role div{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 0 var(--pline)}
@@ -167,33 +154,7 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .next .go{width:72px;height:72px;border-radius:50%;background:var(--on);color:var(--g0);display:grid;place-items:center;font-size:24px;transition:transform .5s var(--ease)}
 .nextp:hover .go{transform:rotate(-45deg) scale(1.06)}
 .note{font-size:12.5px;color:var(--on3);text-align:center;padding:14px 20px 4px}
-/* BV additions */
-.hshot{margin:0;align-self:center;border-radius:20px;padding:10px;background:rgba(0,0,0,.22);border:1px solid var(--line2);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);animation:rise 1.4s .3s both;transform:rotate(1.2deg)}
-.hshot img{display:block;width:100%;height:auto;border-radius:12px;background:#f4f4f4}
-.hshot figcaption{font-size:12px;color:var(--on3);padding:10px 4px 2px}
-.team{margin:30px 0 0;border-radius:18px;background:#fff;padding:14px;box-shadow:0 1px 0 var(--pline),0 24px 50px -30px rgba(14,26,20,.4)}
-.team img{display:block;width:100%;height:auto}
-.team figcaption{font-size:13px;color:var(--pi3);padding:10px 4px 0}
-.tension{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:30px}
-.tension div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 var(--pline)}
-.tension small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pi3)}
-.tension div:last-child small{color:var(--gd)}
-.tension p{margin-top:8px;font-size:15.5px;color:var(--pink);line-height:1.45}
-.tension i{align-self:center;font-style:normal;font-size:22px;color:var(--gd)}
-@media (max-width:760px){.tension{grid-template-columns:1fr}.tension i{justify-self:center;transform:rotate(90deg)}}
-.hshot.flat{transform:none;background:#fff}
-.hshot.photo img{background:#0b0b0b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.vis){transform:none}}
-.shotf img{width:auto!important;max-width:100%;max-height:620px;margin:0 auto;display:block}
-.navr{display:flex;align-items:center;gap:8px}
-.lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line2)}
-.lang button{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.1em;padding:8px 11px;border-radius:999px;color:var(--on3);transition:background .3s,color .3s}
-.lang button:hover{color:var(--on)}
-.lang button[aria-pressed="true"]{background:var(--on);color:var(--g0)}
-.lang button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-.i18n-fade{animation:i18n .45s var(--ease)}
-@keyframes i18n{from{opacity:.35}to{opacity:1}}
-@media (max-width:640px){.lang button{padding:8px 9px}}
 .achero .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(110px,13vw,152px)}
 .achero .ah-top{max-width:640px;display:flex;flex-direction:column;align-items:center}
 .achero .client{align-self:center}
@@ -203,7 +164,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .achero .glow{position:absolute;left:50%;top:30%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(191,240,210,.26),transparent 65%);filter:blur(60px);z-index:0;pointer-events:none}
 .achero .ahshot{position:relative;z-index:1;border-radius:14px;overflow:hidden;box-shadow:0 50px 110px -36px rgba(0,0,0,.65)}
 .achero .ahshot img{display:block;width:100%;height:auto}
-.achero .ah-visual .phone{justify-self:unset;margin:0 auto}
 .achero .ah-meta{margin-top:clamp(2px,.4vw,5px);display:flex;flex-direction:column;align-items:center;gap:26px}
 .achero .ah-meta .meta{justify-content:center;gap:13px}
 .achero .ah-meta .meta span{padding:16px 22px;border-radius:22px}
@@ -214,15 +174,187 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 /* header sem imagem; imagens integradas ao conteúdo */
 .achero .in{gap:0}
 .achero .ah-meta{margin-top:clamp(36px,4.5vw,56px)}
-.cfig{margin:32px 0 0;display:flex;flex-direction:column;gap:12px}
-.cfig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cfig figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.cfig.phone1 img{max-width:269px;margin-inline:auto}.cfig.phone1 figcaption{text-align:center}
-.cphones{margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.cphones .cp{margin:0;display:flex;flex-direction:column;gap:8px}
-.cphones img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cphones figcaption{font-size:12px;color:var(--pi3);line-height:1.4}
-@media (max-width:760px){.cphones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== visualização de telas (padrão reaproveitável) ===== */
+:root{--tint:#D5E5DA;--shot:0 0 0 1px rgba(9,13,11,.1),0 40px 70px -34px rgba(6,30,20,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* abertura: recortes legíveis em volta da tela inteira */
+.open::after{content:"";position:absolute;z-index:0;inset:-10% 10%;background:radial-gradient(closest-side,rgba(21,101,63,.6),transparent);pointer-events:none}
+.open .in{max-width:1288px;padding-block:clamp(56px,6vw,88px)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);align-items:start}
+.tile{display:block;position:relative}
+.crop{display:block;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;aspect-ratio:var(--ar);transition:transform .8s var(--ease)}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
+.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px;font-size:14px;font-weight:600;color:var(--on2);transition:color .3s}
+.tile:hover .crop{transform:translateY(-4px)}.tile:hover .tl{color:var(--mint)}
+/* --ar = proporção do recorte; --y = topo do recorte / (altura da tela - altura do recorte) */
+.t-cpf{grid-area:1/1/2/2;--ar:1125/980;--y:0%}
+.t-identidade{grid-area:2/1/4/2;--ar:1125/1338;--y:28.3%}
+.t-conta{grid-area:1/2/4/3;--ar:1125/2504;--y:0%}
+.t-deposito{grid-area:1/3/4/4;--ar:1125/2504;--y:0%}
+.onote{display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px;font-size:13.5px;color:var(--on2)}
+@media (max-width:900px){
+  .open .in{padding-inline:0;padding-block:28px 30px}
+  .mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 0;scrollbar-width:none}
+  .mosaic::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+  .crop{aspect-ratio:1125/2504}
+  .tile .tl{padding-bottom:18px}
+  .onote{margin:0 18px;flex-direction:column}
+}
+/* movimentos */
+.mvs{container-type:inline-size;margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(56px,7vw,104px)}
+.mvt{display:grid;gap:22px clamp(28px,4vw,56px)}
+.mvt small{font-family:var(--mono);font-size:12px;color:var(--gd)}
+.mvt h3{font-weight:800;font-size:clamp(27px,2.7vw,38px);line-height:1.06;letter-spacing:-.04em;margin-top:10px}
+.mvt header p{color:var(--pi2);font-size:17px;margin-top:16px;max-width:36em}
+.mvt .cap{font-size:14px;line-height:1.5;color:var(--pi2);max-width:34em}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,56px) 28px;border-radius:20px;overflow:clip}
+.s-green{background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
+.s-tint{background:var(--tint)}.s-ink{background:var(--grain),var(--ink)}
+/* .shot sem position: o botão .exp se ancora no canto do .stage, fora da tela */
+.shot{display:block;flex:none;width:min(320px,100%);border-radius:22px}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.shot:hover img{transform:translateY(-4px)}
+.exp{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--g0);box-shadow:0 0 0 1px rgba(14,26,20,.12),0 10px 24px -8px rgba(6,30,20,.5);transition:background .3s}
+.shot:hover .exp{background:var(--mint)}
+.full .shot+.shot{margin-top:72px}
+.full .shot:first-child .exp{right:auto;left:12px}
+.full .shot{width:min(320px,calc(50% - 20px))}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:1fr auto auto 1fr}
+.split header{grid-area:2/1}.split .cap{grid-area:3/1;border-top:1px solid var(--pline);padding-top:16px}.split .stage{grid-area:1/2/-1/3}
+.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.flip header,.flip .cap{grid-column:2}.flip .stage{grid-column:1}
+.inset{overflow:clip;background:var(--tint);border-radius:20px;padding:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) auto}
+.inset .stage{padding:0 60px 0 0;overflow:visible}.inset .stage .shot{width:320px}.inset .exp{right:0;bottom:0}
+.inset header p,.inset .cap{color:#3D4D44}.inset .cap{border-color:rgba(14,26,20,.16)}
+.text{grid-template-columns:1fr;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--on);border-radius:20px;padding:clamp(28px,5vw,64px)}
+.text small{color:var(--mint)}
+.text h3{font-size:clamp(30px,4vw,54px);max-width:11em}
+.text header p{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);line-height:1.24;letter-spacing:0;color:var(--on);max-width:27em;margin-top:clamp(24px,3vw,40px)}
+.paper :focus-visible{outline-color:var(--gd)}.s-green :focus-visible,.s-ink :focus-visible{outline-color:var(--mint)}
+.shot:focus-visible{border-radius:22px}
+/* sem folga ao lado da tela, o botão vai para baixo dela */
+@container (max-width:839px){.stage{padding-bottom:72px}}
+@container (max-width:680px){
+  .split,.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .split header,.split .stage,.split .cap{grid-area:auto;grid-column:1}
+  .split .cap{border:0;padding:0}
+  .inset .stage{padding:8px 0 60px}
+  .inset .stage .shot{width:min(320px,100%)}
+}
+@container (max-width:560px){
+  .stage{padding:28px 28px 72px}
+  .full .stage{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:28px 24px 72px;scrollbar-width:none}
+  .full .stage::-webkit-scrollbar{display:none}
+  .full .shot{position:relative;width:min(280px,83%);scroll-snap-align:start}.full .shot+.shot{margin-top:0}
+  .full .shot .exp,.full .shot:first-child .exp{left:auto;right:0;bottom:-58px}
+}
+/* ampliação */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(7,14,11,.97);color:var(--on);overflow:hidden}
+.lb::backdrop{background:rgba(7,14,11,.9)}
+.lb[open]{animation:fade .35s var(--ease)}
+.lbt{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lbt::-webkit-scrollbar{display:none}
+/* a largura manda: a tela nunca fica menor que na página; se não couber na altura, .lbs rola */
+.lbs{flex:0 0 100%;height:100%;margin:0;padding:32px 120px;display:grid;grid-template-columns:minmax(0,1fr) 480px minmax(0,1fr);grid-auto-rows:max-content;gap:clamp(28px,4vw,64px);align-content:safe center;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;scroll-snap-align:center;scroll-snap-stop:always}
+.lbs img{grid-column:2;display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 1px var(--line2)}
+.lbs figcaption{position:sticky;top:0;align-self:start;min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center;font-size:16px;color:var(--on2)}
+.lbs figcaption>*{max-width:20em}
+.lbs b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;color:var(--on);margin-bottom:12px}
+.lbn{position:absolute;z-index:2;top:32px;left:36px;font-family:var(--mono);font-size:13px;color:var(--on2);line-height:44px}
+.lbb{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--on);background:rgba(20,40,31,.9);border:1px solid var(--line2);transition:background .3s,color .3s}
+.lbb:hover{background:var(--on);color:var(--g0)}
+.lbb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.lb .x{top:30px;right:36px}.lb .p{left:36px;top:calc(50% - 24px)}.lb .n{right:36px;top:calc(50% - 24px)}
+@media (max-width:1160px){.lbs{padding-inline:100px;grid-template-columns:min(480px,50vw) minmax(0,1fr)}.lbs img{grid-column:1}}
+@media (max-width:900px) and (min-width:660px) and (max-height:520px){.lbs{padding:16px 76px;grid-template-columns:max(344px,50vw) minmax(0,1fr)}.lbs figcaption{min-height:calc(100dvh - 32px)}.lb .x{top:14px;right:14px}.lbn{top:14px;left:20px}.lb .p{left:14px}.lb .n{right:14px}}
+/* empilhado: barras em cima e embaixo, fora da tela; legenda antes da imagem */
+@media (max-width:659px),(max-width:900px) and (min-height:521px){
+  .lbt{margin-top:64px;height:calc(100% - 132px)}
+  .lbs{padding:4px 16px 20px;grid-template-columns:minmax(0,480px);gap:16px;justify-content:center}
+  .lbs img{border-radius:18px}
+  .lbs figcaption{position:static;order:-1;min-height:auto;align-items:center;text-align:center;font-size:14px;line-height:1.4}
+  .lbs figcaption>*{max-width:26em}
+  .lbs b{font-size:24px;margin-bottom:4px}
+  .lbn{top:10px;left:20px}.lb .x{top:8px;right:16px}
+  .lb .p,.lb .n{top:auto;bottom:10px}.lb .p{left:16px}.lb .n{right:16px}
+}
+/* ===== capturas horizontais, fotos e movimento só de texto ===== */
+.cut{display:block;position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.cut img,.shot .cut img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.shot:hover .cut img{transform:none}.tile:hover .cut,.tile:hover .tela{transform:translateY(-4px)}
+.solo .cut{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000}
+.solo .tl{padding-bottom:18px}
+@media (max-width:900px){.solo{margin-inline:18px}}
+/* aparelho desenhado na própria imagem, com cantos transparentes */
+.tela{display:block;transition:transform .8s var(--ease)}.tela img{display:block;width:100%;height:auto}
+.dev,.shot .dev{border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 28px 24px rgba(0,0,0,.4))}
+@media (max-width:900px){.dev,.shot .dev{filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 16px 12px rgba(0,0,0,.35))}}
+.trio{grid-template-columns:repeat(3,minmax(0,300px));grid-template-rows:auto;column-gap:clamp(24px,4vw,56px)}
+.trio .tl{padding-top:16px}
+@media (min-width:901px){.trio{justify-content:center;padding-bottom:40px}.trio .tile:nth-child(2){top:40px}}
+/* a imagem ocupa a largura do bloco; uma por .stage, com o botão no canto do fundo */
+.full.wide .shot{width:100%;border-radius:14px}
+.full.wide .shot+.shot{margin-top:0}
+.full.wide .shot .exp{left:auto;right:12px;bottom:12px}
+.full.wide .stage{padding:clamp(12px,2vw,28px) clamp(12px,2vw,28px) 72px;overflow:clip}
+.wide .cap+.stage{margin-top:clamp(12px,2vw,24px)}
+/* várias imagens juntas: o botão fica no canto de cada uma */
+.pics{display:grid;gap:12px;margin:0}.pics .shot,.many .shot{position:relative;width:100%}
+.pics.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pics .cut{border-radius:20px;box-shadow:none}
+.pics.foto{margin-top:30px}.foto .cap{font-size:14px;line-height:1.5;color:var(--pi2)}
+.pics.fluxos{gap:16px}.fluxos .cut{border-radius:14px;box-shadow:0 0 0 1px var(--pline)}
+.elet{aspect-ratio:1013/587}.fluxos .elet img{width:202.2%;max-width:none}
+.full.wide .stage.many{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:16px;padding:24px}
+.full.wide .stage.arte{grid-template-columns:.747fr 1.269fr}.arte .shot:first-child{grid-column:1/-1}
+/* os artefatos não têm canto livre: uma faixa embaixo de cada um recebe o botão */
+.arte .shot{padding-bottom:52px}.full.wide .arte .shot .exp{right:0;bottom:0}.full.wide .stage.arte{gap:12px 16px;padding-bottom:12px}
+.full.wide .stage.mapas{gap:16px;padding:8px 0;background:var(--ink)}.mapas .cut{border-radius:0;box-shadow:none}
+.mvt .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(20px,3vw,40px);max-width:none}
+@container (max-width:839px){.mapas .shot,.fluxos .shot:last-child{padding-bottom:52px}.full.wide .fluxos .shot:last-child .exp{right:0;bottom:0}.full.wide .mapas .shot .exp{bottom:8px}}
+/* movimento só de texto, leve */
+.plain{border-top:1px solid var(--pline);padding-top:28px}
+.plain header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(28px,4vw,56px)}
+.plain small{grid-column:1/-1}.plain header p{margin-top:12px}
+@container (max-width:680px){.mvt .caps{grid-template-columns:minmax(0,1fr)}.plain header{grid-template-columns:minmax(0,1fr)}.plain header p{margin-top:16px}.full.wide .stage.arte{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){
+  .full.wide .stage{overflow:clip;padding:12px 12px 72px}.full.wide .stage.many{padding:12px}.full.wide .stage.arte{padding-bottom:8px}.full.wide .stage.mapas{padding:8px 0}
+  .full.wide .shot{position:static}.full.wide .pics .shot,.full.wide .many .shot{position:relative}
+  .pics.two{gap:8px}.pics.two .cut{border-radius:14px}
+  .elet{aspect-ratio:611/587}.fluxos .elet img{width:335.2%}
+}
+/* no celular, só um trecho legível; a ampliação abre inteira */
+@media (max-width:560px){
+  .cut.part{aspect-ratio:var(--w)/var(--h)}
+  .cut.part img{position:absolute;max-width:none;width:calc(var(--iw)/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
+}
+/* quatro dados no cabeçalho: o último não fica sozinho em meia linha */
+@media (max-width:560px){.achero .ah-meta .meta span:last-child:nth-child(even){grid-column:1/-1}}
+/* ampliação de imagem horizontal: usa a largura livre, até a largura do arquivo (--fw) */
+.lbs img.dev{border-radius:0;box-shadow:none}
+.lbs.flat{padding:32px 100px;grid-template-columns:minmax(0,var(--fw));justify-content:center;gap:20px}
+.lbs.flat img{grid-column:1;border-radius:14px}
+.lbs.flat figcaption{position:static;min-height:0;align-items:center;text-align:center}
+.lbs.flat figcaption>*{max-width:40em}.lbs.flat b{font-size:clamp(24px,2.2vw,32px);margin-bottom:6px}
+/* foto: inteira na janela, com a legenda à vista */
+@media (min-width:901px) and (min-height:800px){.lbs.photo{grid-template-columns:minmax(0,min(var(--fw),calc((100dvh - 180px)*var(--ar))))}}
+.lbs.canz{border-bottom:84px solid transparent;background-clip:padding-box}
+.lbb.z{width:auto;border-radius:999px;padding:0 22px 0 18px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap;left:50%;bottom:24px;transform:translateX(-50%)}
+.lbb.z[hidden]{display:none}.zoomed .z .pl{display:none}
+.zoomed .lbt{overflow:hidden}
+.lbs.flat.zoom{display:block;padding:0;overflow:auto;overscroll-behavior:contain;border:solid transparent;border-width:92px 100px 84px;background-clip:padding-box}
+.lbs.zoom img{width:var(--fw);max-width:none;border-radius:0;box-shadow:none}.lbs.zoom figcaption{display:none}
+@media (max-width:659px),(max-width:900px) and (min-height:521px){
+  .lbs.flat{padding:4px 16px 20px;gap:16px}.lbs.flat img{border-radius:10px}.lbs.flat b{font-size:24px;margin-bottom:4px}
+  .lbs.flat.canz,.lbs.flat.zoom{border:0}.lbs.flat.zoom{padding:0}
+  .lbs.zoom img{width:min(var(--fw),1400px)}
+  .lbb.z{bottom:10px}
+}
+@media (max-width:900px) and (min-width:660px) and (max-height:520px){.lbs.flat{padding:16px 76px}.lbs.flat.zoom{padding:0;border-width:68px 76px}.lbs.canz{border-bottom-width:68px}.lbb.z{bottom:10px}}
+/* resultados: sem corte no celular */
+@media (max-width:560px){.ogrid{grid-template-columns:minmax(0,1fr)}.o,.o.big,.o.s2{grid-column:1;padding:22px}.o.big{gap:28px}.o.big b{font-size:min(90px,24vw)}}
+/* cabeçalho no celular: dados em duas colunas, para a primeira tela chegar antes */
+@media (max-width:560px){.chero.achero .in{padding-bottom:40px}.achero .ah-meta{width:100%}.achero .ah-meta .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.8em,50% - 4px)),1fr));gap:8px;width:100%;margin-top:0}.achero .ah-meta .meta span{min-width:0;overflow-wrap:anywhere;padding:12px 14px;border-radius:14px;text-align:left}.achero .ah-meta .meta span:first-child{grid-column:1/-1}.achero .ah-meta .meta small{font-size:10px}.achero .ah-meta .meta em{font-size:15px}}
 </style>
 
 <nav class="fnav" aria-label="História"><a class="back" href="/" target="_top">← Portfólio</a><div class="navr"><div class="prog" aria-hidden="true"><span class="lbl" id="plbl">Complexidade</span><span class="bar"><i id="pbar"></i></span></div><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></nav>
@@ -233,6 +365,19 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
     <div class="ah-meta"><div class="meta"><span><small>Papel</small><em>Design Manager</em></span><span><small>Duração</small><em>2 meses</em></span><span><small>Times</small><em>2 times</em></span><span><small>Complexidade</small><em>Alta</em></span></div></div>
   </div>
 </header>
+
+<!-- abertura visual -->
+<section class="panel ink open" aria-label="Telas do app">
+  <div class="in">
+    <div class="mosaic">
+      <a class="tile t-cpf" href="/assets/img/flutter-acesso-informe-cpf.webp" data-shot="0"><span class="crop"><img src="/assets/img/flutter-acesso-informe-cpf.webp" alt="Tela que pede o CPF para verificar se a pessoa já tem conta" width="1125" height="2504" decoding="async"></span><span class="tl">CPF <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-conta" href="/assets/img/flutter-acesso-conta-encontrada.webp" data-shot="1"><span class="crop"><img src="/assets/img/flutter-acesso-conta-encontrada.webp" alt="Tela de conta encontrada, com as opções de entrar com a senha ou com a conta Google" width="1125" height="2504" decoding="async"></span><span class="tl">Conta encontrada <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-deposito" href="/assets/img/flutter-acesso-primeiro-deposito.webp" data-shot="2"><span class="crop"><img src="/assets/img/flutter-acesso-primeiro-deposito.webp" alt="Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita." width="1125" height="2504" decoding="async"></span><span class="tl">Primeiro depósito <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+      <a class="tile t-identidade" href="/assets/img/flutter-acesso-confirmar-identidade.webp" data-shot="3"><span class="crop"><img src="/assets/img/flutter-acesso-confirmar-identidade.webp" alt="Confirmação de identidade com dicas para o reconhecimento facial." width="1125" height="2504" decoding="async"></span><span class="tl">Identidade <span class="sr">Ampliar tela</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+    </div>
+    <div class="onote"><p>CPF, conta encontrada, primeiro depósito e confirmação de identidade.</p><p>Telas em português, com dados fictícios.</p></div>
+  </div>
+</section>
 
 <section class="panel paper doc">
   <div class="in">
@@ -253,11 +398,15 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
         <span class="eyebrow">03 · A aposta estratégica</span><span class="s">a complexidade</span><h2>fica do lado da plataforma.</h2>
         <div class="bet rv"><span class="eyebrow">A aposta</span><p>Deixar a <em>complexidade do lado da plataforma</em> e auxiliar o usuário ao longo das diferentes jornadas de acesso.</p></div>
         <p class="t rv">Em vez de pedir ao usuário que entendesse as regras da plataforma, a plataforma assume essa complexidade e guia cada pessoa ao longo das diferentes jornadas de acesso.</p>
-        <figure class="cfig rv"><img src="/assets/img/147d07827013.webp" alt="A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar." width="1570" height="1668" loading="lazy" decoding="async"><figcaption>A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.</figcaption></figure>
       </article>
       <article class="chap" id="movimentos" data-l="Movimentos">
         <span class="eyebrow">04 · Movimentos</span><span class="s">quatro movimentos,</span><h2>uma entrada só.</h2>
-        <div class="mv rv"><details open><summary><small>M.01</small><h3>Identificar quem já tem conta</h3><i aria-hidden="true">+</i></summary><div class="body one"><p>A partir do CPF, a plataforma identifica automaticamente quem já possui conta e direciona para o fluxo correto: entrar com a senha ou com a conta Google, ou seguir para o cadastro.</p></div></details><details><summary><small>M.02</small><h3>Cadastro mais curto e transparente</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>Reduzimos e reorganizamos as telas de cadastro, com mais transparência e visibilidade das etapas. No primeiro depósito, a regra de pagar o PIX com uma conta no mesmo CPF aparece antes do pagamento, e não depois.</p><figure class="shotf"><img src="/assets/img/687e0517ae1b.webp" alt="Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita." width="676" height="1488" loading="lazy" decoding="async"><figcaption>Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita.</figcaption></figure></div></details><details><summary><small>M.03</small><h3>Recuperação de senha com validação facial</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>Simplificamos a recuperação de acesso combinando um processo baseado na senha com a validação facial, com orientações claras para o reconhecimento.</p><figure class="shotf"><img style="max-width:215px;margin-inline:auto" src="/assets/img/1d1657834c6f.webp" alt="Confirmação de identidade com dicas para o reconhecimento facial." width="430" height="936" loading="lazy" decoding="async"><figcaption>Confirmação de identidade com dicas para o reconhecimento facial.</figcaption></figure></div></details><details><summary><small>M.04</small><h3>Métricas desde o desenho</h3><i aria-hidden="true">+</i></summary><div class="body one"><p>Definimos com produto e engenharia as métricas que seriam acompanhadas em cada jornada, para medir o efeito de cada mudança.</p></div></details></div>
+        <div class="mvs">
+          <section class="mvt full rv"><header><small>M.01</small><h3>Identificar quem já tem conta</h3><p>A partir do CPF, a plataforma identifica automaticamente quem já possui conta e direciona para o fluxo correto: entrar com a senha ou com a conta Google, ou seguir para o cadastro.</p></header><div class="stage s-tint"><a class="shot" href="/assets/img/flutter-acesso-informe-cpf.webp" data-shot="0"><img src="/assets/img/flutter-acesso-informe-cpf.webp" alt="Tela que pede o CPF para verificar se a pessoa já tem conta" width="1125" height="2504" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a><a class="shot" href="/assets/img/flutter-acesso-conta-encontrada.webp" data-shot="1"><img src="/assets/img/flutter-acesso-conta-encontrada.webp" alt="Tela de conta encontrada, com as opções de entrar com a senha ou com a conta Google" width="1125" height="2504" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.</p></section>
+          <section class="mvt split rv"><header><small>M.02</small><h3>Cadastro mais curto e transparente</h3><p>Reduzimos e reorganizamos as telas de cadastro, com mais transparência e visibilidade das etapas. No primeiro depósito, a regra de pagar o PIX com uma conta no mesmo CPF aparece antes do pagamento, e não depois.</p></header><div class="stage s-green"><a class="shot" href="/assets/img/flutter-acesso-primeiro-deposito.webp" data-shot="2"><img src="/assets/img/flutter-acesso-primeiro-deposito.webp" alt="Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita." width="1125" height="2504" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita.</p></section>
+          <section class="mvt split inset rv"><header><small>M.03</small><h3>Recuperação de senha com validação facial</h3><p>Simplificamos a recuperação de acesso combinando um processo baseado na senha com a validação facial, com orientações claras para o reconhecimento.</p></header><div class="stage"><a class="shot" href="/assets/img/flutter-acesso-confirmar-identidade.webp" data-shot="3"><img src="/assets/img/flutter-acesso-confirmar-identidade.webp" alt="Confirmação de identidade com dicas para o reconhecimento facial." width="1125" height="2504" loading="lazy" decoding="async"><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar tela</span></a></div><p class="cap">Confirmação de identidade com dicas para o reconhecimento facial.</p></section>
+          <section class="mvt text rv"><header><small>M.04</small><h3>Métricas desde o desenho</h3><p>Definimos com produto e engenharia as métricas que seriam acompanhadas em cada jornada, para medir o efeito de cada mudança.</p></header></section>
+        </div>
       </article>
       <article class="chap" id="papel" data-l="Meu papel">
         <span class="eyebrow">05 · Meu papel</span><span class="s">liderar</span><h2>com a mão no fluxo.</h2>
@@ -272,7 +421,7 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 <section class="panel green oc" id="outcome" data-l="Valor gerado">
   <div class="in">
     <div class="head rv"><span class="eyebrow">06 · O valor gerado</span><span class="s">para o cliente</span><h2>e para o negócio.</h2></div>
-    <div class="ogrid rv"><div class="o big"><small>Resultado principal</small><div><b>−83%</b><span>nos chamados de atendimento.</span></div></div><div class="o"><small>Depósitos</small><b>+46%</b><span>primeiros depósitos realizados</span></div><div class="o"><small>Cadastros</small><b>+37%</b><span>cadastros finalizados</span></div><div class="o s2"><small>Recuperação</small><b>+37%</b><span>na taxa de recuperação de senha</span></div><div class="o s2"><small>Tempo</small><b>−1min20s</b><span>no tempo de conclusão da jornada</span></div></div>
+    <div class="ogrid rv"><div class="o big"><small>Resultado principal</small><div><b>−83%</b><span>nos chamados de atendimento.</span></div></div><div class="o"><small>Depósitos</small><b>+46%</b><span>primeiros depósitos realizados</span></div><div class="o"><small>Cadastros</small><b>+37%</b><span>cadastros finalizados</span></div><div class="o"><small>Recuperação</small><b>+37%</b><span>na taxa de recuperação de senha</span></div><div class="o"><small>Tempo</small><b>−1min20s</b><span>no tempo de conclusão da jornada</span></div></div>
     <p class="struct rv">A entrada na plataforma deixou de ser um conjunto de telas isoladas e passou a funcionar como uma jornada contínua: quem tem conta entra, quem não tem se cadastra com clareza, e quem esqueceu a senha recupera o acesso sem depender do suporte.</p>
   </div>
 </section>
@@ -286,6 +435,22 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 </section>
 
 <a class="panel green nextp" href="/cases/volkswagen" target="_top" style="display:block"><div class="next"><div><span class="eyebrow">Próxima história</span><span class="s" style="margin-top:12px">Volkswagen</span><h3>Do Brasil à China, o carro de 2027.</h3></div><span class="go" aria-hidden="true">→</span></div></a>
+
+<!-- ampliação das telas -->
+<dialog class="lb" id="lb" aria-label="Telas do app ampliadas">
+  <p class="lbn"><span id="lbi">1</span> / 4</p>
+  <button type="button" class="lbb x" aria-label="Fechar">✕</button>
+  <div class="lbt">
+    <figure class="lbs"><img src="/assets/img/flutter-acesso-informe-cpf.webp" alt="Tela que pede o CPF para verificar se a pessoa já tem conta" width="1125" height="2504" loading="lazy" decoding="async"><figcaption><b>CPF</b><span>A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/flutter-acesso-conta-encontrada.webp" alt="Tela de conta encontrada, com as opções de entrar com a senha ou com a conta Google" width="1125" height="2504" loading="lazy" decoding="async"><figcaption><b>Conta encontrada</b><span>A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/flutter-acesso-primeiro-deposito.webp" alt="Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita." width="1125" height="2504" loading="lazy" decoding="async"><figcaption><b>Primeiro depósito</b><span>Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita.</span></figcaption></figure>
+    <figure class="lbs"><img src="/assets/img/flutter-acesso-confirmar-identidade.webp" alt="Confirmação de identidade com dicas para o reconhecimento facial." width="1125" height="2504" loading="lazy" decoding="async"><figcaption><b>Identidade</b><span>Confirmação de identidade com dicas para o reconhecimento facial.</span></figcaption></figure>
+  </div>
+  <button type="button" class="lbb p" aria-label="Tela anterior">←</button>
+  <button type="button" class="lbb z" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/><path class="pl" d="M11 8.5v5"/></svg><span>Aproximar</span></button>
+  <button type="button" class="lbb n" aria-label="Próxima tela">→</button>
+  <p class="sr" aria-live="polite" id="lbl"></p>
+</dialog>
 
 <script>
 document.documentElement.classList.add("js");
@@ -301,11 +466,48 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.fo
 </script>
 
 <script>
+/* ===== ampliação das telas ===== */
+(()=>{
+const lb=document.getElementById("lb");if(!lb||!lb.showModal)return; /* sem suporte: o link abre a imagem */
+const track=lb.querySelector(".lbt"),slides=[...lb.querySelectorAll(".lbs")],num=document.getElementById("lbi"),live=document.getElementById("lbl"),zb=lb.querySelector(".z"),zt=zb.querySelector("span");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+let cur=0,from=null,lock=false,lt=0,rt=0;
+/* aproximar: só quando a imagem horizontal aparece com menos de 60% da largura do arquivo */
+function zoom(on){const s=slides[cur];slides.forEach(k=>k.classList.toggle("zoom",on&&k===s));lb.classList.toggle("zoomed",on);zt.textContent=on?"Afastar":"Aproximar";s.scrollTo({top:0,left:0,behavior:"instant"})}
+function zoomable(){const s=slides[cur],im=s.querySelector("img");
+ if(!s.classList.contains("zoom")){const can=s.hasAttribute("data-zoom")&&im.clientWidth<im.getAttribute("width")*.6,had=document.activeElement===zb;s.classList.toggle("canz",can);zb.hidden=!can;if(!can&&had)lb.querySelector(".n").focus()}}
+/* quem sai volta ao topo depois da transição; quem entra começa no topo */
+function mark(i){if(i!==cur){if(lb.classList.contains("zoomed"))zoom(false);slides[i].scrollTop=0;clearTimeout(rt);rt=setTimeout(()=>slides.forEach((s,k)=>{if(k!==cur)s.scrollTop=0}),600)}
+ cur=i;num.textContent=i+1;slides.forEach((s,k)=>s.inert=k!==i);live.textContent=slides[i].querySelector("b").textContent;zoomable()}
+function go(i,smooth){const n=slides.length,to=(i+n)%n,near=Math.abs(to-cur)===1;mark(to);lock=true;clearTimeout(lt);lt=setTimeout(()=>{lock=false;sync()},700);
+ track.scrollTo({left:slides[to].offsetLeft,behavior:smooth&&near&&!reduce.matches?"smooth":"instant"})}
+document.querySelectorAll("[data-shot]").forEach(a=>{a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();from=a;lb.showModal();document.documentElement.style.overflow="hidden";slides.forEach(s=>s.scrollTop=0);go(+a.dataset.shot,false);lb.querySelector(".x").focus()})});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.querySelector(".p").addEventListener("click",()=>go(cur-1,true));
+lb.querySelector(".n").addEventListener("click",()=>go(cur+1,true));
+zb.addEventListener("click",()=>{zoom(!lb.classList.contains("zoomed"));zoomable()});
+lb.addEventListener("click",e=>{if(!e.target.closest("button,img,figcaption>*"))lb.close()});
+lb.addEventListener("keydown",e=>{
+ const s=slides[cur],pg=s.clientHeight*.85,how=reduce.matches?"instant":"smooth";
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;
+  if(e.shiftKey&&lb.classList.contains("zoomed"))s.scrollBy({left:d*160,behavior:how});else go(cur+d,true)} /* Shift + seta: anda de lado na imagem aproximada */
+ const dy={ArrowUp:-80,ArrowDown:80,PageUp:-pg,PageDown:pg,Home:-s.scrollHeight,End:s.scrollHeight}[e.key];
+ if(dy){e.preventDefault();s.scrollBy({top:dy,behavior:how})}
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button:not([hidden])")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+function sync(){if(lock||!lb.open)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&slides[i])mark(i)}
+track.addEventListener("scroll",sync,{passive:true});
+addEventListener("resize",()=>{if(lb.open)go(cur,false)});
+lb.addEventListener("close",()=>{if(lb.classList.contains("zoomed"))zoom(false);document.documentElement.style.overflow="";live.textContent="";if(from)from.focus({preventScroll:true})});
+})();
+</script>
+
+<script>
 /* ===== i18n (PT/EN) ===== */
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TITLE_PT=document.title;
-const EN={"História Flutter · Cadastro e Acesso":"Story Flutter · Sign-up and Access","← Portfólio":"← Portfolio","Flutter · Cadastro e acesso":"Flutter · Sign-up and Access","de uma entrada que afastava":"from a sign-in that pushed people away","a um acesso que gera confiança.":"to an access experience that builds trust.","nos chamados de atendimento, com mais cadastros finalizados e mais primeiros depósitos.":"in support calls, with more completed sign-ups and more first deposits.","Papel":"Role","Duração":"Duration","2 meses":"2 months","Times":"Teams","2 times":"2 teams","Complexidade":"Complexity","Alta":"High","A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.":"Based on the CPF (tax ID), the platform identifies who already has an account and shows the right path to sign in.","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","A aposta":"The bet","Movimentos":"Movements","Meu papel":"My role","O valor gerado":"The value created","Aprendizados":"Learnings","01 · A complexidade":"01 · The complexity","muita gente tentando entrar,":"lots of people trying to get in,","pouca gente chegando.":"few of them making it through.","A Flutter tinha uma grande quantidade de chamados ligados à recuperação de acesso. Usuários que já tinham conta tentavam criar uma conta nova em vez de entrar, e o fluxo de cadastro tinha um bounce alto.":"Flutter had a large volume of support tickets related to access recovery. Users who already had an account would try to create a new one instead of signing in, and the sign-up flow had a high bounce rate.","O cadastro era":"Sign-up was","transacional":"transactional",": já pedia um primeiro depósito para validar a conta bancária. Cada etapa sem clareza virava abandono ou um chamado no suporte, com resultados em queda e":": it already required a first deposit to validate the bank account. Every unclear step turned into abandonment or a support ticket, with results trending down and","suporte sobrecarregado":"overloaded support","times atuando na jornada de entrada":"teams working on the entry journey","jornadas: acesso, cadastro e recuperação":"journeys: access, sign-up and recovery","1º":"1st","depósito exigido já no cadastro":"deposit required right at sign-up","02 · O que precisava mudar":"02 · What needed to change","o problema não era uma tela,":"the problem wasn't one screen,","era a jornada fragmentada.":"it was the fragmented journey.","De":"From","Experiências fragmentadas, pensadas tela a tela, sem visibilidade da jornada de entrada.":"Fragmented experiences, designed screen by screen, with no visibility into the entry journey.","Para":"To","Continuidade de experiência, do primeiro acesso à recuperação de senha.":"Continuity of experience, from first access to password recovery.","Fluxos e ações com pouca clareza.":"Flows and actions with little clarity.","Complexidade da plataforma que não era traduzida para o usuário.":"Platform complexity that wasn't translated for the user.","Comunicação que transmitia pouca confiança.":"Communication that conveyed little trust.","Usuários com conta criando contas novas.":"Users with an account creating new ones.","Suporte sobrecarregado com pedidos de acesso.":"Support overloaded with access requests.","03 · A aposta estratégica":"03 · The strategic bet","a complexidade":"the complexity","fica do lado da plataforma.":"stays on the platform's side.","Deixar a":"Leave","complexidade do lado da plataforma":"the complexity on the platform's side","e auxiliar o usuário ao longo das diferentes jornadas de acesso.":"and help the user along the different access journeys.","Em vez de pedir ao usuário que entendesse as regras da plataforma, a plataforma assume essa complexidade e guia cada pessoa ao longo das diferentes jornadas de acesso.":"Instead of asking the user to understand the platform's rules, the platform takes on that complexity and guides each person through the different access journeys.","04 · Movimentos":"04 · Movements","quatro movimentos,":"four moves,","uma entrada só.":"a single entry point.","Identificar quem já tem conta":"Identify who already has an account","A partir do CPF, a plataforma identifica automaticamente quem já possui conta e direciona para o fluxo correto: entrar com a senha ou com a conta Google, ou seguir para o cadastro.":"Based on the CPF (tax ID), the platform automatically identifies who already has an account and routes them to the right flow: sign in with a password or Google account, or continue to sign-up.","Cadastro mais curto e transparente":"A shorter, more transparent sign-up","Reduzimos e reorganizamos as telas de cadastro, com mais transparência e visibilidade das etapas. No primeiro depósito, a regra de pagar o PIX com uma conta no mesmo CPF aparece antes do pagamento, e não depois.":"We reduced and reorganized the sign-up screens, with more transparency and visibility into each step. For the first deposit, the rule that the PIX payment must come from an account under the same CPF now appears before payment, not after.","Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita.":"First deposit with the steps visible and the same-CPF PIX rule made explicit.","Recuperação de senha com validação facial":"Password recovery with facial validation","Simplificamos a recuperação de acesso combinando um processo baseado na senha com a validação facial, com orientações claras para o reconhecimento.":"We simplified access recovery by combining a password-based process with facial validation, with clear guidance for recognition.","Confirmação de identidade com dicas para o reconhecimento facial.":"Identity confirmation with tips for facial recognition.","Métricas desde o desenho":"Metrics built in from the design","Definimos com produto e engenharia as métricas que seriam acompanhadas em cada jornada, para medir o efeito de cada mudança.":"We defined, together with product and engineering, the metrics that would be tracked for each journey, to measure the effect of each change.","05 · Meu papel":"05 · My role","liderar":"leading","com a mão no fluxo.":"with a hand in the flow.","Atuei junto com design, produto e engenharia, do desenho das jornadas à definição das métricas.":"I worked alongside design, product and engineering, from mapping the journeys to defining the metrics.","Prioridade":"Priority","Organizar o sprint":"Organize the sprint","Ajudei na priorização das demandas durante os ciclos de sprint.":"I helped prioritize demands during sprint cycles.","Prototipar as jornadas":"Prototype the journeys","Prototipei e contribuí ativamente no desenho e refino das telas.":"I prototyped and actively contributed to designing and refining the screens.","Ponte":"Bridge","Intermediar soluções":"Bridge solutions","Conectei as soluções de design com produto e engenharia.":"I connected design solutions with product and engineering.","Métricas":"Metrics","Medir o resultado":"Measure the result","Contribuí na definição das métricas e no acompanhamento dos resultados.":"I contributed to defining metrics and tracking results.","06 · O valor gerado":"06 · The value created","para o cliente":"for the client","e para o negócio.":"and for the business.","Resultado principal":"Main result","nos chamados de atendimento.":"in support calls.","Depósitos":"Deposits","primeiros depósitos realizados":"first deposits made","Cadastros":"Sign-ups","cadastros finalizados":"completed sign-ups","Recuperação":"Recovery","na taxa de recuperação de senha":"in the password recovery rate","Tempo":"Time","no tempo de conclusão da jornada":"in the time to complete the journey","A entrada na plataforma deixou de ser um conjunto de telas isoladas e passou a funcionar como uma jornada contínua: quem tem conta entra, quem não tem se cadastra com clareza, e quem esqueceu a senha recupera o acesso sem depender do suporte.":"Signing into the platform stopped being a set of isolated screens and became a continuous journey: people with an account sign in, people without one sign up with clarity, and people who forgot their password recover access without depending on support.","07 · Aprendizados":"07 · Learnings","“Deixar a complexidade do lado da plataforma e":"“Leave the complexity on the platform's side and","auxiliar o usuário":"help the user","ao longo das diferentes jornadas de acesso.”":"along the different access journeys.”","Olhar cadastro, acesso e recuperação como uma única jornada mostrou que boa parte do problema não estava em uma tela, mas na passagem entre elas.":"Looking at sign-up, access and recovery as a single journey showed that much of the problem wasn't in any one screen, but in the handoff between them.","Atuar de forma hands-on, junto de produto e engenharia, encurtou o caminho entre a decisão de design e o resultado medido.":"Working hands-on, alongside product and engineering, shortened the distance between a design decision and its measured result.","Próxima história":"Next story","Do Brasil à China, o carro de 2027.":"From Brazil to China, the 2027 car."};
+const EN={"História Flutter · Cadastro e Acesso":"Flutter · Sign-up and Access Story","← Portfólio":"← Portfolio","Flutter · Cadastro e acesso":"Flutter · Sign-up and Access","de uma entrada que afastava":"from a sign-in that pushed people away","a um acesso que gera confiança.":"to an access experience that builds trust.","nos chamados de atendimento, com mais cadastros finalizados e mais primeiros depósitos.":"in support calls, with more completed sign-ups and more first deposits.","Papel":"Role","Duração":"Duration","2 meses":"2 months","Times":"Teams","2 times":"2 teams","Complexidade":"Complexity","Alta":"High","A partir do CPF, a plataforma identifica quem já tem conta e mostra o caminho certo para entrar.":"Based on the CPF (tax ID), the platform identifies who already has an account and shows the right path to sign in.","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","A aposta":"The bet","Movimentos":"Movements","Meu papel":"My role","O valor gerado":"The value created","Aprendizados":"Learnings","01 · A complexidade":"01 · The complexity","muita gente tentando entrar,":"lots of people trying to get in,","pouca gente chegando.":"few of them making it through.","A Flutter tinha uma grande quantidade de chamados ligados à recuperação de acesso. Usuários que já tinham conta tentavam criar uma conta nova em vez de entrar, e o fluxo de cadastro tinha um bounce alto.":"Flutter had a large volume of support tickets related to access recovery. Users who already had an account would try to create a new one instead of signing in, and the sign-up flow had a high bounce rate.","O cadastro era":"Sign-up was","transacional":"transactional",": já pedia um primeiro depósito para validar a conta bancária. Cada etapa sem clareza virava abandono ou um chamado no suporte, com resultados em queda e":": it already required a first deposit to validate the bank account. Every unclear step turned into abandonment or a support ticket, with results trending down and","suporte sobrecarregado":"overloaded support","times atuando na jornada de entrada":"teams working on the entry journey","jornadas: acesso, cadastro e recuperação":"journeys: access, sign-up and recovery","1º":"1st","depósito exigido já no cadastro":"deposit required right at sign-up","02 · O que precisava mudar":"02 · What needed to change","o problema não era uma tela,":"the problem wasn't one screen,","era a jornada fragmentada.":"it was the fragmented journey.","De":"From","Experiências fragmentadas, pensadas tela a tela, sem visibilidade da jornada de entrada.":"Fragmented experiences, designed screen by screen, with no visibility into the entry journey.","Para":"To","Continuidade de experiência, do primeiro acesso à recuperação de senha.":"Continuity of experience, from first access to password recovery.","Fluxos e ações com pouca clareza.":"Flows and actions with little clarity.","Complexidade da plataforma que não era traduzida para o usuário.":"Platform complexity that wasn't translated for the user.","Comunicação que transmitia pouca confiança.":"Communication that conveyed little trust.","Usuários com conta criando contas novas.":"Users with an account creating new ones.","Suporte sobrecarregado com pedidos de acesso.":"Support overloaded with access requests.","03 · A aposta estratégica":"03 · The strategic bet","a complexidade":"the complexity","fica do lado da plataforma.":"stays on the platform's side.","Deixar a":"Leave","complexidade do lado da plataforma":"the complexity on the platform's side","e auxiliar o usuário ao longo das diferentes jornadas de acesso.":"and help the user along the different access journeys.","Em vez de pedir ao usuário que entendesse as regras da plataforma, a plataforma assume essa complexidade e guia cada pessoa ao longo das diferentes jornadas de acesso.":"Instead of asking the user to understand the platform's rules, the platform takes on that complexity and guides each person through the different access journeys.","04 · Movimentos":"04 · Movements","quatro movimentos,":"four moves,","uma entrada só.":"a single entry point.","Identificar quem já tem conta":"Identify who already has an account","A partir do CPF, a plataforma identifica automaticamente quem já possui conta e direciona para o fluxo correto: entrar com a senha ou com a conta Google, ou seguir para o cadastro.":"Based on the CPF (tax ID), the platform automatically identifies who already has an account and routes them to the right flow: sign in with a password or Google account, or continue to sign-up.","Cadastro mais curto e transparente":"A shorter, more transparent sign-up","Reduzimos e reorganizamos as telas de cadastro, com mais transparência e visibilidade das etapas. No primeiro depósito, a regra de pagar o PIX com uma conta no mesmo CPF aparece antes do pagamento, e não depois.":"We reduced and reorganized the sign-up screens, with more transparency and visibility into each step. For the first deposit, the rule that the PIX payment must come from an account under the same CPF now appears before payment, not after.","Primeiro depósito com as etapas visíveis e a regra do PIX no mesmo CPF explícita.":"First deposit with the steps visible and the same-CPF PIX rule made explicit.","Recuperação de senha com validação facial":"Password recovery with facial validation","Simplificamos a recuperação de acesso combinando um processo baseado na senha com a validação facial, com orientações claras para o reconhecimento.":"We simplified access recovery by combining a password-based process with facial validation, with clear guidance for recognition.","Confirmação de identidade com dicas para o reconhecimento facial.":"Identity confirmation with tips for facial recognition.","Métricas desde o desenho":"Metrics built in from the design","Definimos com produto e engenharia as métricas que seriam acompanhadas em cada jornada, para medir o efeito de cada mudança.":"We defined, together with product and engineering, the metrics that would be tracked for each journey, to measure the effect of each change.","05 · Meu papel":"05 · My role","liderar":"leading","com a mão no fluxo.":"with a hand in the flow.","Atuei junto com design, produto e engenharia, do desenho das jornadas à definição das métricas.":"I worked alongside design, product and engineering, from mapping the journeys to defining the metrics.","Prioridade":"Priority","Organizar o sprint":"Organize the sprint","Ajudei na priorização das demandas durante os ciclos de sprint.":"I helped prioritize demands during sprint cycles.","Prototipar as jornadas":"Prototype the journeys","Prototipei e contribuí ativamente no desenho e refino das telas.":"I prototyped and actively contributed to designing and refining the screens.","Ponte":"Bridge","Intermediar soluções":"Bridge solutions","Conectei as soluções de design com produto e engenharia.":"I connected design solutions with product and engineering.","Métricas":"Metrics","Medir o resultado":"Measure the result","Contribuí na definição das métricas e no acompanhamento dos resultados.":"I contributed to defining metrics and tracking results.","06 · O valor gerado":"06 · The value created","para o cliente":"for the client","e para o negócio.":"and for the business.","Resultado principal":"Main result","nos chamados de atendimento.":"in support calls.","Depósitos":"Deposits","primeiros depósitos realizados":"first deposits made","Cadastros":"Sign-ups","cadastros finalizados":"completed sign-ups","Recuperação":"Recovery","na taxa de recuperação de senha":"in the password recovery rate","Tempo":"Time","no tempo de conclusão da jornada":"in the time to complete the journey","A entrada na plataforma deixou de ser um conjunto de telas isoladas e passou a funcionar como uma jornada contínua: quem tem conta entra, quem não tem se cadastra com clareza, e quem esqueceu a senha recupera o acesso sem depender do suporte.":"Signing into the platform stopped being a set of isolated screens and became a continuous journey: people with an account sign in, people without one sign up with clarity, and people who forgot their password recover access without depending on support.","07 · Aprendizados":"07 · Learnings","“Deixar a complexidade do lado da plataforma e":"“Leave the complexity on the platform's side and","auxiliar o usuário":"help the user","ao longo das diferentes jornadas de acesso.”":"along the different access journeys.”","Olhar cadastro, acesso e recuperação como uma única jornada mostrou que boa parte do problema não estava em uma tela, mas na passagem entre elas.":"Looking at sign-up, access and recovery as a single journey showed that much of the problem wasn't in any one screen, but in the handoff between them.","Atuar de forma hands-on, junto de produto e engenharia, encurtou o caminho entre a decisão de design e o resultado medido.":"Working hands-on, alongside product and engineering, shortened the distance between a design decision and its measured result.","Próxima história":"Next story","Do Brasil à China, o carro de 2027.":"From Brazil to China, the 2027 car.","História":"Story","Idioma":"Language","Aproximar":"Zoom in","Afastar":"Zoom out","Fechar":"Close","Tela que pede o CPF para verificar se a pessoa já tem conta":"Screen asking for the tax ID (CPF) to check whether the person already has an account","Tela de conta encontrada, com as opções de entrar com a senha ou com a conta Google":"Account found screen, with the options to sign in with the password or a Google account","Telas do app":"App screens","Ampliar tela":"Enlarge screen","Telas do app ampliadas":"Enlarged app screens","Tela anterior":"Previous screen","Próxima tela":"Next screen","CPF":"Tax ID","Conta encontrada":"Account found","Primeiro depósito":"First deposit","Identidade":"Identity","CPF, conta encontrada, primeiro depósito e confirmação de identidade.":"Tax ID, account found, first deposit and identity confirmation.","Telas em português, com dados fictícios.":"Screens in Portuguese, with fictitious data.","História · iGaming":"Story · iGaming","O que mudar":"What to change","Valor gerado":"Value created"};
 const ORIG=new WeakMap(),ATTR=new WeakMap();let lang="pt";
 const norm=t=>t.replace(/\s+/g," ").trim();
 function trText(n){const pe=n.parentElement;if(!pe||pe.closest("script,style"))return;
