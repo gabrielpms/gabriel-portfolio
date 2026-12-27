@@ -45,7 +45,7 @@ Seis peças verticais com cantos transparentes: `<img class="dev">`, sem `.crop`
 Três peças de 280px não cabem lado a lado nos 813px do bloco. No M.02 elas ficam em duas colunas, com a do meio deslocada, e viram a faixa deslizante já publicada quando o bloco tem até 560px. Só nesta página, no segundo `<style>`:
 
 ```css
-@container (min-width:561px){
+@container (min-width:560.01px){
   .full .stage.pecas{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:clamp(24px,4vw,56px)}
   .pecas .shot,.full .pecas .shot+.shot{position:relative;width:100%;margin:0;padding-bottom:56px}
   .pecas .shot:nth-child(1){grid-area:1/1}
