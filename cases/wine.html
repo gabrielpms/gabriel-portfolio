@@ -55,6 +55,8 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .prog .bar{width:90px;height:2px;border-radius:2px;background:rgba(236,244,238,.15);overflow:hidden}
 .prog .bar i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
 @media (max-width:640px){.prog .lbl{display:none}.fnav{left:22px;right:22px;top:20px}}
+
+/* language switch */
 .navr{display:flex;align-items:center;gap:8px}
 .lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(12,20,16,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line2)}
 .lang button{all:unset;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.1em;padding:8px 11px;border-radius:999px;color:var(--on3);transition:background .3s,color .3s}
@@ -80,19 +82,10 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .meta em{font-style:normal;font-weight:600;font-size:14px}
 @media (max-width:900px){.chero .in{grid-template-columns:1fr}}
 
-/* artifact placeholders */
-.art{position:relative;border-radius:18px;border:1px dashed rgba(236,244,238,.28);background:repeating-linear-gradient(135deg,rgba(236,244,238,.03) 0 12px,transparent 12px 24px);display:grid;place-items:center;text-align:center;padding:24px;min-height:220px}
-.paper .art{border-color:rgba(14,26,20,.22);background:repeating-linear-gradient(135deg,rgba(14,26,20,.035) 0 12px,transparent 12px 24px)}
-.art .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid currentColor;opacity:.5}
-.art b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-.art span{display:block;font-family:var(--serif);font-style:italic;font-size:20px;margin-top:6px;opacity:.85}
-.phone{aspect-ratio:9/17;max-width:300px;width:100%;justify-self:end;border-radius:40px;border:1px solid var(--line2);background:rgba(0,0,0,.25);padding:12px;animation:rise 1.4s .3s both;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.phone .art{height:100%;border-radius:30px;min-height:0}
-@media (max-width:900px){.phone{justify-self:center;max-width:220px}}
-@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.ogrid{grid-template-columns:1fr}.o.big{min-height:0}.bet{padding:24px}.next{grid-template-columns:1fr}.mv summary{grid-template-columns:40px 1fr 28px}}
+@media (max-width:560px){body{padding:8px}.panel{border-radius:20px;margin-bottom:8px}.in{padding:64px 18px}.chero .in{padding-top:96px}.bet{padding:24px}.next{grid-template-columns:1fr}}
 
 /* doc layout */
-.doc .in{display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
+.doc .in{max-width:1288px;display:grid;grid-template-columns:220px 1fr;gap:clamp(28px,5vw,72px)}
 .toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px}
 .toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:13.5px;color:var(--pi3);border-top:1px solid var(--pline);transition:color .3s}
 .toc a:last-child{border-bottom:1px solid var(--pline)}
@@ -117,28 +110,13 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .bet .eyebrow{position:relative}
 .bet p{position:relative;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.18;margin-top:12px}
 .bet p em{color:var(--mint)}
-/* movements accordion */
-.mv{margin-top:30px;border-top:1px solid var(--pink)}
-.mv details{border-bottom:1px solid var(--pline)}
-.mv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 28px;gap:14px;align-items:center;padding:20px 0}
-.mv summary::-webkit-details-marker{display:none}
-.mv summary small{font-family:var(--mono);font-size:12px;color:var(--gd)}
-.mv summary h3{font-weight:700;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.025em}
-.mv summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--pline);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s,color .3s}
-.mv details[open] summary i{transform:rotate(45deg);background:var(--pink);color:var(--paper);border-color:var(--pink)}
-.phone.shot{padding:10px;aspect-ratio:auto;margin:0;overflow:hidden;max-width:280px}
-.phone.shot img{display:block;width:100%;height:auto;border-radius:30px;image-rendering:auto}
-.shotf{margin:0;display:flex;flex-direction:column;gap:10px}
-.shotf img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.shotf figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.mv .body.wide,.mv .body.one{grid-template-columns:1fr}
-.mv .body:not(.wide):not(.one) .shotf img{max-width:200px;justify-self:center;margin-inline:auto}
-.gallery{margin-top:30px;display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:end}
-@media (max-width:760px){.gallery{grid-template-columns:1fr}}
-.mv .body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 0 26px 62px}
-.mv .body p{color:var(--pi2);font-size:16px}
-.mv .body .art{min-height:160px;color:var(--pink)}
-@media (max-width:760px){.mv .body{grid-template-columns:1fr;padding-left:0}}
+.tension{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:30px}
+.tension div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 var(--pline)}
+.tension small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pi3)}
+.tension div:last-child small{color:var(--gd)}
+.tension p{margin-top:8px;font-size:15.5px;color:var(--pink);line-height:1.45}
+.tension i{align-self:center;font-style:normal;font-size:22px;color:var(--gd)}
+@media (max-width:760px){.tension{grid-template-columns:1fr}.tension i{justify-self:center;transform:rotate(90deg)}}
 /* role */
 .role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
 .role div{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 0 var(--pline)}
@@ -176,22 +154,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .next .go{width:72px;height:72px;border-radius:50%;background:var(--on);color:var(--g0);display:grid;place-items:center;font-size:24px;transition:transform .5s var(--ease)}
 .nextp:hover .go{transform:rotate(-45deg) scale(1.06)}
 .note{font-size:12.5px;color:var(--on3);text-align:center;padding:14px 20px 4px}
-/* BV additions */
-.hshot{margin:0;align-self:center;border-radius:20px;padding:10px;background:rgba(0,0,0,.22);border:1px solid var(--line2);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);animation:rise 1.4s .3s both;transform:rotate(1.2deg)}
-.hshot img{display:block;width:100%;height:auto;border-radius:12px;background:#f4f4f4}
-.hshot figcaption{font-size:12px;color:var(--on3);padding:10px 4px 2px}
-.team{margin:30px 0 0;border-radius:18px;background:#fff;padding:14px;box-shadow:0 1px 0 var(--pline),0 24px 50px -30px rgba(14,26,20,.4)}
-.team img{display:block;width:100%;height:auto}
-.team figcaption{font-size:13px;color:var(--pi3);padding:10px 4px 0}
-.tension{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:30px}
-.tension div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 var(--pline)}
-.tension small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pi3)}
-.tension div:last-child small{color:var(--gd)}
-.tension p{margin-top:8px;font-size:15.5px;color:var(--pink);line-height:1.45}
-.tension i{align-self:center;font-style:normal;font-size:22px;color:var(--gd)}
-@media (max-width:760px){.tension{grid-template-columns:1fr}.tension i{justify-self:center;transform:rotate(90deg)}}
-.hshot.flat{transform:none;background:#fff}
-.hshot.photo img{background:#0b0b0b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.vis){transform:none}}
 .achero .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(110px,13vw,152px)}
 .achero .ah-top{max-width:640px;display:flex;flex-direction:column;align-items:center}
@@ -202,32 +164,206 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .achero .glow{position:absolute;left:50%;top:30%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(191,240,210,.26),transparent 65%);filter:blur(60px);z-index:0;pointer-events:none}
 .achero .ahshot{position:relative;z-index:1;border-radius:14px;overflow:hidden;box-shadow:0 50px 110px -36px rgba(0,0,0,.65)}
 .achero .ahshot img{display:block;width:100%;height:auto}
-.achero .ah-visual .phone{justify-self:unset;margin:0 auto}
 .achero .ah-meta{margin-top:clamp(2px,.4vw,5px);display:flex;flex-direction:column;align-items:center;gap:26px}
 .achero .ah-meta .meta{justify-content:center;gap:13px}
 .achero .ah-meta .meta span{padding:16px 22px;border-radius:22px}
 .achero .ah-meta .meta small{font-size:16px}
 .achero .ah-meta .meta em{font-size:22px}
 @media (max-width:760px){.achero h1{font-size:clamp(32px,7.5vw,48px)}}
-.achero .ahbar{display:flex;align-items:center;gap:7px;padding:10px 13px;background:#E8E8E8}
-.achero .ahbar i{width:9px;height:9px;border-radius:50%;flex:none}
-.achero .ahbar i:nth-child(1){background:#FF5F57}
-.achero .ahbar i:nth-child(2){background:#FEBC2E}
-.achero .ahbar i:nth-child(3){background:#28C840}
-.achero .ahbar span{margin-left:6px;font-size:10.5px;color:#8A8A8A;background:#fff;padding:3px 14px;border-radius:999px;font-family:var(--mono)}
 
 /* header sem imagem; imagens integradas ao conteúdo */
 .achero .in{gap:0}
 .achero .ah-meta{margin-top:clamp(36px,4.5vw,56px)}
-.cfig{margin:32px 0 0;display:flex;flex-direction:column;gap:12px}
-.cfig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cfig figcaption{font-size:13px;color:var(--pi3);line-height:1.45}
-.cfig.phone1 img{max-width:269px;margin-inline:auto}.cfig.phone1 figcaption{text-align:center}
-.cphones{margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.cphones .cp{margin:0;display:flex;flex-direction:column;gap:8px}
-.cphones img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pline);box-shadow:0 24px 50px -30px rgba(14,26,20,.5);background:#fff}
-.cphones figcaption{font-size:12px;color:var(--pi3);line-height:1.4}
-@media (max-width:760px){.cphones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== visualização de telas (padrão reaproveitável) ===== */
+:root{--tint:#D5E5DA;--shot:0 0 0 1px rgba(9,13,11,.1),0 40px 70px -34px rgba(6,30,20,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* abertura: recortes legíveis em volta da tela inteira */
+.open::after{content:"";position:absolute;z-index:0;inset:-10% 10%;background:radial-gradient(closest-side,rgba(21,101,63,.6),transparent);pointer-events:none}
+.open .in{max-width:1288px;padding-block:clamp(56px,6vw,88px)}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);align-items:start}
+.tile{display:block;position:relative}
+.crop{display:block;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;aspect-ratio:var(--ar);transition:transform .8s var(--ease)}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
+.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px;font-size:14px;font-weight:600;color:var(--on2);transition:color .3s}
+.tile:hover .crop{transform:translateY(-4px)}.tile:hover .tl{color:var(--mint)}
+/* --ar = proporção do recorte; --y = topo do recorte / (altura da tela - altura do recorte) */
+.t-cpf{grid-area:1/1/2/2;--ar:1125/980;--y:0%}
+.t-identidade{grid-area:2/1/4/2;--ar:1125/1338;--y:28.3%}
+.t-conta{grid-area:1/2/4/3;--ar:1125/2504;--y:0%}
+.t-deposito{grid-area:1/3/4/4;--ar:1125/2504;--y:0%}
+.onote{display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px;font-size:13.5px;color:var(--on2)}
+@media (max-width:900px){
+  .open .in{padding-inline:0;padding-block:28px 30px}
+  .mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 0;scrollbar-width:none}
+  .mosaic::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+  .crop{aspect-ratio:1125/2504}
+  .tile .tl{padding-bottom:18px}
+  .onote{margin:0 18px;flex-direction:column}
+}
+/* movimentos */
+.mvs{container-type:inline-size;margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(56px,7vw,104px)}
+.mvt{display:grid;gap:22px clamp(28px,4vw,56px)}
+.mvt small{font-family:var(--mono);font-size:12px;color:var(--gd)}
+.mvt h3{font-weight:800;font-size:clamp(27px,2.7vw,38px);line-height:1.06;letter-spacing:-.04em;margin-top:10px}
+.mvt header p{color:var(--pi2);font-size:17px;margin-top:16px;max-width:36em}
+.mvt .cap{font-size:14px;line-height:1.5;color:var(--pi2);max-width:34em}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,56px) 28px;border-radius:20px;overflow:clip}
+.s-green{background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
+.s-tint{background:var(--tint)}.s-ink{background:var(--grain),var(--ink)}
+/* .shot sem position: o botão .exp se ancora no canto do .stage, fora da tela */
+.shot{display:block;flex:none;width:min(320px,100%);border-radius:22px}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.shot:hover img{transform:translateY(-4px)}
+.exp{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--g0);box-shadow:0 0 0 1px rgba(14,26,20,.12),0 10px 24px -8px rgba(6,30,20,.5);transition:background .3s}
+.shot:hover .exp{background:var(--mint)}
+.full .shot+.shot{margin-top:72px}
+.full .shot:first-child .exp{right:auto;left:12px}
+.full .shot{width:min(320px,calc(50% - 20px))}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:1fr auto auto 1fr}
+.split header{grid-area:2/1}.split .cap{grid-area:3/1;border-top:1px solid var(--pline);padding-top:16px}.split .stage{grid-area:1/2/-1/3}
+.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.flip header,.flip .cap{grid-column:2}.flip .stage{grid-column:1}
+.inset{overflow:clip;background:var(--tint);border-radius:20px;padding:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) auto}
+.inset .stage{padding:0 60px 0 0;overflow:visible}.inset .stage .shot{width:320px}.inset .exp{right:0;bottom:0}
+.inset header p,.inset .cap{color:#3D4D44}.inset .cap{border-color:rgba(14,26,20,.16)}
+.text{grid-template-columns:1fr;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--on);border-radius:20px;padding:clamp(28px,5vw,64px)}
+.text small{color:var(--mint)}
+.text h3{font-size:clamp(30px,4vw,54px);max-width:11em}
+.text header p{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);line-height:1.24;letter-spacing:0;color:var(--on);max-width:27em;margin-top:clamp(24px,3vw,40px)}
+.paper :focus-visible{outline-color:var(--gd)}.s-green :focus-visible,.s-ink :focus-visible{outline-color:var(--mint)}
+.shot:focus-visible{border-radius:22px}
+/* sem folga ao lado da tela, o botão vai para baixo dela */
+@container (max-width:839px){.stage{padding-bottom:72px}}
+@container (max-width:680px){
+  .split,.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .split header,.split .stage,.split .cap{grid-area:auto;grid-column:1}
+  .split .cap{border:0;padding:0}
+  .inset .stage{padding:8px 0 60px}
+  .inset .stage .shot{width:min(320px,100%)}
+}
+@container (max-width:560px){
+  .stage{padding:28px 28px 72px}
+  .full .stage{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:28px 24px 72px;scrollbar-width:none}
+  .full .stage::-webkit-scrollbar{display:none}
+  .full .shot{position:relative;width:min(280px,83%);scroll-snap-align:start}.full .shot+.shot{margin-top:0}
+  .full .shot .exp,.full .shot:first-child .exp{left:auto;right:0;bottom:-58px}
+}
+/* ampliação */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(7,14,11,.97);color:var(--on);overflow:hidden}
+.lb::backdrop{background:rgba(7,14,11,.9)}
+.lb[open]{animation:fade .35s var(--ease)}
+.lbt{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lbt::-webkit-scrollbar{display:none}
+/* a largura manda: a tela nunca fica menor que na página; se não couber na altura, .lbs rola */
+.lbs{flex:0 0 100%;height:100%;margin:0;padding:32px 120px;display:grid;grid-template-columns:minmax(0,1fr) 480px minmax(0,1fr);grid-auto-rows:max-content;gap:clamp(28px,4vw,64px);align-content:safe center;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;scroll-snap-align:center;scroll-snap-stop:always}
+.lbs img{grid-column:2;display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 1px var(--line2)}
+.lbs figcaption{position:sticky;top:0;align-self:start;min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center;font-size:16px;color:var(--on2)}
+.lbs figcaption>*{max-width:20em}
+.lbs b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;color:var(--on);margin-bottom:12px}
+.lbn{position:absolute;z-index:2;top:32px;left:36px;font-family:var(--mono);font-size:13px;color:var(--on2);line-height:44px}
+.lbb{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--on);background:rgba(20,40,31,.9);border:1px solid var(--line2);transition:background .3s,color .3s}
+.lbb:hover{background:var(--on);color:var(--g0)}
+.lbb:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.lb .x{top:30px;right:36px}.lb .p{left:36px;top:calc(50% - 24px)}.lb .n{right:36px;top:calc(50% - 24px)}
+@media (max-width:1160px){.lbs{padding-inline:100px;grid-template-columns:min(480px,50vw) minmax(0,1fr)}.lbs img{grid-column:1}}
+@media (max-width:900px) and (min-width:660px) and (max-height:520px){.lbs{padding:16px 76px;grid-template-columns:max(344px,50vw) minmax(0,1fr)}.lbs figcaption{min-height:calc(100dvh - 32px)}.lb .x{top:14px;right:14px}.lbn{top:14px;left:20px}.lb .p{left:14px}.lb .n{right:14px}}
+/* empilhado: barras em cima e embaixo, fora da tela; legenda antes da imagem */
+@media (max-width:659px),(max-width:900px) and (min-height:521px){
+  .lbt{margin-top:64px;height:calc(100% - 132px)}
+  .lbs{padding:4px 16px 20px;grid-template-columns:minmax(0,480px);gap:16px;justify-content:center}
+  .lbs img{border-radius:18px}
+  .lbs figcaption{position:static;order:-1;min-height:auto;align-items:center;text-align:center;font-size:14px;line-height:1.4}
+  .lbs figcaption>*{max-width:26em}
+  .lbs b{font-size:24px;margin-bottom:4px}
+  .lbn{top:10px;left:20px}.lb .x{top:8px;right:16px}
+  .lb .p,.lb .n{top:auto;bottom:10px}.lb .p{left:16px}.lb .n{right:16px}
+}
+/* ===== capturas horizontais, fotos e movimento só de texto ===== */
+.cut{display:block;position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
+.cut img,.shot .cut img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.shot:hover .cut img{transform:none}.tile:hover .cut,.tile:hover .tela{transform:translateY(-4px)}
+.solo .cut{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000}
+.solo .tl{padding-bottom:18px}
+@media (max-width:900px){.solo{margin-inline:18px}}
+/* aparelho desenhado na própria imagem, com cantos transparentes */
+.tela{display:block;transition:transform .8s var(--ease)}.tela img{display:block;width:100%;height:auto}
+.dev,.shot .dev{border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 28px 24px rgba(0,0,0,.4))}
+@media (max-width:900px){.dev,.shot .dev{filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 16px 12px rgba(0,0,0,.35))}}
+.trio{grid-template-columns:repeat(3,minmax(0,300px));grid-template-rows:auto;column-gap:clamp(24px,4vw,56px)}
+.trio .tl{padding-top:16px}
+@media (min-width:901px){.trio{justify-content:center;padding-bottom:40px}.trio .tile:nth-child(2){top:40px}}
+/* a imagem ocupa a largura do bloco; uma por .stage, com o botão no canto do fundo */
+.full.wide .shot{width:100%;border-radius:14px}
+.full.wide .shot+.shot{margin-top:0}
+.full.wide .shot .exp{left:auto;right:12px;bottom:12px}
+.full.wide .stage{padding:clamp(12px,2vw,28px) clamp(12px,2vw,28px) 72px;overflow:clip}
+.wide .cap+.stage{margin-top:clamp(12px,2vw,24px)}
+/* várias imagens juntas: o botão fica no canto de cada uma */
+.pics{display:grid;gap:12px;margin:0}.pics .shot,.many .shot{position:relative;width:100%}
+.pics.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pics .cut{border-radius:20px;box-shadow:none}
+.pics.foto{margin-top:30px}.foto .cap{font-size:14px;line-height:1.5;color:var(--pi2)}
+.pics.fluxos{gap:16px}.fluxos .cut{border-radius:14px;box-shadow:0 0 0 1px var(--pline)}
+.elet{aspect-ratio:1013/587}.fluxos .elet img{width:202.2%;max-width:none}
+.full.wide .stage.many{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:16px;padding:24px}
+.full.wide .stage.arte{grid-template-columns:.747fr 1.269fr}.arte .shot:first-child{grid-column:1/-1}
+/* os artefatos não têm canto livre: uma faixa embaixo de cada um recebe o botão */
+.arte .shot{padding-bottom:52px}.full.wide .arte .shot .exp{right:0;bottom:0}.full.wide .stage.arte{gap:12px 16px;padding-bottom:12px}
+.full.wide .stage.mapas{gap:16px;padding:8px 0;background:var(--ink)}.mapas .cut{border-radius:0;box-shadow:none}
+.mvt .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(20px,3vw,40px);max-width:none}
+@container (max-width:839px){.mapas .shot,.fluxos .shot:last-child{padding-bottom:52px}.full.wide .fluxos .shot:last-child .exp{right:0;bottom:0}.full.wide .mapas .shot .exp{bottom:8px}}
+/* movimento só de texto, leve */
+.plain{border-top:1px solid var(--pline);padding-top:28px}
+.plain header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(28px,4vw,56px)}
+.plain small{grid-column:1/-1}.plain header p{margin-top:12px}
+@container (max-width:680px){.mvt .caps{grid-template-columns:minmax(0,1fr)}.plain header{grid-template-columns:minmax(0,1fr)}.plain header p{margin-top:16px}.full.wide .stage.arte{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){
+  .full.wide .stage{overflow:clip;padding:12px 12px 72px}.full.wide .stage.many{padding:12px}.full.wide .stage.arte{padding-bottom:8px}.full.wide .stage.mapas{padding:8px 0}
+  .full.wide .shot{position:static}.full.wide .pics .shot,.full.wide .many .shot{position:relative}
+  .pics.two{gap:8px}.pics.two .cut{border-radius:14px}
+  .elet{aspect-ratio:611/587}.fluxos .elet img{width:335.2%}
+}
+/* no celular, só um trecho legível; a ampliação abre inteira */
+@media (max-width:560px){
+  .cut.part{aspect-ratio:var(--w)/var(--h)}
+  .cut.part img{position:absolute;max-width:none;width:calc(var(--iw)/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
+}
+/* quatro dados no cabeçalho: o último não fica sozinho em meia linha */
+@media (max-width:560px){.achero .ah-meta .meta span:last-child:nth-child(even){grid-column:1/-1}}
+/* ampliação de imagem horizontal: usa a largura livre, até a largura do arquivo (--fw) */
+.lbs img.dev{border-radius:0;box-shadow:none}
+.lbs.flat{padding:32px 100px;grid-template-columns:minmax(0,var(--fw));justify-content:center;gap:20px}
+.lbs.flat img{grid-column:1;border-radius:14px}
+.lbs.flat figcaption{position:static;min-height:0;align-items:center;text-align:center}
+.lbs.flat figcaption>*{max-width:40em}.lbs.flat b{font-size:clamp(24px,2.2vw,32px);margin-bottom:6px}
+/* foto: inteira na janela, com a legenda à vista */
+@media (min-width:901px) and (min-height:800px){.lbs.photo{grid-template-columns:minmax(0,min(var(--fw),calc((100dvh - 180px)*var(--ar))))}}
+.lbs.canz{border-bottom:84px solid transparent;background-clip:padding-box}
+.lbb.z{width:auto;border-radius:999px;padding:0 22px 0 18px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap;left:50%;bottom:24px;transform:translateX(-50%)}
+.lbb.z[hidden]{display:none}.zoomed .z .pl{display:none}
+.zoomed .lbt{overflow:hidden}
+.lbs.flat.zoom{display:block;padding:0;overflow:auto;overscroll-behavior:contain;border:solid transparent;border-width:92px 100px 84px;background-clip:padding-box}
+.lbs.zoom img{width:var(--fw);max-width:none;border-radius:0;box-shadow:none}.lbs.zoom figcaption{display:none}
+@media (max-width:659px),(max-width:900px) and (min-height:521px){
+  .lbs.flat{padding:4px 16px 20px;gap:16px}.lbs.flat img{border-radius:10px}.lbs.flat b{font-size:24px;margin-bottom:4px}
+  .lbs.flat.canz,.lbs.flat.zoom{border:0}.lbs.flat.zoom{padding:0}
+  .lbs.zoom img{width:min(var(--fw),1400px)}
+  .lbb.z{bottom:10px}
+}
+@media (max-width:900px) and (min-width:660px) and (max-height:520px){.lbs.flat{padding:16px 76px}.lbs.flat.zoom{padding:0;border-width:68px 76px}.lbs.canz{border-bottom-width:68px}.lbb.z{bottom:10px}}
+/* resultados: sem corte no celular */
+@media (max-width:560px){.ogrid{grid-template-columns:minmax(0,1fr)}.o,.o.big,.o.s2{grid-column:1;padding:22px}.o.big{gap:28px}.o.big b{font-size:min(90px,24vw)}}
+/* cabeçalho no celular: dados em duas colunas, para a primeira tela chegar antes */
+@media (max-width:560px){.chero.achero .in{padding-bottom:40px}.achero .ah-meta{width:100%}.achero .ah-meta .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.8em,50% - 4px)),1fr));gap:8px;width:100%;margin-top:0}.achero .ah-meta .meta span{min-width:0;overflow-wrap:anywhere;padding:12px 14px;border-radius:14px;text-align:left}.achero .ah-meta .meta span:first-child{grid-column:1/-1}.achero .ah-meta .meta small{font-size:10px}.achero .ah-meta .meta em{font-size:15px}}
+</style>
+<style>
+/* só desta página */
+/* resultados em duas colunas: o último bloco ocupa a linha */
+@media (min-width:561px) and (max-width:860px){.o:last-child:nth-child(even){grid-column:1/-1}}
+/* resultados: a palavra mais longa da linha define a letra, para não cortar */
+.o{container-type:inline-size}
+.o.s2 b{font-size:min(clamp(40px,4.4vw,60px),19.6cqi)}
+.o.big b{font-size:min(clamp(90px,11vw,160px),31cqi);white-space:nowrap}
 </style>
 
 <nav class="fnav" aria-label="História"><a class="back" href="/" target="_top">← Portfólio</a><div class="navr"><div class="prog" aria-hidden="true"><span class="lbl" id="plbl">Complexidade</span><span class="bar"><i id="pbar"></i></span></div><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></nav>
@@ -238,6 +374,14 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
     <div class="ah-meta"><div class="meta"><span><small>Papel</small><em>Liderança hands-on</em></span><span><small>Duração</small><em>2 meses</em></span><span><small>Time</small><em>4 pessoas</em></span><span><small>Complexidade</small><em>Alta</em></span></div></div>
   </div>
 </header>
+
+<!-- abertura visual -->
+<section class="panel ink open" aria-label="Página de produto">
+  <div class="in">
+    <a class="tile solo" href="/assets/img/wine-pagina-de-produto.webp" data-shot="0"><span class="cut part" style="--iw:1210;--x:402;--y:116;--w:407;--h:673"><img src="/assets/img/wine-pagina-de-produto.webp" alt="Página do vinho Parede Caiada Tinto, com comentário do sommelier, avaliação, preço para sócio e não sócio e botão de adicionar" width="2420" height="1578" decoding="async"></span><span class="tl">Página de produto <span class="sr">Ampliar imagem</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
+    <div class="onote"><p>Nova página de produto da Wine.com.br.</p><p>Telas em português.</p></div>
+  </div>
+</section>
 
 <section class="panel paper doc">
   <div class="in">
@@ -258,11 +402,15 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
         <span class="eyebrow">03 · A aposta estratégica</span><span class="s">preparar o ecossistema</span><h2>para um público mais diverso.</h2>
         <div class="bet rv"><span class="eyebrow">A aposta</span><p>Tratar o redesign como <em>preparação do ecossistema digital,</em> conectando loja, checkout, área do cliente e recomendação.</p></div>
         <p class="t rv">Não era só uma nova interface: era reorganizar a experiência de compra em torno de um novo perfil de consumidor, com dados de BI e tecnologia nova por baixo.</p>
-        <figure class="cfig rv"><img src="/assets/img/46290423bf14.webp" alt="Nova página de produto da Wine.com.br." width="1784" height="1152" loading="lazy" decoding="async"><figcaption>Nova página de produto da Wine.com.br.</figcaption></figure>
       </article>
       <article class="chap" id="movimentos" data-l="Movimentos">
         <span class="eyebrow">04 · Movimentos</span><span class="s">quatro frentes,</span><h2>uma nova experiência.</h2>
-        <div class="mv rv"><details open><summary><small>M.01</small><h3>Reestruturação da loja</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>Reestruturamos as estratégias de apresentação de produtos, a arquitetura e a informação, com foco no consumidor jovem, relacionando rótulos, características e avaliações.</p><figure class="shotf"><img src="/assets/img/acff80f306f0.webp" alt="Ficha técnica do vinho, pensada para quem está começando." width="1293" height="671" loading="lazy" decoding="async"><figcaption>Ficha técnica do vinho, pensada para quem está começando.</figcaption></figure></div></details><details><summary><small>M.02</small><h3>Novo checkout</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>O checkout era uma das etapas mais críticas da jornada. Reestruturamos a experiência para dar clareza a preços e taxas e facilitar descontos e cupons, reduzindo o abandono.</p><figure class="shotf"><img src="/assets/img/f2ea72979847.webp" alt="Novo checkout." width="895" height="576" loading="lazy" decoding="async"><figcaption>Novo checkout.</figcaption></figure></div></details><details><summary><small>M.03</small><h3>Nova área do cliente</h3><i aria-hidden="true">+</i></summary><div class="body wide"><p>Pensada para escalar, já que o negócio queria oferecer mais assinaturas e funcionalidades. Repensamos a arquitetura e a experiência com foco em facilidade de uso e engajamento contínuo.</p><figure class="shotf"><img src="/assets/img/554935bab350.webp" alt="Área do cliente com foco no acompanhamento do pedido." width="895" height="574" loading="lazy" decoding="async"><figcaption>Área do cliente com foco no acompanhamento do pedido.</figcaption></figure></div></details><details><summary><small>M.04</small><h3>Recomendação de produtos</h3><i aria-hidden="true">+</i></summary><div class="body one"><p>Com a nova estrutura e o projeto de personas feito com o time de BI, desenvolvi com a tecnologia uma ferramenta de recomendação baseada nas características e no gosto do consumidor, que adicionou R$ 1 milhão de receita por mês.</p></div></details></div>
+        <div class="mvs">
+          <section class="mvt full wide rv"><header><small>M.01</small><h3>Reestruturação da loja</h3><p>Reestruturamos as estratégias de apresentação de produtos, a arquitetura e a informação, com foco no consumidor jovem, relacionando rótulos, características e avaliações.</p></header><div class="stage s-tint"><a class="shot" href="/assets/img/wine-ficha-tecnica.webp" data-shot="1"><span class="cut part" style="--iw:1293;--x:738;--y:56;--w:482;--h:464"><img src="/assets/img/wine-ficha-tecnica.webp" alt="Ficha técnica com uva, região, teor alcoólico, temperatura de serviço e harmonização, e uma taça que explica olfato, visual e gosto" width="2586" height="1342" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><p class="cap">Ficha técnica do vinho, pensada para quem está começando.</p></section>
+          <section class="mvt full wide rv"><header><small>M.02</small><h3>Novo checkout</h3><p>O checkout era uma das etapas mais críticas da jornada. Reestruturamos a experiência para dar clareza a preços e taxas e facilitar descontos e cupons, reduzindo o abandono.</p></header><div class="stage s-green"><a class="shot" href="/assets/img/wine-checkout.webp" data-shot="2"><span class="cut part" style="--iw:1194;--x:813;--y:90;--w:378;--h:676"><img src="/assets/img/wine-checkout.webp" alt="Etapa de endereço do checkout, com o resumo ao lado: prazo, subtotal, taxa de entrega, cupom e total" width="2388" height="1542" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><p class="cap">Novo checkout.</p></section>
+          <section class="mvt full wide rv"><header><small>M.03</small><h3>Nova área do cliente</h3><p>Pensada para escalar, já que o negócio queria oferecer mais assinaturas e funcionalidades. Repensamos a arquitetura e a experiência com foco em facilidade de uso e engajamento contínuo.</p></header><div class="stage s-tint"><a class="shot" href="/assets/img/wine-area-do-cliente.webp" data-shot="3"><span class="cut part" style="--iw:1223;--x:10;--y:130;--w:278;--h:520"><img src="/assets/img/wine-area-do-cliente.webp" alt="Área do cliente com o menu da conta e o último pedido em quatro etapas, do pedido realizado à entrega" width="2446" height="1546" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><p class="cap">Área do cliente com foco no acompanhamento do pedido.</p></section>
+          <section class="mvt text rv"><header><small>M.04</small><h3>Recomendação de produtos</h3><p>Com a nova estrutura e o projeto de personas feito com o time de BI, desenvolvi com a tecnologia uma ferramenta de recomendação baseada nas características e no gosto do consumidor, que adicionou R$ 1 milhão de receita por mês.</p></header></section>
+        </div>
       </article>
       <article class="chap" id="papel" data-l="Meu papel">
         <span class="eyebrow">05 · Meu papel</span><span class="s">design, gestão</span><h2>e articulação com o negócio.</h2>
@@ -292,6 +440,21 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 
 <a class="panel green nextp" href="/cases/ze-delivery" target="_top" style="display:block"><div class="next"><div><span class="eyebrow">Próxima história</span><span class="s" style="margin-top:12px">Zé Delivery</span><h3>De testes isolados a uma prática contínua.</h3></div><span class="go" aria-hidden="true">→</span></div></a>
 
+<dialog class="lb" id="lb" aria-label="Imagens ampliadas">
+  <p class="lbn"><span id="lbi">1</span> / 4</p>
+  <button type="button" class="lbb x" aria-label="Fechar">✕</button>
+  <div class="lbt">
+    <figure class="lbs flat" style="--fw:2420px" data-zoom><img src="/assets/img/wine-pagina-de-produto.webp" alt="Página do vinho Parede Caiada Tinto, com comentário do sommelier, avaliação, preço para sócio e não sócio e botão de adicionar" width="2420" height="1578" loading="lazy" decoding="async"><figcaption><b>Página de produto</b><span>Nova página de produto da Wine.com.br.</span></figcaption></figure>
+    <figure class="lbs flat" style="--fw:2586px" data-zoom><img src="/assets/img/wine-ficha-tecnica.webp" alt="Ficha técnica com uva, região, teor alcoólico, temperatura de serviço e harmonização, e uma taça que explica olfato, visual e gosto" width="2586" height="1342" loading="lazy" decoding="async"><figcaption><b>Ficha técnica</b><span>Ficha técnica do vinho, pensada para quem está começando.</span></figcaption></figure>
+    <figure class="lbs flat" style="--fw:2388px" data-zoom><img src="/assets/img/wine-checkout.webp" alt="Etapa de endereço do checkout, com o resumo ao lado: prazo, subtotal, taxa de entrega, cupom e total" width="2388" height="1542" loading="lazy" decoding="async"><figcaption><b>Checkout</b><span>Novo checkout.</span></figcaption></figure>
+    <figure class="lbs flat" style="--fw:2446px" data-zoom><img src="/assets/img/wine-area-do-cliente.webp" alt="Área do cliente com o menu da conta e o último pedido em quatro etapas, do pedido realizado à entrega" width="2446" height="1546" loading="lazy" decoding="async"><figcaption><b>Área do cliente</b><span>Área do cliente com foco no acompanhamento do pedido.</span></figcaption></figure>
+  </div>
+  <button type="button" class="lbb p" aria-label="Imagem anterior">←</button>
+  <button type="button" class="lbb z" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/><path class="pl" d="M11 8.5v5"/></svg><span>Aproximar</span></button>
+  <button type="button" class="lbb n" aria-label="Próxima imagem">→</button>
+  <p class="sr" aria-live="polite" id="lbl"></p>
+</dialog>
+
 <script>
 document.documentElement.classList.add("js");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -304,12 +467,50 @@ const fnav=document.querySelector('.fnav');let lastY=scrollY;function navHide(){
 let t=false;addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(()=>{frame();navHide();t=false})}},{passive:true});frame();
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(e=>io.observe(e))}else document.querySelectorAll(".rv").forEach(e=>e.classList.add("vis"));
 </script>
+
+<script>
+/* ===== ampliação das telas ===== */
+(()=>{
+const lb=document.getElementById("lb");if(!lb||!lb.showModal)return; /* sem suporte: o link abre a imagem */
+const track=lb.querySelector(".lbt"),slides=[...lb.querySelectorAll(".lbs")],num=document.getElementById("lbi"),live=document.getElementById("lbl"),zb=lb.querySelector(".z"),zt=zb.querySelector("span");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+let cur=0,from=null,lock=false,lt=0,rt=0;
+/* aproximar: só quando a imagem horizontal aparece com menos de 60% da largura do arquivo */
+function zoom(on){const s=slides[cur];slides.forEach(k=>k.classList.toggle("zoom",on&&k===s));lb.classList.toggle("zoomed",on);zt.textContent=on?"Afastar":"Aproximar";s.scrollTo({top:0,left:0,behavior:"instant"})}
+function zoomable(){const s=slides[cur],im=s.querySelector("img");
+ if(!s.classList.contains("zoom")){const can=s.hasAttribute("data-zoom")&&im.clientWidth<im.getAttribute("width")*.75,had=document.activeElement===zb;s.classList.toggle("canz",can);zb.hidden=!can;if(!can&&had)lb.querySelector(".n").focus()}}
+/* quem sai volta ao topo depois da transição; quem entra começa no topo */
+function mark(i){if(i!==cur){if(lb.classList.contains("zoomed"))zoom(false);slides[i].scrollTop=0;clearTimeout(rt);rt=setTimeout(()=>slides.forEach((s,k)=>{if(k!==cur)s.scrollTop=0}),600)}
+ cur=i;num.textContent=i+1;slides.forEach((s,k)=>s.inert=k!==i);live.textContent=slides[i].querySelector("b").textContent;zoomable()}
+function go(i,smooth){const n=slides.length,to=(i+n)%n,near=Math.abs(to-cur)===1;mark(to);lock=true;clearTimeout(lt);lt=setTimeout(()=>{lock=false;sync()},700);
+ track.scrollTo({left:slides[to].offsetLeft,behavior:smooth&&near&&!reduce.matches?"smooth":"instant"})}
+document.querySelectorAll("[data-shot]").forEach(a=>{a.setAttribute("aria-haspopup","dialog");a.addEventListener("click",e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();from=a;lb.showModal();document.documentElement.style.overflow="hidden";slides.forEach(s=>s.scrollTop=0);go(+a.dataset.shot,false);lb.querySelector(".x").focus()})});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.querySelector(".p").addEventListener("click",()=>go(cur-1,true));
+lb.querySelector(".n").addEventListener("click",()=>go(cur+1,true));
+zb.addEventListener("click",()=>{zoom(!lb.classList.contains("zoomed"));zoomable()});
+lb.addEventListener("click",e=>{if(!e.target.closest("button,img,figcaption>*"))lb.close()});
+lb.addEventListener("keydown",e=>{
+ const s=slides[cur],pg=s.clientHeight*.85,how=reduce.matches?"instant":"smooth";
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;
+  if(e.shiftKey&&lb.classList.contains("zoomed"))s.scrollBy({left:d*160,behavior:how});else go(cur+d,true)} /* Shift + seta: anda de lado na imagem aproximada */
+ const dy={ArrowUp:-80,ArrowDown:80,PageUp:-pg,PageDown:pg,Home:-s.scrollHeight,End:s.scrollHeight}[e.key];
+ if(dy){e.preventDefault();s.scrollBy({top:dy,behavior:how})}
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button:not([hidden])")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+function sync(){if(lock||!lb.open)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&slides[i])mark(i)}
+track.addEventListener("scroll",sync,{passive:true});
+addEventListener("resize",()=>{if(lb.open)go(cur,false)});
+lb.addEventListener("close",()=>{if(lb.classList.contains("zoomed"))zoom(false);document.documentElement.style.overflow="";live.textContent="";if(from)from.focus({preventScroll:true})});
+})();
+</script>
+
 <script>
 /* ===== i18n (PT/EN) ===== */
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TITLE_PT=document.title;
-const EN={"História Wine.com.br":"Wine.com.br Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","Idioma":"Language","de uma loja para iniciados":"from a store for connoisseurs","ao novo consumidor de vinho.":"to the new wine consumer.","1 mi":"1M","de reais por mês em receita, adicionados pela ferramenta de recomendação de produtos.":"in reais a month in revenue, added by the product recommendation tool.","Papel":"Role","Liderança hands-on":"Hands-on leadership","Duração":"Duration","2 meses":"2 months","Time":"Team","4 pessoas":"4 people","Alta":"High","Nova página de produto da Wine.com.br.":"New Wine.com.br product page.","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","O que mudar":"What to change","A aposta":"The bet","Movimentos":"Moves","Meu papel":"My role","O valor gerado":"The value created","Valor gerado":"Value created","Aprendizados":"Lessons","01 · A complexidade":"01 · The complexity","líder de mercado,":"market leader,","com uma experiência que ficou para trás.":"with an experience that fell behind.","A Wine.com.br se tornou líder na América Latina, com mais de 100 mil assinantes no clube e campeã de vendas de vinho online.":"Wine.com.br became the leader in Latin America, with more than 100,000 club subscribers, and the top seller of wine online.","Mas a experiência":"But the experience","não acompanhou":"didn't keep up with","as necessidades de um novo público:":"the needs of a new audience:","mais jovem e com pouco conhecimento":"younger, with little knowledge","do mundo do vinho.":"of the wine world.","100 mil+":"100K+","assinantes no clube":"club subscribers","de projeto":"project length","frentes de trabalho":"workstreams","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","o catálogo.":"the catalog.","De":"From","Uma loja pensada para quem já entende de vinho, com checkout confuso e área do cliente difícil de escalar.":"A store designed for people who already know wine, with a confusing checkout and a customer area that was hard to scale.","Para":"To","Uma experiência que ajuda o novo consumidor a escolher, com checkout claro, área do cliente escalável e recomendação personalizada.":"An experience that helps the new consumer choose, with a clear checkout, a scalable customer area and personalized recommendations.","Apresentar os produtos de um jeito que o consumidor jovem entendesse.":"Present products in a way the younger consumer could understand.","Dar clareza de preços, taxas, descontos e cupons no checkout.":"Bring clarity to prices, fees, discounts and coupons at checkout.","Preparar a área do cliente para novas assinaturas e funcionalidades.":"Prepare the customer area for new subscriptions and features.","Recomendar vinhos a partir das características e do gosto de cada pessoa.":"Recommend wines based on each person's characteristics and taste.","03 · A aposta estratégica":"03 · The strategic bet","preparar o ecossistema":"prepare the ecosystem","para um público mais diverso.":"for a more diverse audience.","Tratar o redesign como":"Treat the redesign as","preparação do ecossistema digital,":"preparation of the digital ecosystem,","conectando loja, checkout, área do cliente e recomendação.":"connecting store, checkout, customer area and recommendations.","Não era só uma nova interface: era reorganizar a experiência de compra em torno de um novo perfil de consumidor, com dados de BI e tecnologia nova por baixo.":"It wasn't just a new interface: it was reorganizing the shopping experience around a new consumer profile, backed by BI data and new technology underneath.","04 · Movimentos":"04 · Moves","quatro frentes,":"four workstreams,","uma nova experiência.":"one new experience.","Reestruturação da loja":"Store restructuring","Reestruturamos as estratégias de apresentação de produtos, a arquitetura e a informação, com foco no consumidor jovem, relacionando rótulos, características e avaliações.":"We restructured product presentation strategies, architecture and information, focused on the younger consumer, connecting labels, characteristics and reviews.","Ficha técnica do vinho, pensada para quem está começando.":"Wine technical sheet, designed for people just getting started.","Novo checkout":"New checkout","Novo checkout.":"New checkout.","O checkout era uma das etapas mais críticas da jornada. Reestruturamos a experiência para dar clareza a preços e taxas e facilitar descontos e cupons, reduzindo o abandono.":"Checkout was one of the most critical steps in the journey. We restructured the experience to bring clarity to prices and fees and make discounts and coupons easier to use, reducing drop-off.","Nova área do cliente":"New customer area","Pensada para escalar, já que o negócio queria oferecer mais assinaturas e funcionalidades. Repensamos a arquitetura e a experiência com foco em facilidade de uso e engajamento contínuo.":"Designed to scale, since the business wanted to offer more subscriptions and features. We rethought the architecture and experience with a focus on ease of use and ongoing engagement.","Área do cliente com foco no acompanhamento do pedido.":"Customer area focused on order tracking.","Recomendação de produtos":"Product recommendations","Com a nova estrutura e o projeto de personas feito com o time de BI, desenvolvi com a tecnologia uma ferramenta de recomendação baseada nas características e no gosto do consumidor, que adicionou R$ 1 milhão de receita por mês.":"With the new structure and the persona work done with the BI team, I used technology to build a recommendation tool based on the consumer's characteristics and taste, which added R$1 million in revenue per month.","05 · Meu papel":"05 · My role","design, gestão":"design, management","e articulação com o negócio.":"and coordination with the business.","Liderei um time com product designer sênior e staff designer, e fiz a interface com a área de negócio, engenharia e fornecedores, como a Oracle e times terceiros de QA.":"I led a team with a senior product designer and a staff designer, and acted as the interface with the business area, engineering and vendors, including Oracle and third-party QA teams.","Experiência":"Experience","Redesenhar a jornada":"Redesign the journey","Loja, checkout e área do cliente para o novo consumidor.":"Store, checkout and customer area for the new consumer.","Dados":"Data","Conectar com BI":"Connect with BI","Personas como base da recomendação de produtos.":"Personas as the foundation for product recommendations.","Negócio":"Business","Gerar receita":"Generate revenue","Recomendação que somou R$ 1 milhão por mês.":"Recommendations that added R$1 million a month.","Gestão":"Management","Articular fornecedores":"Coordinate vendors","Negócio, engenharia, Oracle e QA terceirizado.":"Business, engineering, Oracle and outsourced QA.","06 · O valor gerado":"06 · The value created","para o cliente":"for the customer","e para o negócio.":"and for the business.","Resultado principal":"Main result","R$ 1 mi":"R$1M","por mês de receita adicionada pela ferramenta de recomendação.":"a month in revenue added by the recommendation tool.","Clareza":"Clarity","preços, taxas, descontos e cupons visíveis":"visible prices, fees, discounts and coupons","Loja":"Store","Novo público":"New audience","produtos explicados para quem está começando":"products explained for those just starting out","Área do cliente":"Customer area","Escalável":"Scalable","pronta para novas assinaturas":"ready for new subscriptions","construídas com o time de BI":"built with the BI team","Referência":"Reference","para os projetos seguintes":"for subsequent projects","O projeto redefiniu a forma como a Wine.com.br abordava design de produto e virou referência para os trabalhos seguintes.":"The project redefined how Wine.com.br approached product design and became a reference for the work that followed.","07 · Aprendizados":"07 · Lessons","“Não era um redesign, era":"“It wasn't a redesign, it was","para um público cada vez mais diverso.”":"for an increasingly diverse audience.”","Além do design, o projeto exigiu organização e gestão para fazer a interface entre negócio, engenharia e fornecedores de tecnologia e QA.":"Beyond design, the project required organization and management to act as the interface between business, engineering, and technology and QA vendors.","Conectar a experiência a dados de personas foi o que transformou a recomendação em receita.":"Connecting the experience to persona data is what turned the recommendation into revenue.","Próxima história":"Next story","De testes isolados a uma prática contínua.":"From isolated tests to a continuous practice."};
+const EN={"História Wine.com.br":"Wine.com.br Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","Idioma":"Language","de uma loja para iniciados":"from a store for connoisseurs","ao novo consumidor de vinho.":"to the new wine consumer.","1 mi":"1M","de reais por mês em receita, adicionados pela ferramenta de recomendação de produtos.":"in reais a month in revenue, added by the product recommendation tool.","Papel":"Role","Liderança hands-on":"Hands-on leadership","Duração":"Duration","2 meses":"2 months","Time":"Team","4 pessoas":"4 people","Alta":"High","Nova página de produto da Wine.com.br.":"New Wine.com.br product page.","Capítulos":"Chapters","A complexidade":"The complexity","O que precisava mudar":"What needed to change","O que mudar":"What to change","A aposta":"The bet","Movimentos":"Moves","Meu papel":"My role","O valor gerado":"The value created","Valor gerado":"Value created","Aprendizados":"Lessons","01 · A complexidade":"01 · The complexity","líder de mercado,":"market leader,","com uma experiência que ficou para trás.":"with an experience that fell behind.","A Wine.com.br se tornou líder na América Latina, com mais de 100 mil assinantes no clube e campeã de vendas de vinho online.":"Wine.com.br became the leader in Latin America, with more than 100,000 club subscribers, and the top seller of wine online.","Mas a experiência":"But the experience","não acompanhou":"didn't keep up with","as necessidades de um novo público:":"the needs of a new audience:","mais jovem e com pouco conhecimento":"younger, with little knowledge","do mundo do vinho.":"of the wine world.","100 mil+":"100K+","assinantes no clube":"club subscribers","de projeto":"project length","frentes de trabalho":"workstreams","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","o catálogo.":"the catalog.","De":"From","Uma loja pensada para quem já entende de vinho, com checkout confuso e área do cliente difícil de escalar.":"A store designed for people who already know wine, with a confusing checkout and a customer area that was hard to scale.","Para":"To","Uma experiência que ajuda o novo consumidor a escolher, com checkout claro, área do cliente escalável e recomendação personalizada.":"An experience that helps the new consumer choose, with a clear checkout, a scalable customer area and personalized recommendations.","Apresentar os produtos de um jeito que o consumidor jovem entendesse.":"Present products in a way the younger consumer could understand.","Dar clareza de preços, taxas, descontos e cupons no checkout.":"Bring clarity to prices, fees, discounts and coupons at checkout.","Preparar a área do cliente para novas assinaturas e funcionalidades.":"Prepare the customer area for new subscriptions and features.","Recomendar vinhos a partir das características e do gosto de cada pessoa.":"Recommend wines based on each person's characteristics and taste.","03 · A aposta estratégica":"03 · The strategic bet","preparar o ecossistema":"prepare the ecosystem","para um público mais diverso.":"for a more diverse audience.","Tratar o redesign como":"Treat the redesign as","preparação do ecossistema digital,":"preparation of the digital ecosystem,","conectando loja, checkout, área do cliente e recomendação.":"connecting store, checkout, customer area and recommendations.","Não era só uma nova interface: era reorganizar a experiência de compra em torno de um novo perfil de consumidor, com dados de BI e tecnologia nova por baixo.":"It wasn't just a new interface: it was reorganizing the shopping experience around a new consumer profile, backed by BI data and new technology underneath.","04 · Movimentos":"04 · Moves","quatro frentes,":"four workstreams,","uma nova experiência.":"one new experience.","Reestruturação da loja":"Store restructuring","Reestruturamos as estratégias de apresentação de produtos, a arquitetura e a informação, com foco no consumidor jovem, relacionando rótulos, características e avaliações.":"We restructured product presentation strategies, architecture and information, focused on the younger consumer, connecting labels, characteristics and reviews.","Ficha técnica do vinho, pensada para quem está começando.":"Wine technical sheet, designed for people just getting started.","Novo checkout":"New checkout","Novo checkout.":"New checkout.","O checkout era uma das etapas mais críticas da jornada. Reestruturamos a experiência para dar clareza a preços e taxas e facilitar descontos e cupons, reduzindo o abandono.":"Checkout was one of the most critical steps in the journey. We restructured the experience to bring clarity to prices and fees and make discounts and coupons easier to use, reducing drop-off.","Nova área do cliente":"New customer area","Pensada para escalar, já que o negócio queria oferecer mais assinaturas e funcionalidades. Repensamos a arquitetura e a experiência com foco em facilidade de uso e engajamento contínuo.":"Designed to scale, since the business wanted to offer more subscriptions and features. We rethought the architecture and experience with a focus on ease of use and ongoing engagement.","Área do cliente com foco no acompanhamento do pedido.":"Customer area focused on order tracking.","Recomendação de produtos":"Product recommendations","Com a nova estrutura e o projeto de personas feito com o time de BI, desenvolvi com a tecnologia uma ferramenta de recomendação baseada nas características e no gosto do consumidor, que adicionou R$ 1 milhão de receita por mês.":"With the new structure and the persona work done with the BI team, I used technology to build a recommendation tool based on the consumer's characteristics and taste, which added R$1 million in revenue per month.","05 · Meu papel":"05 · My role","design, gestão":"design, management","e articulação com o negócio.":"and coordination with the business.","Liderei um time com product designer sênior e staff designer, e fiz a interface com a área de negócio, engenharia e fornecedores, como a Oracle e times terceiros de QA.":"I led a team with a senior product designer and a staff designer, and acted as the interface with the business area, engineering and vendors, including Oracle and third-party QA teams.","Experiência":"Experience","Redesenhar a jornada":"Redesign the journey","Loja, checkout e área do cliente para o novo consumidor.":"Store, checkout and customer area for the new consumer.","Dados":"Data","Conectar com BI":"Connect with BI","Personas como base da recomendação de produtos.":"Personas as the foundation for product recommendations.","Negócio":"Business","Gerar receita":"Generate revenue","Recomendação que somou R$ 1 milhão por mês.":"Recommendations that added R$1 million a month.","Gestão":"Management","Articular fornecedores":"Coordinate vendors","Negócio, engenharia, Oracle e QA terceirizado.":"Business, engineering, Oracle and outsourced QA.","06 · O valor gerado":"06 · The value created","para o cliente":"for the customer","e para o negócio.":"and for the business.","Resultado principal":"Main result","R$ 1 mi":"R$1M","por mês de receita adicionada pela ferramenta de recomendação.":"a month in revenue added by the recommendation tool.","Clareza":"Clarity","preços, taxas, descontos e cupons visíveis":"visible prices, fees, discounts and coupons","Loja":"Store","Novo público":"New audience","produtos explicados para quem está começando":"products explained for those just starting out","Área do cliente":"Customer area","Escalável":"Scalable","pronta para novas assinaturas":"ready for new subscriptions","construídas com o time de BI":"built with the BI team","Referência":"Reference","para os projetos seguintes":"for subsequent projects","O projeto redefiniu a forma como a Wine.com.br abordava design de produto e virou referência para os trabalhos seguintes.":"The project redefined how Wine.com.br approached product design and became a reference for the work that followed.","07 · Aprendizados":"07 · Lessons","“Não era um redesign, era":"“It wasn't a redesign, it was","para um público cada vez mais diverso.”":"for an increasingly diverse audience.”","Além do design, o projeto exigiu organização e gestão para fazer a interface entre negócio, engenharia e fornecedores de tecnologia e QA.":"Beyond design, the project required organization and management to act as the interface between business, engineering, and technology and QA vendors.","Conectar a experiência a dados de personas foi o que transformou a recomendação em receita.":"Connecting the experience to persona data is what turned the recommendation into revenue.","Próxima história":"Next story","De testes isolados a uma prática contínua.":"From isolated tests to a continuous practice.","História":"Story","Ampliar imagem":"Enlarge image","Imagens ampliadas":"Enlarged images","Imagem anterior":"Previous image","Próxima imagem":"Next image","Fechar":"Close","Aproximar":"Zoom in","Afastar":"Zoom out","História 07 · E-commerce":"Story 07 · E-commerce","Telas em português.":"Screens in Portuguese.","Página de produto":"Product page","Ficha técnica":"Technical sheet","Checkout":"Checkout","Página do vinho Parede Caiada Tinto, com comentário do sommelier, avaliação, preço para sócio e não sócio e botão de adicionar":"Parede Caiada Tinto wine page, with the sommelier's comment, rating, member and non-member prices and an add button","Ficha técnica com uva, região, teor alcoólico, temperatura de serviço e harmonização, e uma taça que explica olfato, visual e gosto":"Technical sheet with grape, region, alcohol content, serving temperature and pairing, and a glass that explains smell, look and taste","Etapa de endereço do checkout, com o resumo ao lado: prazo, subtotal, taxa de entrega, cupom e total":"Checkout address step, with the summary alongside: delivery time, subtotal, delivery fee, coupon and total","Área do cliente com o menu da conta e o último pedido em quatro etapas, do pedido realizado à entrega":"Customer area with the account menu and the latest order in four steps, from order placed to delivery"};
 const ORIG=new WeakMap(),ATTR=new WeakMap();let lang="pt";
 const norm=t=>t.replace(/\s+/g," ").trim();
 function trText(n){const pe=n.parentElement;if(!pe||pe.closest("script,style"))return;
@@ -336,5 +537,4 @@ if(location.hash==="#en")init="en";if(location.hash==="#pt")init="pt";
 if(init==="en")apply("en",false);
 })();
 </script>
-
 </html>
