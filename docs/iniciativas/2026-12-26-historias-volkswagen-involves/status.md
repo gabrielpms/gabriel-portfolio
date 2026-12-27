@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** teste
+**Etapa atual:** pronta para publicar
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -8,8 +8,8 @@
 | Design | designer | concluído | |
 | Back-end | backend | não se aplica | |
 | Front-end | frontend | concluído | |
-| Teste | qa | em andamento | |
-| Publicação | product-manager | | |
+| Teste | qa | aprovado com ressalvas, só baixas | |
+| Publicação | product-manager | aguardando o ok do Gabriel | |
 
 ## Histórico
 
