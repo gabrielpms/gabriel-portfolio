@@ -28,7 +28,7 @@ Ampliação de imagem horizontal, que o Santander Way não tinha: abre ajustada 
 | GetNinjas | mapa hoje e proposta | versões legíveis do mesmo mapeamento |
 | GetNinjas | fluxo de uma categoria e fluxos por categoria | versões legíveis dos mesmos fluxos |
 | Flutter, gestão do time | maturidade e próximos ciclos | recriar em alta, com o mesmo conteúdo |
-| Flutter, gestão do time | pulso, jornada mapeada e PDI | usar os arquivos atuais; nomes de liderados continuam ocultos |
+| Flutter, gestão do time | pulso, jornada mapeada e PDI | pulso como está; jornada sem a linha cortada; PDI com os dados de liderados cobertos |
 | Flutter, cadastro e acesso | CPF, conta encontrada, primeiro depósito e confirmação de identidade | recriar em alta, separar CPF e conta em duas imagens |
 
 Imagem recriada mantém textos, valores, cores e hierarquia da fonte. Nada é inventado; trecho ilegível na fonte é apontado, não preenchido. As fontes não entram no repositório.
@@ -66,3 +66,5 @@ No Clarity: profundidade de rolagem e cliques nas ampliações, antes e depois.
 - "Flutter" inclui as duas histórias da Flutter no site.
 - Não há protótipo: o padrão já foi aprovado e publicado. A prévia para o Gabriel é a própria página.
 - Só entram imagens que já estavam na página ou versões melhores do mesmo material. Outros slides das apresentações não são usados, porque parte deles é confidencial.
+- Próximos ciclos passa do M.02 para o M.01 da Flutter, cujo texto fala dos horizontes.
+- Erros de escrita que estão nas fontes ("Frição", "óculos escuro", "às etapa de") foram mantidos nas imagens recriadas até o Gabriel decidir.
