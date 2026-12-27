@@ -40,11 +40,11 @@ Uma imagem só, usada inteira na abertura e recortada no M.04. As duas usam `dat
 
 | Lugar | Bloco | Fundo | Imagem | Trecho no celular (`--iw --x --y --w --h`) |
 | --- | --- | --- | --- | --- |
-| Abertura | `.open`, `.tile.solo`, `.cut.part` | escuro | `ze-framework-experimentacao.webp`, inteira | 996 603 132 393 434 (Projeção e Pós) |
+| Abertura | `.open`, `.tile.solo`, `.cut.part` | escuro | `ze-framework-experimentacao.webp`, inteira | 996 201 132 397 434 (Planejamento) |
 | M.01 Kick-off e escopo | `.plain` | | sem imagem | |
 | M.02 Concorrentes e maturidade de mercado | `.plain` | | sem imagem | |
 | M.03 Benchmarking técnico de ferramentas | `.plain` | | sem imagem | |
-| M.04 Processo e framework de planejamento | `.full.wide`, `.cut.part.trecho` | `.s-tint` | a mesma, recortada | 996 201 132 397 434 (Planejamento) |
+| M.04 Processo e framework de planejamento | `.full.wide`, `.cut.part.trecho` | `.s-tint` | a mesma, recortada | 996 603 132 393 434 (Projeção e Pós) |
 
 No computador, o M.04 mostra Contexto e Planejamento: `--dx:0;--dy:132;--dw:597;--dh:434`. O recorte `.trecho` já está publicado em `involves-ferramentas-continuas.html`; copie de lá o CSS:
 
