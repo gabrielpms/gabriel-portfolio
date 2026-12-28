@@ -3,11 +3,11 @@
 Uso: python3 trilha.py saida.wav   (depois: ffmpeg ajusta para -16 LUFS, ver design.md)"""
 import sys, wave
 import numpy as np
-SR=48000; DUR=83.0; S=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
+SR=48000; DUR=89.0; S=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
 dry=np.zeros((N,2)); wet=np.zeros((N,2)); duck=np.ones(N)
 f=lambda m:440*2**((m-69)/12)
 def put(sig,t,g=1.,pan=0.,rev=.25):
-    i=int((t+S)*SR)  # S desloca o relógio das cenas que vieram depois da GetNinjas
+    i=int((t+S)*SR)  # S desloca o relógio das cenas que vieram depois da GetNinjas e da negociação
     if i>=N: return
     sig=sig[:N-i]; a=(pan+1)*np.pi/4; st=np.stack([sig*np.cos(a),sig*np.sin(a)],1)*g
     dry[i:i+len(sig)]+=st*(1-rev*.5); wet[i:i+len(sig)]+=st*rev
@@ -93,18 +93,32 @@ t=39.0; k=0
 while t<39.98: put(pluck(74+k//2,.12,.5),t,.05+.002*k,(-1)**k*.3,.3); t+=.0625; k+=1
 hit(40.0,[62,66,69,74,81],1.0); bed(40,['Gm'],.05,.2,.44,1800); kicks(40,42); put(whoosh(1.2,True),41.0,.17,0,.4)
 # ---- 6: GetNinjas. contatos soltos, fora de compasso; as quatro peças travam no tempo
-hit(42.0,[57,64],.55); put(whoosh(1.2,False,300,5200),42.0,.15,0,.4); bed(42,['Gm','Dm'],0,.0,.40,1200); kicks(42,45,1.,.5)
+hit(42.0,[57,64],.55); put(whoosh(1.2,False,300,5200),42.0,.15,0,.4); bed(42,['Gm','Dm','Bb','Gm','C'],0,.0,.40,1200); kicks(42,45,1.,.5)
 for k,(m,per) in enumerate([(62,.37),(67,.53),(70,.43),(74,.31),(58,.59),(65,.67)]):
     t=42.25+k*.15
     while t<45.1: put(pluck(m,.42,1.3),t,.07,(k-2.5)*.36,.45); t+=per
 put(whoosh(.9,True,400,4500),42.75,.10,.4,.4); put(bell(74,1.8),43.5,.11,.4,.55)
-put(whoosh(1.0,True,300,6500),45.05,.17,0,.4)
+put(whoosh(.9,True,300,5200),45.05,.14,0,.4)
+# negociação simulada: digitação em estalos baixos, cliente à direita e mais agudo, profissional à esquerda
+kicks(46,51.5,1.,.36)
+def tick(t,pan,g=.035): put(bp(rg.normal(size=int(.02*SR)),1800,5200)*np.exp(-T(.02)*260),t,g*3,pan,.12)
+for a,b,pn in [(45.3,45.55,.45),(46.14,46.62,-.45),(47.34,47.72,.45)]:
+    t=a
+    while t<b: tick(t,pn); t+=.085
+for t0,m,pn in [(45.6,74,.4),(46.7,67,-.4),(47.8,77,.4)]:
+    put(pluck(m,.22,.8),t0,.15,pn,.25); put(pluck(m+5,.35,.7),t0+.07,.13,pn,.35)
+put(pluck(62,.3,.8),48.9,.14,0,.3); put(bell(74,1.2),48.92,.07,0,.45)      # proposta
+for i in range(7): put(pluck(74+[0,2,3,5,7,10,12][i],.12,.5),48.98+i*.06,.05,(-1)**i*.15,.25)   # valores rolando
+tick(50.5,0,.09); put(boom(29,1.8),50.6,.34,0,.3)                             # toque e aprovação
+for k,m in enumerate([65,69,72,77,81]): put(bell(m,2.6),50.6+k*.045,.13,(k-2)*.25,.6)
+put(whoosh(.9,False,400,6500),50.62,.10,0,.45); put(whoosh(.9,True,300,6500),51.2,.13,0,.4)
+S=6.0  # daqui em diante, tempo da segunda versão mais 6 s
 for k,m in enumerate([65,69,72,77]):  # encaixes
     put(kick(),46.0+k*.25,.34,0,.05); put(pluck(m+12,.3,2.),46.0+k*.25,.15,[-.5,-.5,.5,.5][k],.3); put(bell(m,1.6),46.0+k*.25,.10,[-.5,-.5,.5,.5][k],.5)
 hit(46.5,[65,69,77],.8); hit(47.0,[69,72,77,81],.95,29); bed(46,['F','C'],.05,.23,.44,1900); kicks(46,49.5); hats(46.5,49.5,.045)
 put(whoosh(1.0,True,250,7000),49.1,.19,0,.4)
-# ---- 7: Futuro (a partir daqui, tempo do filme menos 8 s)
-S=8.0
+# ---- 7: Futuro (a partir daqui, tempo do filme menos 14 s)
+S=14.0
 hit(42.0,[57,64],.6); bed(42,['Dm','C','Bb'],.052,.27,.36,1500); kicks(42,48,.5,.68); hats(42,48,.055)
 hit(45.75,[69,76],.5); put(bell(81,2),45.85,.13,.4,.5); put(whoosh(.8,True,500,8000),47.4,.22,0,.3); put(whoosh(1.2,False,300,5000),48.1,.14,0,.4)
 for i in range(8): put(bell([62,65,69,72,74,77,81,86][i],2),48.65+i*.22,.10,-.5+i*.14,.6)
