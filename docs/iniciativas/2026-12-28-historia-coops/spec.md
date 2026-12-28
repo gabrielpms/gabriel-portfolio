@@ -21,10 +21,10 @@ Capturas reais da versão atual da plataforma (`main` do repositório `coops-dp`
 
 | Lugar | Arquivo | Dimensões | Trecho no celular |
 | --- | --- | --- | --- |
-| Abertura | `coops-pessoa.webp` | 2560x2744 | o cartão da Lia, do avatar às etiquetas |
+| Abertura | `coops-pessoa.webp` | 2560x2744 | o cartão da Lia, do avatar ao cargo |
 | M.01 Gestão de time | `coops-time.webp` | 2560x2272 | duas ou três cartas de pessoas inteiras |
 | M.02 Squads | `coops-squad.webp` | 2560x3550 | a mesa do squad, com nome |
-| M.03 Iniciativas | `coops-mesa.webp` | 2560x2750 | a carta "Abertura de conta" |
+| M.03 Iniciativas | `coops-mesa.webp` | 2560x2750 | duas cartas de contexto, em tamanho legível |
 | M.04 Parecer do agente | `coops-parecer.webp` | 2560x1980 | duas cartas do parecer |
 | M.05 Ecossistema | `coops-produto.webp` | 2560x2580 | dois decks do produto, em uma ou duas linhas |
 | M.06 Construção | sem imagem, `.mvt.text` | | |
@@ -36,7 +36,7 @@ Nas imagens altas, no computador, use `.trecho` (já publicado em `involves-ferr
 A tradução em `EN` é do front-end, com o tom das outras páginas. Nomes das áreas em inglês: Team management, Initiatives, Ecosystem.
 
 - **Cabeçalho:** "História 12 · SaaS" · "Coops" · "de ferramentas soltas" · "a uma mesa única para todo o time." Papel, duração, time e complexidade não mudam.
-- **Abertura:** rótulo "Perfil de uma pessoa"; legenda "Cada pessoa é um conjunto de decks: saúde, registros, skills, estudos, jornada e entregas."; nota "Telas em português, com dados fictícios."
+- **Abertura:** rótulo "Perfil de uma pessoa"; legenda "O perfil de cada pessoa reúne seis decks: saúde, registros, skills, estudos, jornada e entregas."; nota "Telas em português, com dados fictícios."
 - **01:** "o trabalho é coletivo," / "a informação fica espalhada."
   - Abertura do capítulo: "O feedback fica numa mensagem. O objetivo, numa planilha. O motivo da decisão, com alguém que mudou de time."
   - Texto: "A Coops é uma plataforma para times de design que reúne **conversas, objetivos, estratégia e iniciativas** em um lugar só, para quem lidera, mentora ou faz o produto."
@@ -50,7 +50,7 @@ A tradução em `EN` é do front-end, com o tom das outras páginas. Nomes das �
   - Texto: "A IA entra para ampliar o trabalho, não para substituir. Cada pessoa pode conectar o próprio Claude para analisar uma iniciativa, e quem decide continua sendo o time."
 - **04:** "três áreas," / "uma mesma linguagem."
   - M.01 Gestão de time: "Quem lidera acompanha a evolução de cada pessoa entre uma conversa e outra, com registros, skills, objetivos e estudos. A pessoa acompanha junto e mantém os próprios decks. A saúde só aparece para ela e para a liderança direta." Legenda: "O time em cartas, com squad e skill principal de cada pessoa."
-  - M.02 Squads: "Cada squad tem a própria mesa, com desafios, frentes de trabalho, estratégia, indicadores, alavancas e saúde do time. Cada frente pode ter um champion." Legenda: "A mesa do squad e os seis decks."
+  - M.02 Squads: "Cada squad tem a própria mesa, com desafios, frentes de trabalho, estratégia, indicadores, alavancas e saúde do time. Cada frente pode ter um champion." Legenda: "A mesa do squad, que reúne seis decks."
   - M.03 Iniciativas: "Um pedido chega em uma frase. A Coops pergunta o que falta saber, e o time dá profundidade com cartas de contexto: impacto, objetivo, usuários, métricas e o que já foi tentado." Legenda: "A mesa de uma iniciativa, com as cartas de contexto."
   - M.04 Parecer do agente: "Com a mesa montada, o agente lê o material em três frentes, usabilidade, métricas e estratégia, e devolve um parecer com prioridades e o momento da iniciativa. O método vem das skills de análise que criei." Legenda: "O parecer reúne prioridades, usabilidade, tagueamento e leitura estratégica."
   - M.05 Ecossistema: "Cada produto reúne visão, desafios, apostas, recursos, dimensões estratégicas, indicadores, experimentos e insights. Quem chega entende o produto sem precisar perguntar." Legenda: "Um produto e os seus oito decks."
@@ -61,7 +61,7 @@ A tradução em `EN` é do front-end, com o tom das outras páginas. Nomes das �
   - Principal: "3" "áreas do trabalho de um time em uma plataforma só." · Linguagem "Cartas" "para pessoas, iniciativas e produtos" · Ecossistema "8 decks" "da visão aos insights de cada produto" · Agente "3 frentes" "usabilidade, métricas e estratégia" · Cuidado "Sigilo" "saúde visível só para a pessoa e a liderança direta" · Construção "Agentes" "da especificação ao teste".
   - Fecho: "A Coops está em construção, com lista de espera para os primeiros times."
 - **07:** a citação não muda. "Reunir tudo em uma plataforma pediu uma linguagem só: a mesma carta serve para uma pessoa, uma iniciativa e um produto." · "Construir com IA permitiu a um time pequeno levar adiante uma plataforma inteira."
-- **`index.html`, cartão da Coops:** `th` "Uma mesa única para todo o time." · `need` "Conversas, objetivos e decisões espalhados em ferramentas diferentes." · `k` "3" · `kl` "áreas em uma plataforma só: time, iniciativas e ecossistema"
+- **`index.html`, cartão da Coops:** `th` "Uma mesa única para todo o time." · `need` "Conversas, objetivos e decisões espalhados em ferramentas diferentes." · `k` "3 áreas" · `kl` "em uma plataforma só: time, iniciativas e ecossistema"
 - **`plots.html`, próxima história:** "Uma mesa única para todo o time."
 
 ## Critérios de aceite
