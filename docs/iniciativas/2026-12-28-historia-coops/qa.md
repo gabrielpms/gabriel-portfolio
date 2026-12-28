@@ -1,5 +1,32 @@
 # QA
 
+## Rodada 2, 2026-12-28: aprovado com ressalvas
+
+Só o que mudou no commit efd0ed4, com repetição dos testes da página da Coops em 1440, 1000, 768, 600, 390 e 360px, nos dois idiomas.
+
+| Item | Resultado | O que foi observado |
+| --- | --- | --- |
+| Abertura | corrigido | `coops-pessoa.webp` mostra os seis decks da legenda. O recorte em 1440, 768 e 390px não corta palavra nem carta. |
+| M.03 | corrigido | A mesa traz "Fluxo ou protótipo" com quatro telas anexadas e o contador em 07. Recorte limpo em 1440 e 768px; em 390px, duas cartas inteiras e legíveis. |
+| M.04 | corrigido | "Com a mesa montada e as telas anexadas" confere com o produto e com a mesa do M.03. |
+| M.01 | corrigido | Autoavaliação de skills e registro de entregas são ações da própria pessoa no produto. |
+| Inglês (CA6) | passou | Textos novos e `alt` da mesa com par em `EN`, naturais e fiéis. Nenhuma chave antiga sobrou. |
+| Ampliação (CA5) | passou | Seis imagens por mouse e toque simulado, "Aproximar", teclado, foco preso e devolvido. |
+| Dados (CA4) | passou | As duas imagens novas foram lidas inteiras: tudo fictício. |
+| Peso (CA8) | passou | 876 KB (855 KiB), abaixo de 900 KB. `width` e `height` conferem com os arquivos. Saltos de layout de 0,003. |
+| CA1, CA7, CA11 | passou | Sem rolagem horizontal, texto cortado ou erro no console; nada oculto sem JavaScript ou com movimento reduzido. |
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | Mantida da rodada 1, por decisão do PM: em 390px, cargo e squad ficam pequenos no recorte do M.01. A ampliação resolve. | frontend |
+| baixa | `coops-pessoa.webp` e `coops-mesa.webp` foram trocadas com o mesmo nome. Não afeta a produção, onde ainda não existem, mas quem já abriu uma prévia da branch no mesmo endereço pode ver a versão antiga. Depois de publicar, toda troca precisa de nome novo. | frontend |
+
+### Não testado e por quê
+
+- O mesmo da rodada 1. As outras páginas não mudaram e não foram repetidas.
+
 ## Rodada 1, 2026-12-28: aprovado com ressalvas
 
 Testado no Chromium em 1440, 1000, 768, 600, 390 e 360px, em português e inglês, e a ampliação também em 844x390. Conteúdo comparado com o repositório `coops-dp` (098d872).
