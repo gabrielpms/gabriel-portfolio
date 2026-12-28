@@ -1,14 +1,15 @@
 # Status
 
-**Etapa atual:** design
+**Etapa atual:** avaliação do Gabriel
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
 | Especificação | product-manager | concluída | |
-| Design | designer | em andamento | Vídeo completo para avaliação |
-| Teste | qa | a fazer | Depois do vídeo exportado |
+| Design | designer | concluída | Vídeo completo em português |
+| Teste | qa | interrompido | Sem parecer. O PM conferiu por amostragem textos, trocas de cena, marca coberta e brilho; falta o teste completo antes de publicar |
 | Avaliação | Gabriel | a fazer | Define ajustes, versão vertical, inglês e entrada no site |
 
 ## Histórico
 
 - 2026-12-28: roteiro aprovado para produção pelo Gabriel; especificação pronta e designer acionado.
+- 2026-12-28: vídeo exportado e entregue para avaliação. A frase da cena 6 fica completa por cerca de 1 s e precisa de mais tempo. A trilha ainda não foi ouvida por ninguém.
