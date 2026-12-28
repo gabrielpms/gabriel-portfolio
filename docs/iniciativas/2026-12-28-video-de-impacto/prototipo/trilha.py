@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Trilha original do vídeo de impacto, sintetizada só com numpy. 120 BPM, ré menor que resolve em ré maior.
+Uso: python3 trilha.py saida.wav   (depois: ffmpeg ajusta para -16 LUFS, ver design.md)"""
+import sys, wave
+import numpy as np
+SR=48000; DUR=75.0; N=int(SR*DUR); rg=np.random.default_rng(7)
+dry=np.zeros((N,2)); wet=np.zeros((N,2)); duck=np.ones(N)
+f=lambda m:440*2**((m-69)/12)
+def put(sig,t,g=1.,pan=0.,rev=.25):
+    i=int(t*SR)
+    if i>=N: return
+    sig=sig[:N-i]; a=(pan+1)*np.pi/4; st=np.stack([sig*np.cos(a),sig*np.sin(a)],1)*g
+    dry[i:i+len(sig)]+=st*(1-rev*.5); wet[i:i+len(sig)]+=st*rev
+T=lambda d:np.arange(int(d*SR))/SR
+def lp(x,fc):  # passa-baixa por FFT, inclinação suave
+    X=np.fft.rfft(x); fr=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X/(1+(fr/fc)**4)**.5,len(x))
+def bp(x,lo,hi):
+    X=np.fft.rfft(x); fr=np.fft.rfftfreq(len(x),1/SR)+1e-3; return np.fft.irfft(X/(1+(fr/hi)**4)**.5/(1+(lo/fr)**4)**.5,len(x))
+def pluck(m,d=.6,b=1.):
+    t=T(d);w=2*np.pi*f(m)*t; return (np.sin(w+1.6*b*np.exp(-t*14)*np.sin(2*w))+.25*np.sin(2*w)*np.exp(-t*9))*np.exp(-t*(5.5/d*.9))*np.minimum(1,t/.003)
+def bell(m,d=2.2):
+    t=T(d);w=2*np.pi*f(m)*t; return (np.sin(w)+.45*np.sin(2.01*w)*np.exp(-t*2.5)+.2*np.sin(3.98*w)*np.exp(-t*6))*np.exp(-t*2.4)*np.minimum(1,t/.004)
+def pad(ms,d,at=.8,re=1.,fc=1400):
+    t=T(d); s=np.zeros_like(t)
+    for m in ms:
+        for k,dt in enumerate((-.06,.05,.0)):
+            w=f(m+dt)*t+k*.31+rg.random(); s+=(2*(w%1)-1)
+    s=lp(s,fc)/len(ms)/3; return s*np.minimum(1,t/at)*np.minimum(1,(d-t)/re)
+def kick(g=1.):
+    t=T(.42); return np.sin(2*np.pi*(46*t+ (150-46)/38*(1-np.exp(-38*t))))*np.exp(-t*9)*g
+def hat(d=.05): t=T(d); return bp(rg.normal(size=len(t)),7000,14000)*np.exp(-t*(4/d))
+def sub(m,d): t=T(d);w=2*np.pi*f(m)*t; return np.tanh(1.5*(np.sin(w)+.25*np.sin(2*w)))*np.minimum(1,t/.008)*np.minimum(1,(d-t)/.04)
+def boom(m=26,d=2.6): t=T(d); return np.sin(2*np.pi*(f(m)*t+2.2*(1-np.exp(-14*t))))*np.exp(-t*1.9)+.25*lp(rg.normal(size=len(t)),900)*np.exp(-t*7)
+def whoosh(d,up=True,lo=250,hi=5200):
+    n=int(d*SR); x=rg.normal(size=n); p=np.linspace(0,1,n); p=p if up else 1-p; o=np.zeros(n); K=10
+    for k in range(K):  # banda que sobe ou desce
+        c=lo*(hi/lo)**((k+.5)/K); o+=bp(x,c*.8,c*1.25)*np.exp(-((p*K-k-.5)/1.1)**2)
+    return o*np.sin(np.pi*np.linspace(0,1,n))**.7*(p**1.2 if up else p**1.2+.05)
+def hit(t,ms,g=1.,low=26): 
+    put(boom(low),t,.55*g,0,.3)
+    for k,m in enumerate(ms): put(bell(m,2.6),t+k*.012,.11*g,(k-len(ms)/2)*.25,.6)
+def kicks(a,b,step=.5,g=.62):
+    t=a
+    while t<b-1e-6:
+        put(kick(),t,g,0,.05); i=int(t*SR); n=int(.3*SR); e=min(N,i+n); duck[i:e]=np.minimum(duck[i:e],(.45+.55*np.linspace(0,1,n)**.7)[:e-i]); t+=step
+# ---- 1: camadas fora de compasso, cada uma no próprio relógio
+for k,(m,per,st,pn) in enumerate([(50,.47,.3,-.5),(57,.61,1.2,.5),(53,.383,2.0,-.8),(62,.53,2.7,.8),(64,.29,3.3,0),(69,.347,3.9,-.4),(75,.233,4.5,.5),(61,.417,4.9,.2)]):
+    t=st
+    while t<6.0: put(pluck(m,.4,1+t*.3),t,.05+.055*min(1,(t-st)/2),pn,.4); t+=per
+put(pad([38,45,50],6.05,3,.05,500),0,.42,0,.4); put(pad([51,56],3.2,2.6,.05,1500),2.85,.2,0,.5); put(whoosh(2.6,True,200,3600),3.4,.10,0,.4)
+# congelamento: só um fio agudo
+t=T(1.15); put(np.sin(2*np.pi*f(86)*t)*np.minimum(1,t/.02)*np.minimum(1,(1.15-t)/.1),6.0,.028,0,.8)
+put(bell(74,1.4),6.0,.09,.2,.8)
+# ---- 2: puxão e alinhamento
+hit(7.0,[],.9); put(whoosh(1.3,False,300,5000),7.0,.20,0,.4)
+for k,m in enumerate([51,56,61,64,69,75]):  # vozes deslizam até ré
+    t=T(1.6); tg=[50,57,62,62,69,74][k]; m_=m+(tg-m)*np.clip(t/1.1,0,1)**.5; put(np.sin(2*np.pi*np.cumsum(f(m_))/SR)*np.minimum(1,t/.05)*np.minimum(1,(1.6-t)/.5),7.05,.045,(k-2.5)*.3,.5)
+put(pad([38,50,57,62,66],4.9,1.2,.8,1700),8.3,.55,0,.5)
+for i in range(16): put(pluck([62,66,69,74][i%4]+(12 if i>=8 else 0),.5),8.5+i*.25,.05+.004*i,(-1)**i*.4,.45)
+hit(10.0,[62,69,74,78],.6); put(whoosh(1.3,True),11.9,.16,-.3,.4)
+# ---- harmonia: um acorde a cada 2 s
+CH={'Dm':[50,57,60,65,69],'Bb':[46,53,57,62,65],'F':[53,57,60,64,69],'C':[48,55,58,62,67],'Gm':[43,50,58,62,65],'D':[50,57,62,66,69],'A':[45,52,57,61,64]}
+def bed(a,seq,arp=.055,bass=.24,pg=.42,fc=1500,oct=12,step=.125,dl=2.):
+    for i,c in enumerate(seq):
+        t0=a+i*dl; ms=CH[c]; put(pad(ms,dl+.5,.25,.5,fc),t0,pg,0,.45)
+        if bass:
+            for j in range(int(dl/.25)):
+                if j%4!=0: put(sub(ms[0]-12,.21),t0+j*.25,bass*(1 if j%2==0 else .7),0,.0)
+        if arp:
+            for j in range(int(dl/step)): put(pluck(ms[(j*2+j//4)%5]+oct,.35),t0+j*step,arp*(1.25 if j%4==0 else .8),.55*np.sin(j*.8),.4)
+def hats(a,b,g=.05):
+    t=a
+    while t<b: put(hat(),t+.25,g,.25,.1); put(hat(.03),t+.125,g*.4,-.3,.1); put(hat(.03),t+.375,g*.4,-.3,.1); t+=.5
+# ---- 3: Flutter
+hit(13.0,[62,69],.6); bed(13,['Dm','Bb','F'],.045,.20,.38,1100); kicks(13,19); hats(15,19,.04)
+for k,(t0,m) in enumerate(zip([15.5,16.5,17.5,18.5],[69,72,76,81])): put(whoosh(.5,True,500,4000),t0-.35,.09,-.3+k*.2,.3); put(bell(m,2),t0+.05,.16,-.3+k*.2,.55); put(bell(m-12,1.5),t0+.05,.08,0,.4)
+put(whoosh(1.5,True,250,7000),19.0,.26,0,.4); put(pad(CH['C'],1.7,.2,.2,2200),19,.4,0,.4)
+hit(20.5,[62,69,74,81],1.0); bed(20.5,['Dm','Bb'],.05,.22,.42,1900,dl=2.); kicks(20.5,24.5); hats(20.5,24.5)
+hit(23.0,[65,72,77],.55); put(pad(CH['C'],.8,.05,.3,1900),24.4,.4); put(whoosh(1.1,True),24.3,.15,.3,.4)
+# ---- 4: Santander. cinco vozes soltas que se alinham em 29
+for k,(m,per) in enumerate([(62,.41),(65,.55),(69,.47),(72,.37),(57,.63)]):
+    t=25.3+k*.2
+    while t<28.0: put(pluck(m,.45),t,.085,(k-2)*.4,.45); t+=per
+    while t<28.0: t+=.25
+    for q in range(4): put(pluck(m+(12 if q==3 else 0),.4),28.0+q*.25,.07,(k-2)*.3,.35)
+bed(25,['Gm','Dm'],0,.0,.40,1300); kicks(25,29,1.); put(whoosh(.9,True,400,6000),28.1,.15,0,.3)
+hit(29.0,[62,65,69,74],.95); put(pad(CH['Bb'],1.6,.05,.6,1900),29,.45); put(whoosh(1.9,True,200,7500),29.9,.24,0,.5)
+hit(31.75,[65,69,72,77,81],1.1,29); bed(31.75,['F'],.05,.22,.45,2100,dl=1.75); bed(33.5,['C'],.05,.22,.42,2000,dl=1.5); kicks(32,35); hats(32,35)
+# ---- 5: Wine
+put(whoosh(1.,False),34.6,.13,-.2,.4); bed(35,['Dm','Bb'],.035,.0,.42,1100,step=.25); kicks(37,39,1.,.5)
+for k,t0 in enumerate([37.4,37.55,37.7,37.85]): put(bell(74+[0,3,7,10][k],1.4),t0,.09,.3+k*.12,.5)
+t=39.0; k=0
+while t<39.98: put(pluck(74+k//2,.12,.5),t,.05+.002*k,(-1)**k*.3,.3); t+=.0625; k+=1
+hit(40.0,[62,66,69,74,81],1.0); bed(40,['Gm'],.05,.2,.44,1800); kicks(40,42); put(whoosh(1.2,True),41.0,.17,0,.4)
+# ---- 6: Futuro
+hit(42.0,[57,64],.6); bed(42,['Dm','C','Bb'],.052,.27,.36,1500); kicks(42,47.5,.5,.68); hats(42,47.5,.055)
+hit(45.15,[69,76],.5); put(bell(81,2),45.3,.13,.4,.5); put(whoosh(.8,True,500,8000),46.9,.22,0,.3); put(whoosh(1.2,False,300,5000),47.6,.14,0,.4)
+for i in range(8): put(bell([62,65,69,72,74,77,81,86][i],2),48.15+i*.22,.10,-.5+i*.14,.6)
+bed(48,['F','C'],.0,.18,.46,1500); kicks(48,51.5,1.,.55); hit(49.5,[65,72,77,81],.8,29)
+# ---- 7: Times, o respiro
+put(pad([38,45,50,54,57,64],6,1.2,1.5,1000),52,.5,0,.6); put(pad([43,50,57,59,62,66],5.4,1.2,1.4,1200),57,.5,0,.6)
+for t0,m in [(52.7,69),(53.4,66),(54.2,62),(55.0,64),(56.4,69),(57.8,74),(59.2,78),(60.0,76),(60.8,74)]: put(bell(m,3),t0,.10,.3*np.sin(t0),.75)
+for t0,ch in [(55.7,[50,57,62]),(57.1,[55,59,66]),(58.5,[57,62,69])]:
+    put(boom(26,2.),t0,.22,0,.4)
+    for k,m in enumerate(ch): put(bell(m+12,3),t0+k*.06,.09,(k-1)*.4,.7)
+put(whoosh(1.6,True,200,6000),60.7,.20,0,.5)
+# ---- 8: conjunto
+hit(62.3,[62,69],.9); bed(62,['Dm','Bb','C'],.055,.25,.42,2000); kicks(63,68); hats(63,68)
+for k,t0 in enumerate([64.0,64.5,65.0]): hit(t0,[[69,74],[72,77],[76,81,88]][k],.62)
+put(whoosh(1.2,True,300,7000),67.0,.18,0,.4)
+# ---- 9: ré maior
+hit(68.0,[],.5); put(pad(CH['A'],1.6,.1,.5,1900),68,.42,0,.5)
+for i in range(6): put(pluck([57,61,64,69,73,76][i]+12,.5),68.0+i*.25,.07,(-1)**i*.4,.5)
+hit(69.5,[62,66,69,74,78,81],1.1); put(pad([38,45,50,57,62,66,69,76],5.5,.1,3.2,1800),69.5,.62,0,.6)
+for i in range(16): put(pluck([62,66,69,74,76,78,81,86][i%8]+(0 if i<8 else 0),.6),69.75+i*.25,.06*(1-i/18),(-1)**i*.5,.6)
+put(bell(86,3),72.0,.10,.2,.8); put(bell(74,3),72.02,.10,-.2,.8); put(boom(26,3),72.0,.25,0,.4)
+# ---- sala e mixagem
+L=int(2.4*SR); ir=rg.normal(size=(L,2))*np.exp(-np.arange(L)/SR*2.6)[:,None]; ir[:int(.012*SR)]=0
+sz=1<<int(np.ceil(np.log2(N+L))); out=np.zeros((N,2))
+for c in range(2):
+    i=lp(ir[:,c],4200); i/=np.sqrt((i**2).sum()); w=np.fft.irfft(np.fft.rfft(wet[:,c],sz)*np.fft.rfft(i,sz),sz)[:N]
+    out[:,c]=dry[:,c]*(.35+.65*duck)+w*.75*(.5+.5*duck)
+fr=T(DUR); out*=np.minimum(1,fr/.05)[:,None]*np.minimum(1,(DUR-fr)/1.3)[:,None]**1.0
+for c in range(2): # corta abaixo de 28 Hz
+    X=np.fft.rfft(out[:,c]); q=np.fft.rfftfreq(N,1/SR); out[:,c]=np.fft.irfft(X*(q**4/(q**4+28**4))**.5,N)
+out=np.tanh(out/np.abs(out).max()*1.9)*.8
+with wave.open(sys.argv[1] if len(sys.argv)>1 else 'trilha.wav','wb') as w:
+    w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes())
