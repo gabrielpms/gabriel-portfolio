@@ -21,7 +21,7 @@ Capturas reais da versão atual da plataforma (`main` do repositório `coops-dp`
 
 | Lugar | Arquivo | Dimensões | Trecho no celular |
 | --- | --- | --- | --- |
-| Abertura | `coops-pessoa.webp` | 2560x2820 | o cartão da Lia, do avatar às etiquetas |
+| Abertura | `coops-pessoa.webp` | 2560x2744 | o cartão da Lia, do avatar às etiquetas |
 | M.01 Gestão de time | `coops-time.webp` | 2560x2272 | duas ou três cartas de pessoas inteiras |
 | M.02 Squads | `coops-squad.webp` | 2560x3550 | a mesa do squad, com nome |
 | M.03 Iniciativas | `coops-mesa.webp` | 2560x2750 | a carta "Abertura de conta" |
