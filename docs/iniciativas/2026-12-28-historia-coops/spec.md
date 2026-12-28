@@ -99,3 +99,49 @@ No Clarity: profundidade de rolagem e cliques nas ampliações, antes e depois.
 - Não há dado de uso, então a história não afirma resultado de negócio.
 - As trocas automáticas entre as três áreas ainda são poucas no produto; a página não promete integração entre elas.
 - As cartas de resposta das ferramentas ainda são modelos prontos no produto, por isso não aparecem como obra do agente.
+
+## Rodada 3: a plataforma completa
+
+**Pedido do Gabriel (28/12/2026):** "Ta mostrando partes da interface, eu gostaria de mostrar mais a plataforma completa".
+
+Leitura: trocar os recortes por telas inteiras e mostrar mais áreas. Esta seção substitui a tabela de imagens, o uso de `.trecho` e `.cut.part`, e os critérios CA3 e CA8. O resto da spec continua valendo.
+
+### Regra
+
+Toda imagem aparece inteira, com o menu do topo à vista, em qualquer largura, inclusive no celular. Nada de recorte. Quem quiser ler os detalhes abre a ampliação, que tem "Aproximar". Saem da página o CSS e o HTML de recorte que ficarem sem uso (`.trecho`, `.so-cel`, `--x`, `--dx` e afins).
+
+### Imagens (`assets/img/`, 18 telas)
+
+Cada tela abre na ampliação, na ordem abaixo, com título e legenda próprios.
+
+| Lugar | Arquivo `coops-tela-…` | Dimensões | Título e legenda na ampliação |
+| --- | --- | --- | --- |
+| Abertura, grande | `time` | 2000x1803 | Gestão de time: "O time em cartas, com cargo, squad e skill principal." |
+| Abertura, par | `iniciativas` | 1600x1000 | Iniciativas: "As iniciativas em andamento e o momento em que estão." |
+| Abertura, par | `ecossistema` | 1600x1000 | Ecossistema: "Os produtos do projeto, cada um com a sua pilha de decks." |
+| M.01, grande | `pessoa` | 2000x2850 | Perfil de uma pessoa: "Seis decks por pessoa: saúde, registros, skills, estudos, jornada e entregas." |
+| M.01, grade 2x2 | `registros` | 1600x1658 | Registros: "Check-ins, feedbacks, entregas e méritos, em ordem." |
+| | `saude` | 1600x1658 | Saúde: "O check-in do ciclo, visível só para a pessoa e a liderança direta." |
+| | `skills` | 1600x1512 | Skills: "A nota da pessoa ao lado da nota da liderança." |
+| | `jornada` | 1600x1512 | Jornada: "Objetivos e focos de desenvolvimento do ciclo." |
+| M.02, grande | `squad` | 2000x2773 | Squads: "A mesa do squad, que reúne seis decks." |
+| M.03, grande | `confere` | 2000x1678 | Confere se entendi?: "Antes de abrir a mesa, a Coops pergunta o que falta saber." |
+| M.03, grande | `mesa` | 2000x2255 | Mesa da iniciativa: "O pedido e as cartas de contexto na mesma mesa." |
+| M.04, grande | `parecer` | 2000x1547 | Parecer do agente: "O parecer reúne prioridades, usabilidade, tagueamento e leitura estratégica." |
+| M.04, grande | `momento` | 2000x1381 | Momento da iniciativa: "O momento da iniciativa e as ferramentas indicadas para ele." |
+| M.05, grande | `produto` | 2000x2036 | Um produto: "Um produto e os seus oito decks." |
+| M.05, grade 2x2 | `produto-visao` | 1600x1072 | Visão do produto: "Visão, estratégia e proposta de valor." |
+| | `produto-desafios` | 1600x1072 | Desafios do momento: "Problemas e lacunas do ciclo." |
+| | `produto-indicadores` | 1600x1072 | Indicadores: "O valor de hoje ao lado da meta." |
+| | `produto-insights` | 1600x1072 | Insights: "O que o time aprendeu no ciclo." |
+
+- Abertura: rótulo "A plataforma, em três áreas". Nota: "Gestão de time, Iniciativas e Ecossistema: três áreas que usam a mesma linguagem de cartas e decks." e "Telas em português, com dados fictícios."
+- Na página, cada tela leva o seu título visível (a legenda completa fica onde há uma tela por palco e na ampliação). Grades de 2 colunas no computador e no tablet; 1 coluna no celular.
+- As telas têm fundo escuro: cantos arredondados e respiro entre elas, com o palco claro à volta, para cada uma ser lida como uma tela inteira.
+
+### Critérios que mudam
+
+- [ ] CA3: as 18 telas aparecem inteiras em 1440, 768, 390 e 360px, sem recorte e sem ampliar acima do arquivo; os textos são legíveis na ampliação com "Aproximar".
+- [ ] CA8: WebP com `width` e `height`; só a abertura carrega de imediato; até 1.500 KB no total e até 200 KB na abertura.
+- [ ] CA13: as três áreas da plataforma aparecem antes do capítulo 01.
+- [ ] CA14: nenhuma referência aos seis arquivos antigos `coops-{pessoa,time,squad,mesa,parecer,produto}.webp`.

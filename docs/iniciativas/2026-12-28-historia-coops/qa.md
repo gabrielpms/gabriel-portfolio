@@ -1,5 +1,44 @@
 # QA
 
+## Rodada 3, 2026-12-28: aprovado com ressalvas
+
+Seção "Rodada 3: a plataforma completa", com as mudanças ainda sem commit. Testado no Chromium em 1440, 768, 390 e 360px, em português e inglês. As 18 imagens foram abertas uma a uma.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA3 (novo) | passou | As 18 telas inteiras, com o menu do topo, nas quatro larguras: proporção igual à do arquivo e nenhum painel cortando. Nenhuma passa do tamanho do arquivo. Textos legíveis na ampliação; "Aproximar" mostra a tela com 2000px em 1440px e 1400px em 768 e 390px. |
+| CA8 (novo) | passou | 1.412 KB no total e 183 KB na abertura. `width` e `height` conferem. De início só carregam as três telas da abertura. Saltos de layout de 0,003. |
+| CA13 | passou | As três áreas aparecem antes do capítulo 01 (de 876 a 2612px em 1440px; de 656 a 1709px em 390px). |
+| CA14 | passou | Nenhuma referência aos seis arquivos antigos, que saíram de `assets/img/`. Sem CSS ou HTML de recorte na página. |
+| CA1, CA2 | passou | Abertura antes do capítulo 01; cada tela no movimento que ela comprova; tudo visível sem clique. |
+| CA4 | passou | Pessoas, empresa, produtos e números fictícios nas 18 telas e nos `alt`. |
+| CA5 | passou | As 18 abrem a imagem certa, com clique em 1440px e toque simulado em 768 e 390px. Esc fecha e o foco volta à origem. Enter, setas e foco preso conferidos em uma tela. |
+| CA6 | passou | Títulos, legendas e `alt` com par em `EN`, naturais e fiéis às telas. Nada em português fora dos nomes próprios. Nenhuma das 164 chaves está sem uso. |
+| CA7 | passou | Sem rolagem horizontal nem texto cortado nas quatro larguras e nos dois idiomas. Grades de duas colunas em 1440 e 768px e de uma em 390 e 360px. |
+| CA9, CA10, CA11 | passou | Índice, progresso, idioma e próxima história funcionam. Nenhum nome antigo. Nada oculto sem JavaScript ou com movimento reduzido. |
+
+Regressão: nenhum HTML do site cita imagem que não existe. `plots.html` e `santander.html` sem imagem quebrada nos dois idiomas; `index.html` sem erro ou rolagem horizontal.
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | Mesa da iniciativa: a legenda diz "O pedido no centro, com as cartas de contexto em volta", mas a carta do pedido está no alto, à esquerda. Reproduzir: abrir a tela 11. Sugestão: "O pedido e as cartas de contexto na mesma mesa.", com o par em inglês. | product-manager (texto), frontend |
+| baixa | Gestão de time: a legenda fala em squad e skill principal "de cada pessoa", mas a carta da manager está sem squad e sem skill. Reproduzir: abrir a tela 1. | product-manager |
+| baixa | Iniciativas: a legenda diz "cada uma com o seu momento", mas a terceira carta traz "Momento · a identificar". Reproduzir: abrir a tela 2. | product-manager |
+
+### Observações
+
+- Em 1440px, as dez telas de 1600px não mostram "Aproximar", porque já abrem com 1240px. É a regra do padrão publicado (o botão aparece abaixo de 75% do arquivo), e o texto é legível.
+- Em 390px, o texto dentro das telas não é legível na página, só na ampliação. É a regra desta rodada.
+- A tela do momento mostra a frase do produto "As cartas de resposta são modelos prontos". A página não atribui essas cartas ao agente.
+
+### Não testado e por quê
+
+- Cartão da Coops na página inicial: `index.html` não mudou desde a rodada 1, quando ele foi conferido.
+- Clarity: sem rede externa.
+- Safari, Firefox, aparelho físico e leitor de tela: não disponíveis.
+
 ## Rodada 2, 2026-12-28: aprovado com ressalvas
 
 Só o que mudou no commit efd0ed4, com repetição dos testes da página da Coops em 1440, 1000, 768, 600, 390 e 360px, nos dois idiomas.
