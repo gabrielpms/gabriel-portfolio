@@ -27,11 +27,11 @@ const film=document.getElementById("film"),fx=film.getContext("2d",{willReadFreq
 const Q=new URLSearchParams(location.search),still=matchMedia("(prefers-reduced-motion: reduce)").matches&&!Q.has("rec");
 document.documentElement.lang=LANG==="en"?"en":"pt-BR";if(Q.has("rec"))document.body.classList.add("rec");
 /* resultados em texto, para leitor de tela e para o quadro parado */
-{const j=s=>s.replace(/\n/g," "),r=[...D.n3,D.n4,D.n5,...D.n6,D.b6,...D.g7.flatMap(g=>g.n.map(n=>[n[0],n[1]])),...D.n8];document.getElementById("txt").innerHTML=r.map(n=>`<li><strong>${n[0]}</strong> ${j(n[1])}</li>`).join("")}
+{const j=s=>s.replace(/\n/g," "),r=[...D.n3,D.n4,D.n5,...D.ng,...D.n6,D.b6,...D.g7.flatMap(g=>g.n.map(n=>[n[0],n[1]])),...D.n8];document.getElementById("txt").innerHTML=r.map(n=>`<li><strong>${n[0]}</strong> ${j(n[1])}</li>`).join("")}
 window.DURATION=DURATION;
 /* s em segundos; n subquadros dão o desfoque de movimento da exportação (obturador de 180 graus) */
-window.seek=(s,n=1)=>{for(let j=0;j<n;j++){frame(Math.max(0,Math.min(DURATION-.001,s+(j/n-.0)*(.5/30))));fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation="source-over";fx.globalAlpha=1/(j+1);const z=1+.03*(s>69.4?1-Math.pow(1-(s-69.4)/5.6,1.6):0);/* última cena: a câmera segue avançando devagar */fx.drawImage(main,960-960*z,900-900*z,1920*z,1080*z)}finish(fx,s)};
-window.ready=loadAll().then(()=>{seek(still?66.2:0);
+window.seek=(s,n=1)=>{for(let j=0;j<n;j++){frame(Math.max(0,Math.min(DURATION-.001,s+(j/n-.0)*(.5/30))));fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation="source-over";fx.globalAlpha=1/(j+1);const z=1+.03*(s>77.4?1-Math.pow(1-(s-77.4)/5.6,1.6):0);/* última cena: a câmera segue avançando devagar */fx.drawImage(main,960-960*z,900-900*z,1920*z,1080*z)}finish(fx,s)};
+window.ready=loadAll().then(()=>{seek(still?74.4:0);
  if(still){document.documentElement.classList.add("still");return}if(Q.has("rec"))return;
  let t=+Q.get("t")||0,last=0,on=true;const pp=document.getElementById("pp"),W1=LANG==="en"?["Pause","Play"]:["Pausar","Tocar"];pp.textContent=W1[0];const tg=()=>{on=!on;last=0;pp.textContent=W1[on?0:1]};pp.onclick=tg;
  const loop=n=>{if(on){if(last)t+=Math.min(.25,(n-last)/1000);last=n;if(t>=DURATION){t=DURATION;seek(t);on=false;t=0;pp.textContent=W1[1]}else seek(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)});

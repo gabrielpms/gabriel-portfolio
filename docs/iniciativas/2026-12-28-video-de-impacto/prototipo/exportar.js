@@ -1,8 +1,8 @@
 /* Exporta o vídeo. Uso (na pasta do protótipo):
-   NODE_PATH=$(npm root -g) node exportar.js <pasta-temporaria> [pt|en] [subquadros=8] [processos=4] [inicio=0] [fim=75]
+   NODE_PATH=$(npm root -g) node exportar.js <pasta-temporaria> [pt|en] [subquadros=8] [processos=4] [inicio=0] [fim=83]
    Gera os quadros em JPEG; a montagem com ffmpeg está no design.md. */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const [out,lang='pt',mb='8',np='4',a='0',b='75']=process.argv.slice(2),root=path.resolve(__dirname,'../../../..'),FPS=30;
+const [out,lang='pt',mb='8',np='4',a='0',b='83']=process.argv.slice(2),root=path.resolve(__dirname,'../../../..'),FPS=30;
 const M={'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2','.webp':'image/webp'};
 fs.mkdirSync(out,{recursive:true});
 const srv=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(f)]||'application/octet-stream'});r.end(d)})});

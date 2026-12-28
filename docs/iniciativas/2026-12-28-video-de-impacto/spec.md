@@ -85,3 +85,4 @@ Imagens: só as de `assets/img/`. Nas telas da Flutter, a marca da casa de apost
 - O arquivo de vídeo não entra no repositório nesta etapa.
 - 2026-12-28, segunda versão: o Gabriel pediu a GetNinjas no vídeo e trocou a frase dos times para "Eu construo junto com os times". A GetNinjas ganhou sala própria, com 8 segundos a mais, em vez de apertar as outras.
 - O ROI da GetNinjas é projeção: a palavra "estimado" aparece junto do número, no mesmo instante e com o mesmo tamanho de legenda dos outros resultados.
+- Os nomes das quatro peças da cena 6 são Anúncio, Negociação, Pagamento e Realização (Listing, Negotiation, Payment, Delivery), como na página da história.

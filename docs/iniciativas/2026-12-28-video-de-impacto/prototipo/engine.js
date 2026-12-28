@@ -85,7 +85,7 @@ function line(str,x,y,t,a,b,o){const s=o.s,k=o.k||"sans";if(t<a-.02||t>b+.75)ret
  X.save();if(o.al==="c")x-=d.w/2;if(o.al==="r")x-=d.w;const pad=s*.12;X.beginPath();X.rect(x-s*.3,y-s*1.0,d.w+s*.6,s*1.0+s*.3);X.clip();setFont(k,s);
  const col=o.col||C.on,al=o.al2==null?1:o.al2;const still=t>a+dur+n*st&&t<b;
  if(still){X.fillStyle=o.grad?gradf(x,d.w):rgba(col,al);X.fillText(str,x,y)}
- else for(let i=0;i<n;i++){const p=ease((t-a-i*st)/dur),q=t>b?easeIn((t-b-i*st*.35)/.5):0;if(p<=0||q>=1)continue;const oy=((1-p)*1.18-q*1.2)*s*dir;X.fillStyle=o.grad?gradf(x,d.w):rgba(mixc(C.coral,col,cl(p*1.6-.6)),al*cl(p*3));X.fillText(str[i],x+d.x[i]+(1-p)*s*.12,y+oy)}
+ else for(let i=0;i<n;i++){const p=ease((t-a-i*st)/dur),q=t>b?easeIn((t-b-i*st*.35)/(o.q||.5)):0;if(p<=0||q>=1)continue;const oy=((1-p)*1.18-q*1.2)*s*dir;X.fillStyle=o.grad?gradf(x,d.w):rgba(mixc(C.coral,col,cl(p*1.6-.6)),al*cl(p*3));X.fillText(str[i],x+d.x[i]+(1-p)*s*.12,y+oy)}
  X.restore()}
 function gradf(x,w){const g=X.createLinearGradient(x,0,x+w,0);g.addColorStop(0,"#fff");g.addColorStop(1,rgba(C.mint));return g}
 /* Número com dígitos que rolam, como um hodômetro; land = instante em que para */
