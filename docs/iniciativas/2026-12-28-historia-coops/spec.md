@@ -21,10 +21,10 @@ Capturas reais da versão atual da plataforma (`main` do repositório `coops-dp`
 
 | Lugar | Arquivo | Dimensões | Trecho no celular |
 | --- | --- | --- | --- |
-| Abertura | `coops-pessoa.webp` | 2560x2744 | o cartão da Lia, do avatar ao cargo |
+| Abertura | `coops-pessoa.webp` | 2560x3624 | o cartão da Lia, do avatar ao cargo |
 | M.01 Gestão de time | `coops-time.webp` | 2560x2272 | duas ou três cartas de pessoas inteiras |
 | M.02 Squads | `coops-squad.webp` | 2560x3550 | a mesa do squad, com nome |
-| M.03 Iniciativas | `coops-mesa.webp` | 2560x2750 | duas cartas de contexto, em tamanho legível |
+| M.03 Iniciativas | `coops-mesa.webp` | 2560x2836 | duas cartas de contexto, em tamanho legível |
 | M.04 Parecer do agente | `coops-parecer.webp` | 2560x1980 | duas cartas do parecer |
 | M.05 Ecossistema | `coops-produto.webp` | 2560x2580 | dois decks do produto, em uma ou duas linhas |
 | M.06 Construção | sem imagem, `.mvt.text` | | |
@@ -49,10 +49,10 @@ A tradução em `EN` é do front-end, com o tom das outras páginas. Nomes das �
   - Aposta: "Trocar formulários e planilhas por *cartas e decks,* com uma pergunta por vez."
   - Texto: "A IA entra para ampliar o trabalho, não para substituir. Cada pessoa pode conectar o próprio Claude para analisar uma iniciativa, e quem decide continua sendo o time."
 - **04:** "três áreas," / "uma mesma linguagem."
-  - M.01 Gestão de time: "Quem lidera acompanha a evolução de cada pessoa entre uma conversa e outra, com registros, skills, objetivos e estudos. A pessoa acompanha junto e mantém os próprios decks. A saúde só aparece para ela e para a liderança direta." Legenda: "O time em cartas, com squad e skill principal de cada pessoa."
+  - M.01 Gestão de time: "Quem lidera acompanha a evolução de cada pessoa entre uma conversa e outra, com registros, skills, objetivos e estudos. A pessoa acompanha junto, avalia as próprias skills e registra o que entrega. A saúde só aparece para ela e para a liderança direta." Legenda: "O time em cartas, com squad e skill principal de cada pessoa."
   - M.02 Squads: "Cada squad tem a própria mesa, com desafios, frentes de trabalho, estratégia, indicadores, alavancas e saúde do time. Cada frente pode ter um champion." Legenda: "A mesa do squad, que reúne seis decks."
   - M.03 Iniciativas: "Um pedido chega em uma frase. A Coops pergunta o que falta saber, e o time dá profundidade com cartas de contexto: impacto, objetivo, usuários, métricas e o que já foi tentado." Legenda: "A mesa de uma iniciativa, com as cartas de contexto."
-  - M.04 Parecer do agente: "Com a mesa montada, o agente lê o material em três frentes, usabilidade, métricas e estratégia, e devolve um parecer com prioridades e o momento da iniciativa. O método vem das skills de análise que criei." Legenda: "O parecer reúne prioridades, usabilidade, tagueamento e leitura estratégica."
+  - M.04 Parecer do agente: "Com a mesa montada e as telas anexadas, o agente lê o material em três frentes, usabilidade, métricas e estratégia, e devolve um parecer com prioridades e o momento da iniciativa. O método vem das skills de análise que criei." Legenda: "O parecer reúne prioridades, usabilidade, tagueamento e leitura estratégica."
   - M.05 Ecossistema: "Cada produto reúne visão, desafios, apostas, recursos, dimensões estratégicas, indicadores, experimentos e insights. Quem chega entende o produto sem precisar perguntar." Legenda: "Um produto e os seus oito decks."
   - M.06 Construção com agentes: "A plataforma é construída com um time de agentes de IA: PM, designer, back-end, front-end e QA. Cada iniciativa parte de uma especificação, passa por teste e só vai ao ar com a minha aprovação."
 - **05:** título igual. Abertura: "Lidero um time de 3 pessoas, com design manager e staff designer, cuidando da visão, do design system, da plataforma e da construção com IA."

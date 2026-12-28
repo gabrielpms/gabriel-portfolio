@@ -1,0 +1,46 @@
+# QA
+
+## Rodada 1, 2026-12-28: aprovado com ressalvas
+
+Testado no Chromium em 1440, 1000, 768, 600, 390 e 360px, em português e inglês, e a ampliação também em 844x390. Conteúdo comparado com o repositório `coops-dp` (098d872).
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA1 | passou | A abertura começa em 816px e o capítulo 01 em 1799px (1440px); em 390px, 609 e 1139px. |
+| CA2 | passou | Seis movimentos visíveis sem clique, cada imagem no próprio bloco; M.06 só texto. |
+| CA3 | passou, com ressalva | Arquivos de 2560px exibidos com até 1161px; nenhum ampliado acima do arquivo, nem com "Aproximar". Recortes sem palavra ou carta cortada em 1440, 768 e 390px. Letra pequena em um recorte, ver falhas. |
+| CA4 | passou | Seis imagens lidas inteiras: pessoas, empresa e conteúdo fictícios. Sem metadados de autoria nos arquivos. |
+| CA5 | passou | Seis imagens abertas e fechadas por mouse (1440px) e toque simulado (768, 390 e 844x390). Enter abre, setas trocam, Esc fecha, Tab fica preso e o foco volta à origem. "Aproximar" e "Afastar" funcionam. |
+| CA6 | passou | Todos os textos entre aspas da spec estão nas páginas. Nada em português na interface em inglês, inclusive `alt`, `aria-label` e título. Sem chave sobrando no dicionário. |
+| CA7 | passou | Sem rolagem horizontal e nenhum texto além da borda dos painéis, nas seis larguras e nos dois idiomas. |
+| CA8 | passou | WebP com dimensões; só a imagem da abertura carrega de início em 390px. Total de 837 KB (817 KiB). Saltos de layout de 0,003. |
+| CA9 | passou | Os sete itens do índice, progresso, idioma e próxima história (Santander Way) funcionam. |
+| CA10 | passou | Nenhum dos nomes antigos na página. Cartão e chamada da Plots com o texto novo nos dois idiomas. O complemento "em uma plataforma só..." está nos dados, mas o cartão não o exibe, como já ocorre nas outras histórias. |
+| CA11 | passou | Sem JavaScript e com movimento reduzido, nada fica oculto ou deslocado. |
+| CA12 | passou | As seis imagens antigas saíram e nenhum arquivo as cita. |
+
+Conferem com o produto: três áreas, seis decks da pessoa, seis do squad, oito do produto, champion por frente, perguntas sobre o que falta no pedido, conexão do próprio Claude, momento da iniciativa, skills de análise, cinco agentes de construção, aprovação do Gabriel antes de publicar e lista de espera. A saúde individual só aparece para a pessoa e a liderança direta (na falta dela, a do squad ou quem criou o projeto); no squad aparece só a média, a partir de três respostas.
+
+Regressão: `index.html` e as 15 páginas de `cases/` sem imagem quebrada, rolagem horizontal ou erro no console. Os links internos respondem.
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| média | A abertura diz que o perfil reúne seis decks, mas a imagem termina no quarto (saúde, registros, skills e estudos). Jornada e entregas não aparecem nem na ampliação. Reproduzir: abrir a primeira imagem e rolar até o fim. Sugestão: captura com os seis decks ou outra legenda. | product-manager (captura), frontend |
+| média | O M.04 diz que o agente lê em três frentes. No produto, usabilidade e métricas só rodam quando há telas anexadas; sem elas, só estratégia (`lib/agent/orchestrator.ts`, linha 25). A mesa do M.03 está sem telas ("Referências visuais" e "Fluxo ou protótipo" vazias), e o parecer da mesma iniciativa traz as três. Sugestão: "Com a mesa montada e as telas anexadas, ...", nos dois idiomas, e uma mesa com telas em uma próxima captura. | product-manager (texto e captura), frontend |
+| baixa | O M.01 diz que a pessoa "mantém os próprios decks", mas em Registros ela só cria feedback; os outros tipos são do manager. | product-manager |
+| baixa | Inglês do M.01: "keeps their own decks" soa como guardar. Melhor "maintains their own decks". | frontend |
+| baixa | Em 390px, no recorte do M.01, o cargo fica com cerca de 9px e o squad com cerca de 7px. Nome e skill são legíveis, e a ampliação resolve. | frontend |
+
+### Problemas que já existiam
+
+- O cartão da página inicial mostra só o número do resultado, sem o complemento. "3 áreas" sozinho diz pouco; o mesmo vale para "4h" da Plots.
+- Rótulos pequenos em `--pi3` e `--on3` têm contraste baixo, como registrado no design system.
+
+### Não testado e por quê
+
+- Clarity e fontes do Google: sem rede externa no teste. A serifada foi vista com a fonte reserva.
+- Safari, Firefox e aparelho físico: só havia Chromium.
+- Leitor de tela: conferidos nomes acessíveis, foco e textos alternativos.
+- Duração de 2 meses, time de 3 pessoas e passagem de cinco plataformas para uma: não há fonte no repositório; dependem do Gabriel.
