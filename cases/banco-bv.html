@@ -177,30 +177,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 /* ===== visualização de telas (padrão reaproveitável) ===== */
 :root{--tint:#D5E5DA;--shot:0 0 0 1px rgba(9,13,11,.1),0 40px 70px -34px rgba(6,30,20,.6)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* abertura: recortes legíveis em volta da tela inteira */
-.open::after{content:"";position:absolute;z-index:0;inset:-10% 10%;background:radial-gradient(closest-side,rgba(21,101,63,.6),transparent);pointer-events:none}
-.open .in{max-width:1288px;padding-block:clamp(56px,6vw,88px)}
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(14px,1.6vw,22px);align-items:start}
-.tile{display:block;position:relative}
-.crop{display:block;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;aspect-ratio:var(--ar);transition:transform .8s var(--ease)}
-.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
-.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px;font-size:14px;font-weight:600;color:var(--on2);transition:color .3s}
-.tile:hover .crop{transform:translateY(-4px)}.tile:hover .tl{color:var(--mint)}
-/* --ar = proporção do recorte; --y = topo do recorte / (altura da tela - altura do recorte) */
-.t-cpf{grid-area:1/1/2/2;--ar:1125/980;--y:0%}
-.t-identidade{grid-area:2/1/4/2;--ar:1125/1338;--y:28.3%}
-.t-conta{grid-area:1/2/4/3;--ar:1125/2504;--y:0%}
-.t-deposito{grid-area:1/3/4/4;--ar:1125/2504;--y:0%}
-.onote{display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px;font-size:13.5px;color:var(--on2)}
-@media (max-width:900px){
-  .open .in{padding-inline:0;padding-block:28px 30px}
-  .mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 0;scrollbar-width:none}
-  .mosaic::-webkit-scrollbar{display:none}
-  .tile{flex:0 0 min(76vw,340px);scroll-snap-align:start}
-  .crop{aspect-ratio:1125/2504}
-  .tile .tl{padding-bottom:18px}
-  .onote{margin:0 18px;flex-direction:column}
-}
 /* movimentos */
 .mvs{container-type:inline-size;margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(56px,7vw,104px)}
 .mvt{display:grid;gap:22px clamp(28px,4vw,56px)}
@@ -208,10 +184,6 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .mvt h3{font-weight:800;font-size:clamp(27px,2.7vw,38px);line-height:1.06;letter-spacing:-.04em;margin-top:10px}
 .mvt header p{color:var(--pi2);font-size:17px;margin-top:16px;max-width:36em}
 .mvt .cap{font-size:14px;line-height:1.5;color:var(--pi2);max-width:34em}
-.stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,56px) 28px;border-radius:20px;overflow:clip}
-.s-green{background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2))}
-.s-tint{background:var(--tint)}.s-ink{background:var(--grain),var(--ink)}
-/* .shot sem position: o botão .exp se ancora no canto do .stage, fora da tela */
 .shot{display:block;flex:none;width:min(320px,100%);border-radius:22px}
 .shot img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
 .shot:hover img{transform:translateY(-4px)}
@@ -220,32 +192,13 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 .full .shot+.shot{margin-top:72px}
 .full .shot:first-child .exp{right:auto;left:12px}
 .full .shot{width:min(320px,calc(50% - 20px))}
-.split{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:1fr auto auto 1fr}
-.split header{grid-area:2/1}.split .cap{grid-area:3/1;border-top:1px solid var(--pline);padding-top:16px}.split .stage{grid-area:1/2/-1/3}
-.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-.flip header,.flip .cap{grid-column:2}.flip .stage{grid-column:1}
-.inset{overflow:clip;background:var(--tint);border-radius:20px;padding:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) auto}
-.inset .stage{padding:0 60px 0 0;overflow:visible}.inset .stage .shot{width:320px}.inset .exp{right:0;bottom:0}
-.inset header p,.inset .cap{color:#3D4D44}.inset .cap{border-color:rgba(14,26,20,.16)}
 .text{grid-template-columns:1fr;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--on);border-radius:20px;padding:clamp(28px,5vw,64px)}
 .text small{color:var(--mint)}
 .text h3{font-size:clamp(30px,4vw,54px);max-width:11em}
 .text header p{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);line-height:1.24;letter-spacing:0;color:var(--on);max-width:27em;margin-top:clamp(24px,3vw,40px)}
-.paper :focus-visible{outline-color:var(--gd)}.s-green :focus-visible,.s-ink :focus-visible{outline-color:var(--mint)}
+.paper :focus-visible{outline-color:var(--gd)}
 .shot:focus-visible{border-radius:22px}
-/* sem folga ao lado da tela, o botão vai para baixo dela */
-@container (max-width:839px){.stage{padding-bottom:72px}}
-@container (max-width:680px){
-  .split,.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .split header,.split .stage,.split .cap{grid-area:auto;grid-column:1}
-  .split .cap{border:0;padding:0}
-  .inset .stage{padding:8px 0 60px}
-  .inset .stage .shot{width:min(320px,100%)}
-}
 @container (max-width:560px){
-  .stage{padding:28px 28px 72px}
-  .full .stage{justify-content:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:28px 24px 72px;scrollbar-width:none}
-  .full .stage::-webkit-scrollbar{display:none}
   .full .shot{position:relative;width:min(280px,83%);scroll-snap-align:start}.full .shot+.shot{margin-top:0}
   .full .shot .exp,.full .shot:first-child .exp{left:auto;right:0;bottom:-58px}
 }
@@ -279,59 +232,25 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
   .lbn{top:10px;left:20px}.lb .x{top:8px;right:16px}
   .lb .p,.lb .n{top:auto;bottom:10px}.lb .p{left:16px}.lb .n{right:16px}
 }
-/* ===== capturas horizontais, fotos e movimento só de texto ===== */
+/* ===== capturas horizontais e fotos ===== */
 .cut{display:block;position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shot);transition:transform .8s var(--ease)}
 .cut img,.shot .cut img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
-.shot:hover .cut img{transform:none}.tile:hover .cut,.tile:hover .tela{transform:translateY(-4px)}
-.solo .cut{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000}
-.solo .tl{padding-bottom:18px}
-@media (max-width:900px){.solo{margin-inline:18px}}
-/* aparelho desenhado na própria imagem, com cantos transparentes */
-.tela{display:block;transition:transform .8s var(--ease)}.tela img{display:block;width:100%;height:auto}
-.dev,.shot .dev{border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 28px 24px rgba(0,0,0,.4))}
-@media (max-width:900px){.dev,.shot .dev{filter:drop-shadow(0 0 1px rgba(236,244,238,.35)) drop-shadow(0 16px 12px rgba(0,0,0,.35))}}
-.trio{grid-template-columns:repeat(3,minmax(0,300px));grid-template-rows:auto;column-gap:clamp(24px,4vw,56px)}
-.trio .tl{padding-top:16px}
-@media (min-width:901px){.trio{justify-content:center;padding-bottom:40px}.trio .tile:nth-child(2){top:40px}}
-/* a imagem ocupa a largura do bloco; uma por .stage, com o botão no canto do fundo */
+.shot:hover .cut img{transform:none}
+/* a imagem ocupa a largura do bloco */
 .full.wide .shot{width:100%;border-radius:14px}
 .full.wide .shot+.shot{margin-top:0}
 .full.wide .shot .exp{left:auto;right:12px;bottom:12px}
-.full.wide .stage{padding:clamp(12px,2vw,28px) clamp(12px,2vw,28px) 72px;overflow:clip}
-.wide .cap+.stage{margin-top:clamp(12px,2vw,24px)}
 /* várias imagens juntas: o botão fica no canto de cada uma */
-.pics{display:grid;gap:12px;margin:0}.pics .shot,.many .shot{position:relative;width:100%}
+.pics{display:grid;gap:12px;margin:0}.pics .shot{position:relative;width:100%}
 .pics.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pics .cut{border-radius:20px;box-shadow:none}
 .pics.foto{margin-top:30px}.foto .cap{font-size:14px;line-height:1.5;color:var(--pi2)}
-.pics.fluxos{gap:16px}.fluxos .cut{border-radius:14px;box-shadow:0 0 0 1px var(--pline)}
-.elet{aspect-ratio:1013/587}.fluxos .elet img{width:202.2%;max-width:none}
-.full.wide .stage.many{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:16px;padding:24px}
-.full.wide .stage.arte{grid-template-columns:.747fr 1.269fr}.arte .shot:first-child{grid-column:1/-1}
-/* os artefatos não têm canto livre: uma faixa embaixo de cada um recebe o botão */
-.arte .shot{padding-bottom:52px}.full.wide .arte .shot .exp{right:0;bottom:0}.full.wide .stage.arte{gap:12px 16px;padding-bottom:12px}
-.full.wide .stage.mapas{gap:16px;padding:8px 0;background:var(--ink)}.mapas .cut{border-radius:0;box-shadow:none}
-.mvt .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(20px,3vw,40px);max-width:none}
-@container (max-width:839px){.mapas .shot,.fluxos .shot:last-child{padding-bottom:52px}.full.wide .fluxos .shot:last-child .exp{right:0;bottom:0}.full.wide .mapas .shot .exp{bottom:8px}}
-/* movimento só de texto, leve */
-.plain{border-top:1px solid var(--pline);padding-top:28px}
-.plain header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(28px,4vw,56px)}
-.plain small{grid-column:1/-1}.plain header p{margin-top:12px}
-@container (max-width:680px){.mvt .caps{grid-template-columns:minmax(0,1fr)}.plain header{grid-template-columns:minmax(0,1fr)}.plain header p{margin-top:16px}.full.wide .stage.arte{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:560px){
-  .full.wide .stage{overflow:clip;padding:12px 12px 72px}.full.wide .stage.many{padding:12px}.full.wide .stage.arte{padding-bottom:8px}.full.wide .stage.mapas{padding:8px 0}
-  .full.wide .shot{position:static}.full.wide .pics .shot,.full.wide .many .shot{position:relative}
+  .full.wide .shot{position:static}.full.wide .pics .shot{position:relative}
   .pics.two{gap:8px}.pics.two .cut{border-radius:14px}
-  .elet{aspect-ratio:611/587}.fluxos .elet img{width:335.2%}
-}
-/* no celular, só um trecho legível; a ampliação abre inteira */
-@media (max-width:560px){
-  .cut.part{aspect-ratio:var(--w)/var(--h)}
-  .cut.part img{position:absolute;max-width:none;width:calc(var(--iw)/var(--w)*100%);left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--h)*-100%)}
 }
 /* quatro dados no cabeçalho: o último não fica sozinho em meia linha */
 @media (max-width:560px){.achero .ah-meta .meta span:last-child:nth-child(even){grid-column:1/-1}}
 /* ampliação de imagem horizontal: usa a largura livre, até a largura do arquivo (--fw) */
-.lbs img.dev{border-radius:0;box-shadow:none}
 .lbs.flat{padding:32px 100px;grid-template-columns:minmax(0,var(--fw));justify-content:center;gap:20px}
 .lbs.flat img{grid-column:1;border-radius:14px}
 .lbs.flat figcaption{position:static;min-height:0;align-items:center;text-align:center}
@@ -355,6 +274,203 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
 @media (max-width:560px){.ogrid{grid-template-columns:minmax(0,1fr)}.o,.o.big,.o.s2{grid-column:1;padding:22px}.o.big{gap:28px}.o.big b{font-size:min(90px,24vw)}}
 /* cabeçalho no celular: dados em duas colunas, para a primeira tela chegar antes */
 @media (max-width:560px){.chero.achero .in{padding-bottom:40px}.achero .ah-meta{width:100%}.achero .ah-meta .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.8em,50% - 4px)),1fr));gap:8px;width:100%;margin-top:0}.achero .ah-meta .meta span{min-width:0;overflow-wrap:anywhere;padding:12px 14px;border-radius:14px;text-align:left}.achero .ah-meta .meta span:first-child{grid-column:1/-1}.achero .ah-meta .meta small{font-size:10px}.achero .ah-meta .meta em{font-size:15px}}
+/* ===== BV: cores dos produtos (mesmo matiz do mapa, clareadas para receber texto escuro) ===== */
+:root{--c-con:#B08FC4;--c-cot:#E09A4E;--c-are:#EE7A87;--c-pag:#86B092;--c-fid:#67AAB8}
+[data-c="concierge"]{--c:var(--c-con)}[data-c="cotacao"]{--c:var(--c-cot)}[data-c="area"]{--c:var(--c-are)}[data-c="pagamentos"]{--c:var(--c-pag)}[data-c="fideliza"]{--c:var(--c-fid)}
+/* ===== abertura: o "%" se abre no ecossistema ===== */
+.virada{background:radial-gradient(90% 110% at 72% 50%,#11553A,var(--g0) 58%,#072419)}
+.virada::before{content:"";position:absolute;inset:0;background-image:var(--grain);pointer-events:none}
+.virada .in{max-width:1288px;padding-block:clamp(40px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(630px,50vw));grid-template-rows:1fr auto auto 1fr;column-gap:clamp(24px,4vw,64px)}
+.vt{grid-area:2/1;display:grid}
+.vt>p{grid-area:1/1;align-self:end}
+.vt .s{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(27px,3.2vw,46px);color:var(--on2);line-height:1.05}
+.vt b{display:block;font-weight:800;font-size:clamp(35px,3.9vw,56px);line-height:.98;letter-spacing:-.05em;margin-top:6px;text-wrap:balance}
+.vt small{display:block;font-size:clamp(15px,1.3vw,18px);color:var(--on2);margin-top:clamp(10px,1.6vw,22px)}
+.vc{grid-area:3/1;justify-self:start;display:flex;gap:4px;margin-top:clamp(24px,3vw,44px);padding:5px;border-radius:999px;background:rgba(5,18,13,.5);border:1px solid var(--line2)}
+.vc button{all:unset;box-sizing:border-box;cursor:pointer;min-width:104px;min-height:44px;padding:0 22px;border-radius:999px;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--on2)}
+.vc button:hover{color:var(--on)}
+.vc button[aria-pressed="true"]{background:var(--on);color:var(--g0)}
+.vc button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+html:not(.js) .vc{display:none}
+/* cena quadrada; 1cqw = 1% do lado. Posições a partir do centro */
+.vf{grid-area:1/2/-1/3;container-type:inline-size;position:relative;aspect-ratio:1;font-weight:700;font-size:15px;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.vf>*{position:absolute;left:50%;top:50%}
+.anel{width:44cqw;height:44cqw;margin:-22cqw;border-radius:50%;background:linear-gradient(100deg,#fff,var(--mint));-webkit-mask:radial-gradient(closest-side,transparent 60%,#000 60.6%);mask:radial-gradient(closest-side,transparent 60%,#000 60.6%)}
+.rot{width:26cqw;height:12cqw;margin:-6cqw -13cqw;display:grid;place-items:center;font-size:max(12.5px,3.7cqw)}
+.barra{width:106cqw;height:8.8cqw;margin:-4.4cqw -53cqw;border-radius:1cqw;background:linear-gradient(100deg,#fff,var(--mint));color:var(--pink);display:grid;place-items:center;font-size:max(13px,4.1cqw)}
+.nucleo{width:31cqw;height:31cqw;margin:-15.5cqw;border-radius:50%;background:linear-gradient(135deg,#fff,var(--mint) 70%);color:var(--pink);display:grid;place-items:center;font-size:max(14px,4.5cqw)}
+.vf .raios{left:0;top:0;width:100%;height:100%;overflow:visible}
+.raios path{fill:none;stroke:var(--c);stroke-width:1.1;stroke-dasharray:1}
+.prd{width:29cqw;height:29cqw;margin:-14.5cqw;border-radius:50%;background:var(--c);color:var(--pink);display:grid;place-items:center;padding:0 2cqw;font-size:max(12.5px,3.8cqw)}
+/* depois (padrão: é o que aparece sem JavaScript) */
+.a-banco{transform:scale(2.18);opacity:.2}
+.a-cli{transform:scale(.705);opacity:0}
+.barra{transform:rotate(-55deg) scaleX(0);opacity:0}.barra span{opacity:0}
+.r-banco{transform:translateY(-38.4cqw)}.r-cli{opacity:0}
+.prd{transform:translate(var(--px),var(--py))}
+.p1{--px:-27cqw;--py:-27cqw}.p2{--px:27cqw;--py:-27cqw}.p3{--px:27cqw;--py:27cqw}.p4{--px:-27cqw;--py:27cqw}
+.vt .t-antes{opacity:0;transform:translateY(14px)}
+/* antes */
+.virada[data-estado="antes"] .a-banco{transform:translate(-25cqw,-25cqw);opacity:1}
+.virada[data-estado="antes"] .a-cli{transform:translate(25cqw,25cqw);opacity:1}
+.virada[data-estado="antes"] .barra{transform:rotate(-55deg);opacity:1}
+.virada[data-estado="antes"] .barra span{opacity:1}
+.virada[data-estado="antes"] .r-banco{transform:translate(-25cqw,-25cqw)}
+.virada[data-estado="antes"] .r-cli{transform:translate(25cqw,25cqw);opacity:1}
+.virada[data-estado="antes"] .nucleo{transform:scale(.3);opacity:0}
+.virada[data-estado="antes"] .prd{transform:scale(.2);opacity:0}
+.virada[data-estado="antes"] .raios path{stroke-dashoffset:1}
+.virada[data-estado="antes"] .t-antes{opacity:1;transform:none}
+.virada[data-estado="antes"] .t-depois{opacity:0;transform:translateY(14px)}
+/* tempos: a barra sai, os anéis se encontram, o anel do banco abre e solta os produtos */
+.pronta{--mv:cubic-bezier(.65,0,.2,1)}
+.pronta .vt>p{transition:opacity .16s,transform .16s}
+.pronta[data-estado="antes"] .t-antes,.pronta[data-estado="depois"] .t-depois{transition:opacity .4s .18s,transform .9s .18s var(--ease)}
+.pronta .barra{transition:transform .5s var(--mv),opacity .15s .38s}.pronta .barra span{transition:opacity .15s}
+.pronta .a-banco{transition:transform 1.25s .12s var(--mv),opacity .8s .5s}
+.pronta .a-cli{transition:transform .8s .12s var(--mv),opacity .25s .7s}
+.pronta .r-banco{transition:transform 1.25s .12s var(--mv)}.pronta .r-cli{transition:transform .8s .12s var(--mv),opacity .2s .55s}
+.pronta .nucleo{transition:transform .7s .55s var(--ease),opacity .25s .6s}
+.pronta .prd{transition:transform 1s calc(.78s + var(--i)*.09s) var(--ease),opacity .2s calc(.78s + var(--i)*.09s)}
+.pronta .raios path{transition:stroke-dashoffset .8s calc(.85s + var(--i)*.09s) var(--ease)}
+.pronta[data-estado="antes"] .prd{transition:transform .5s var(--mv),opacity .2s .3s}
+.pronta[data-estado="antes"] .raios path{transition:stroke-dashoffset .4s var(--mv)}
+.pronta[data-estado="antes"] .nucleo{transition:transform .5s .2s var(--mv),opacity .3s .3s}
+.pronta[data-estado="antes"] .a-cli{transition:transform .8s .3s var(--mv),opacity .2s .3s}
+.pronta[data-estado="antes"] .r-cli{transition:transform .8s .3s var(--mv),opacity .3s .6s}
+.pronta[data-estado="antes"] .a-banco{transition:transform .9s .2s var(--mv),opacity .6s .3s}
+.pronta[data-estado="antes"] .r-banco{transition:transform .9s .2s var(--mv)}
+.pronta[data-estado="antes"] .barra{transition:transform .6s .6s var(--ease),opacity .15s .6s}.pronta[data-estado="antes"] .barra span{transition:opacity .25s .95s}
+@media (max-width:900px){
+  .virada .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;justify-items:center;padding:36px 14px 28px}
+  .vt,.vf,.vc{grid-area:auto;justify-self:center}
+  .vt{text-align:center;order:-1}.vt>p{align-self:start}.vf{width:min(100%,560px);margin-top:18px}.vc{margin-top:22px;order:2}
+}
+/* ===== movimentos que tratam do time ===== */
+.eq{border-radius:20px;overflow:clip;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;background:#fff;box-shadow:0 1px 0 var(--pline)}
+.eq header{padding:clamp(26px,3.6vw,48px)}
+.eq svg{display:block;width:100%;height:auto;align-self:center;padding:clamp(20px,3vw,40px);fill:none;stroke:currentColor;stroke-width:2}
+.eq .arte-t{display:grid;background:var(--grain),linear-gradient(135deg,var(--g0),var(--g1) 55%,var(--g2));color:var(--mint)}
+.eq .cheio{fill:currentColor;stroke:none}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dupla .eq{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.dupla .eq header{padding-top:0}
+.eq.tom{background:var(--tint);box-shadow:none;color:var(--gd)}.eq.tom h3{color:var(--pink)}.eq.tom header p{color:#3D4D44}
+.eq.esc{background:var(--grain),var(--ink);box-shadow:none;color:var(--mint)}.eq.esc small{color:var(--mint)}.eq.esc h3{color:var(--on)}.eq.esc header p{color:var(--on2)}
+@container (max-width:680px){.eq,.dupla{grid-template-columns:minmax(0,1fr)}.eq .arte-t{order:-1}.eq svg{max-width:420px;margin-inline:auto}}
+/* fotos com o cliente: maiores, até a margem do painel */
+.pics.two.trab{grid-template-columns:1.32fr 1fr;margin-right:calc(var(--pad)*-1 + 12px)}
+.trab .cut{height:clamp(420px,46vw,640px)}.trab .cut img{height:100%;object-fit:cover;object-position:50% 70%}
+@media (max-width:900px){.pics.two.trab{margin-right:0}}
+@media (max-width:560px){.pics.two.trab,.pics.foto{margin-inline:-10px}.pics.two.trab{grid-template-columns:minmax(0,1fr)}.trab .cut{height:auto;aspect-ratio:1/1.06}}
+/* ===== mapa do ecossistema ===== */
+.eco{border-radius:20px;background:var(--grain),var(--ink);color:var(--on);padding:clamp(10px,2vw,20px)}
+.eco :focus-visible{outline-color:var(--mint)}
+.ecot{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:6px 6px 18px;font-size:14px;line-height:1.45;color:var(--on2)}
+.ecot p{flex:1 1 20em;max-width:44em}
+.ecol{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--on)}.ecol:hover{color:var(--mint)}
+.ecow{container-type:inline-size}
+.mapa{--W:880;--H:586;position:relative;aspect-ratio:var(--W)/var(--H);font-size:clamp(12px,1.62cqw,14.5px);line-height:1.12;letter-spacing:-.005em}
+.mapa>*{position:absolute}
+.no,.et{left:calc(var(--x)/var(--W)*100%);top:calc(var(--y)/var(--H)*100%);width:calc(var(--w)/var(--W)*100%);height:calc(var(--h)/var(--H)*100%)}
+.et{--h:58;--y:0;display:flex;flex-direction:column;justify-content:center;gap:3px;background:rgba(236,244,238,.07);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);padding-left:30px;color:var(--on2)}
+.et1{border-radius:12px 0 0 12px}
+.et b{font-weight:700;font-size:1.06em;color:var(--on)}
+.et.on{background:rgba(236,244,238,.2)}
+.lig{inset:0;width:100%;height:100%;overflow:visible}
+.lig path{fill:none;stroke:rgba(236,244,238,.34);stroke-width:1.5}
+.lig .h{stroke:none;fill:rgba(180,190,184,1)}
+.lig .l{stroke:var(--c,transparent);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.lig .on .l{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .9s var(--ease)}
+.lig .rev.on .l{stroke-dashoffset:2} /* de 1 a 2: desenha a partir do outro lado, sem valor negativo, que o Safari não anima */
+.lig .on .h{fill:var(--c)}
+.lig.cel{display:none}
+.no{display:grid;place-items:center;text-align:center;text-wrap:balance;padding:2px 8px;border-radius:12px;font:inherit;font-weight:600;letter-spacing:inherit;color:var(--on);background:#1D2823;border:1px solid rgba(236,244,238,.26);margin:0}
+.no.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+button.no{--c:var(--cp);appearance:none;cursor:pointer;border:2px solid var(--cp);border-radius:999px;font-weight:800;font-size:1.22em;letter-spacing:-.02em;transition:transform .5s var(--ease)}
+.no[data-n="concierge"]{--cp:var(--c-con)}.no[data-n="cotacao"]{--cp:var(--c-cot)}.no[data-n="area"]{--cp:var(--c-are)}.no[data-n="fideliza"]{--cp:var(--c-fid)}
+.js button.no:not(.on){border-color:rgba(236,244,238,.26)}
+@supports (color:color-mix(in srgb,red 50%,blue)){.js button.no:not(.on){border-color:color-mix(in srgb,var(--cp) 50%,#1D2823)}.js button.no.on{background:color-mix(in srgb,var(--cp) 24%,#1D2823)}}
+.mapa button.no:hover{background:#2A3731}
+.mapa button.no[aria-pressed="true"]{background:var(--cp);color:var(--pink)}
+button.no:focus-visible{border-radius:999px}
+.n-con{--x:44;--y:132;--w:214;--h:64}.n-cot{--x:44;--y:272;--w:214;--h:64}.n-cpf{--x:44;--y:412;--w:214;--h:52}
+.n-dado{--x:273;--y:281;--w:46;--h:46;padding:0}.n-dado svg{width:52%;fill:none;stroke:currentColor;stroke-width:2}
+.n-ofe{--x:338;--y:134;--w:216;--h:60}
+.mapa .n-area{--x:338;--y:234;--w:216;--h:240;border-radius:26px;place-items:start center;padding-top:calc(18/880*100cqw)}.mapa .n-area:focus-visible{border-radius:26px}
+.n-i1,.n-i2,.n-i3{--x:346;--w:200;--h:46;pointer-events:none;border-color:transparent;background:rgba(236,244,238,.1);font-weight:500;border-radius:14px;padding:0 4px}
+.n-i1{--y:308}.n-i2{--y:360}.n-i3{--y:412}
+.n-area[aria-pressed="true"]~.it-a{color:var(--pink);background:rgba(14,26,20,.13)}
+.n-rel{--x:338;--y:514;--w:216;--h:54}
+.n-ges{--x:624;--y:268;--w:226;--h:84;padding:0;grid-template:1fr 1fr/1fr 1fr;place-items:stretch;overflow:hidden}
+.n-ges span{display:grid;place-items:center;padding:0 5px;line-height:1.05}.n-ges span:first-child{grid-column:1/-1}
+.n-ges span+span{font-weight:500;border-top:1px solid rgba(236,244,238,.2);background:rgba(0,0,0,.2)}.n-ges span+span+span{border-left:1px solid rgba(236,244,238,.2)}
+.n-fid{--x:624;--y:132;--w:226;--h:64}
+.et1{--x:0;--w:292}.et2{--x:294;--w:292}.et3{--x:588;--w:292}
+/* o que acende */
+.mi{display:grid;gap:8px;margin-top:14px}
+.mi>div{--cp:var(--c);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,2.4fr);gap:8px 24px;align-items:start;padding:18px 20px;border-radius:14px;background:#1D2823;box-shadow:inset 0 2px 0 var(--c)}
+.mi>div[hidden]{display:none}
+@media (min-width:701px){.mi>div{min-height:112px}} /* três linhas: trocar de produto não desloca a página */
+.mi h4{font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.03em;color:var(--c)}
+.mi dl,.mi dd,.mi ul{margin:0;padding:0;list-style:none}
+.mi dl{display:contents}
+.mi dt{font-size:12px;line-height:1.3;color:var(--on2)}.mi dd{font-size:14px;font-weight:600;line-height:1.35;margin-top:3px}
+/* o "·" fica antes de cada item; o do começo de cada linha cai na margem negativa e é cortado */
+.mi dd{overflow:hidden}.mi ul{display:flex;flex-wrap:wrap;margin-left:-1.2em}.mi li{position:relative;padding-left:1.2em}.mi li::before{content:"·";position:absolute;left:0;width:1.2em;text-align:center;color:var(--c)}
+.dica{display:block}html:not(.js) .dica{display:none}
+@container (max-width:599px){
+  .mapa{--W:320;--H:812;max-width:440px;margin-inline:auto;font-size:clamp(12px,3.9cqw,15px)}
+  .lig.desk{display:none}.lig.cel{display:block}
+  .et{--x:0;--w:320;clip-path:none;border-radius:14px;justify-content:flex-start;padding:calc(10/320*100cqw) 0 0 calc(28/320*100cqw);background:rgba(236,244,238,.05)}
+  .et.on{background:rgba(236,244,238,.13)}
+  .et1{--y:0;--h:196}.et2{--y:204;--h:382}.et3{--y:594;--h:218}
+  .n-con{--x:28;--y:50;--w:264;--h:52}.n-cot{--x:28;--y:132;--w:138;--h:52}.n-cpf{--x:190;--y:132;--w:102;--h:52}
+  .n-dado{--x:28;--y:256;--w:46;--h:46}.n-ofe{--x:112;--y:254;--w:180;--h:50}
+  .mapa .n-area{--x:28;--y:334;--w:264;--h:176;padding-top:calc(13/320*100cqw)}
+  .n-i1,.n-i2,.n-i3{--x:40;--w:240;--h:36}.n-i1{--y:380}.n-i2{--y:421}.n-i3{--y:462}
+  .n-rel{--x:28;--y:530;--w:164;--h:46}
+  .n-ges{--x:28;--y:650;--w:264;--h:72}.n-fid{--x:28;--y:750;--w:264;--h:52}
+  .lig path{stroke-width:1.3}.lig .l{stroke-width:2.2}
+}
+/* acompanha a rolagem do mapa; o respiro transparente impede o painel de subir sobre o começo dele.
+   A margem de rolagem mantém o produto escolhido ou em foco fora do painel e da navegação. Tela baixa: sem fixar */
+@media (max-width:700px) and (min-height:560px){
+  .js .mi{position:sticky;bottom:10px;z-index:3;margin-top:-420px;padding-top:434px;pointer-events:none}.js .mi>div{pointer-events:auto}
+  .js .mi>div{box-shadow:inset 0 2px 0 var(--c),0 0 0 1px var(--line2),0 18px 40px -12px #000}
+  .js button.no{scroll-margin-block:84px 204px}
+}
+@media (max-width:700px){
+  .mi>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}.mi h4{font-size:18px}
+  .mi dl>div{display:flex;flex-wrap:wrap;column-gap:.5em}.mi dt,.mi dd{font-size:13px;line-height:1.45;margin:0}
+}
+/* ===== roadmap por horizontes ===== */
+.road{border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--pline);padding:clamp(18px,3.4vw,40px)}
+.road h4,.orig h4{font-weight:800;font-size:clamp(21px,2vw,26px);letter-spacing:-.035em;line-height:1.1}
+.road>p{color:var(--pi2);font-size:15px;margin-top:6px}
+.road table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:clamp(6px,1.2vw,14px) clamp(6px,.8vw,9px);margin:clamp(14px,2vw,24px) calc(clamp(6px,1.2vw,14px)*-1) 0;width:calc(100% + 2*clamp(6px,1.2vw,14px))}
+.road th{font-weight:700;text-align:left;padding:0;line-height:1.15}
+.road thead td{width:23%;padding:0}
+.road thead th{position:relative;font-weight:800;font-size:clamp(28px,4.2vw,54px);line-height:1;letter-spacing:-.05em;padding-bottom:12px}
+.road thead th::after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:var(--gd);transform-origin:0 50%}
+.road tbody th{font-size:clamp(13px,1.25vw,16px);letter-spacing:-.02em}
+.road tbody td{padding:0}
+.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:12px;background:var(--paper)}
+.fs i{display:grid;place-items:center;height:clamp(40px,3.8vw,52px);border-radius:9px;background:var(--c);color:var(--pink);font-style:normal;font-family:var(--mono);font-weight:500;font-size:clamp(13px,1.2vw,16px)}
+.road.espera thead th::after{transform:scaleX(0)}.road.espera .fs i{transform:scaleX(0);opacity:0}.road.espera .fs i{transform-origin:0 50%}
+.road.acende thead th::after{transition:transform .7s calc(var(--h)*.6s) var(--ease)}
+.road.acende .fs i{transform-origin:0 50%;transition:transform .7s calc(.12s + var(--h)*.6s + var(--f)*.07s) var(--ease),opacity .2s calc(.12s + var(--h)*.6s + var(--f)*.07s)}
+.road tr>:nth-child(2){--h:0}.road tr>:nth-child(3){--h:1}.road tr>:nth-child(4){--h:2}
+.fs i:nth-child(1){--f:0}.fs i:nth-child(2){--f:1}.fs i:nth-child(3){--f:2}
+@media (max-width:560px){.eco,.road{margin-inline:-6px}.road{padding:20px 14px}.road thead td{width:30%}.fs{gap:2px;padding:2px;border-radius:9px}.fs i{border-radius:7px}}
+/* ===== artefatos originais ===== */
+.orig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:20px clamp(24px,3vw,40px);align-items:start;border-top:1px solid var(--pline);padding-top:28px}
+.orig>div p{font-size:14px;line-height:1.5;color:var(--pi2);margin-top:8px}
+.origs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.origs a{display:block;font-size:13px;font-weight:600;line-height:1.3;color:var(--pink)}
+.origs .cut{aspect-ratio:4/3;border-radius:12px;box-shadow:0 0 0 1px var(--pline);margin-bottom:10px}
+.origs .cut img{height:100%;object-fit:cover;object-position:0 0}
+.origs a:hover{color:var(--gd)}.origs a:hover .cut{transform:translateY(-3px)}
+@container (max-width:680px){.orig{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <nav class="fnav" aria-label="História"><a class="back" href="/" target="_top">← Portfólio</a><div class="navr"><div class="prog" aria-hidden="true"><span class="lbl" id="plbl">Complexidade</span><span class="bar"><i id="pbar"></i></span></div><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></nav>
@@ -366,13 +482,45 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
   </div>
 </header>
 
-<!-- abertura visual -->
-<section class="panel ink open" aria-label="Imagem do projeto">
+<!-- abertura: do "%" ao ecossistema. Sem JavaScript, fica no estado "depois" -->
+<section class="panel virada" id="virada" data-estado="depois" aria-label="Do % ao ecossistema">
   <div class="in">
-    <a class="tile solo" href="/assets/img/bv-ecossistema.webp" data-shot="0"><span class="cut"><img src="/assets/img/bv-ecossistema.webp" alt="Mapa do ecossistema em três etapas: consideração e aquisição, ativação e conversão, pós-venda. Concierge, Melhor cotação, Área do cliente e Fideliza BV conectados por dados" width="2306" height="1778" decoding="async"></span><span class="tl">Ecossistema <span class="sr">Ampliar imagem</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></a>
-    <div class="onote"><p>Exemplo de visão de ecossistema do BV, da consideração ao pós-venda</p></div>
+    <div class="vt" aria-hidden="true">
+      <p class="t-antes"><span class="s">entre o banco e o cliente,</span><b>a concessionária.</b><small>Único diferencial: a taxa.</small></p>
+      <p class="t-depois"><span class="s">o cliente no centro,</span><b>ligado a quatro produtos.</b><small>Relação direta e produtos integrados.</small></p>
+    </div>
+    <div class="vf" aria-hidden="true">
+      <span class="anel a-banco"></span>
+      <span class="barra"><span>Concessionária</span></span>
+      <span class="anel a-cli"></span>
+      <svg class="raios" viewBox="0 0 100 100"><path data-c="concierge" style="--i:0" pathLength="1" d="M50 50L23 23"/><path data-c="cotacao" style="--i:1" pathLength="1" d="M50 50L77 23"/><path data-c="area" style="--i:2" pathLength="1" d="M50 50L77 77"/><path data-c="fideliza" style="--i:3" pathLength="1" d="M50 50L23 77"/></svg>
+      <span class="rot r-banco">Banco BV</span>
+      <span class="rot r-cli">Cliente</span>
+      <span class="prd p1" data-c="concierge" style="--i:0">Concierge</span>
+      <span class="prd p2" data-c="cotacao" style="--i:1">Melhor cotação</span>
+      <span class="prd p3" data-c="area" style="--i:2">Área do cliente</span>
+      <span class="prd p4" data-c="fideliza" style="--i:3">Fideliza BV</span>
+      <span class="nucleo">Cliente</span>
+    </div>
+    <div class="vc" role="group" aria-label="Estado da cena"><button type="button" data-ver="antes" aria-pressed="false">Antes</button><button type="button" data-ver="depois" aria-pressed="true">Depois</button></div>
+    <p class="sr" id="vdesc" aria-live="polite">Depois: o cliente está no centro, ligado a Concierge, Melhor cotação, Área do cliente e Fideliza BV.</p>
   </div>
 </section>
+<script>
+/* fica aqui, e não no fim, para a cena já nascer em "antes" e com o controle, sem piscar */
+(()=>{
+document.documentElement.classList.add("js");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,io="IntersectionObserver" in window;
+/* abertura: passa uma vez de antes para depois; o controle encerra a troca automática */
+const v=document.getElementById("virada"),desc=document.getElementById("vdesc"),bts=[...v.querySelectorAll("[data-ver]")];
+const FALA={antes:"Antes: banco e cliente separados pela concessionária, com a taxa como único diferencial.",depois:"Depois: o cliente está no centro, ligado a Concierge, Melhor cotação, Área do cliente e Fideliza BV."};
+function ver(e){v.dataset.estado=e;desc.textContent=FALA[e];bts.forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===e))}
+let espera=0,olho=null;
+bts.forEach(b=>b.addEventListener("click",()=>{clearTimeout(espera);if(olho)olho.disconnect();if(v.dataset.estado!==b.dataset.ver)ver(b.dataset.ver)}));
+if(io&&!reduce){ver("antes");void v.offsetWidth;v.classList.add("pronta");
+ olho=new IntersectionObserver(es=>{clearTimeout(espera);if(es[es.length-1].intersectionRatio>=.59)espera=setTimeout(()=>{olho.disconnect();ver("depois")},1700)},{threshold:.6});olho.observe(v.querySelector(".vf"))}
+})();
+</script>
 
 <section class="panel paper doc">
   <div class="in">
@@ -397,12 +545,56 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
       <article class="chap" id="movimentos" data-l="Movimentos">
         <span class="eyebrow">04 · Movimentos</span><span class="s">seis fases,</span><h2>uma visão aprovada.</h2>
         <div class="mvs">
-          <section class="mvt plain rv"><header><small>M.01</small><h3>Estruturação do time e da operação</h3><p>Criar as bases operacionais e estratégicas do projeto, garantindo alinhamento entre o time e os stakeholders desde o primeiro dia.</p></header></section>
-          <section class="mvt full wide rv"><header><small>M.02</small><h3>Discovery: imersão e mapeamento da jornada</h3><p>Entender em profundidade como a jornada de financiamento acontecia na prática, pela perspectiva do cliente, do vendedor da concessionária e do próprio banco.</p></header><div class="pics two"><a class="shot" href="/assets/img/bv-workshop-mesa.webp" data-shot="1"><span class="cut"><img src="/assets/img/bv-workshop-mesa.webp" alt="Pessoas trabalhando em volta de uma mesa com post-its, com um quadro branco ao fundo" width="860" height="1074" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a><a class="shot" href="/assets/img/bv-workshop-janela.webp" data-shot="2"><span class="cut"><img src="/assets/img/bv-workshop-janela.webp" alt="Grupo conversando diante de uma janela com cartazes e post-its" width="860" height="1074" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><p class="cap">Time trabalhando junto com o cliente em workshops</p></section>
-          <section class="mvt plain rv"><header><small>M.03</small><h3>Ajuste da dinâmica e do modelo de colaboração</h3><p>Restabelecer a coesão e o equilíbrio operacional do time, para que líderes e designers colaborassem de forma saudável e produtiva.</p></header></section>
-          <section class="mvt plain rv"><header><small>M.04</small><h3>Decisão e reestruturação do time</h3><p>Garantir que o time tivesse o perfil que o projeto realmente pedia: pensamento estratégico, visão sistêmica e capacidade de conversar com o negócio.</p></header></section>
+          <section class="mvt eq rv"><header><small>M.01</small><h3>Estruturação do time e da operação</h3><p>Criar as bases operacionais e estratégicas do projeto, garantindo alinhamento entre o time e os stakeholders desde o primeiro dia.</p></header><div class="arte-t"><svg viewBox="0 0 400 176" aria-hidden="true"><circle class="cheio" opacity="0.5" cx="56" cy="74" r="30"/><circle class="cheio" opacity="0.62" cx="104" cy="74" r="30"/><circle class="cheio" opacity="0.74" cx="152" cy="74" r="30"/><circle class="cheio" opacity="1" cx="200" cy="74" r="30"/><circle class="cheio" opacity="0.74" cx="248" cy="74" r="30"/><circle class="cheio" opacity="0.62" cx="296" cy="74" r="30"/><circle class="cheio" opacity="0.5" cx="344" cy="74" r="30"/><path d="M12 116h376M12 138h376" stroke-width="12"/></svg></div></section>
+          <section class="mvt full wide rv"><header><small>M.02</small><h3>Discovery: imersão e mapeamento da jornada</h3><p>Entender em profundidade como a jornada de financiamento acontecia na prática, pela perspectiva do cliente, do vendedor da concessionária e do próprio banco.</p></header><div class="pics two trab"><a class="shot" href="/assets/img/bv-workshop-mesa.webp" data-shot="0"><span class="cut"><img src="/assets/img/bv-workshop-mesa.webp" alt="Pessoas trabalhando em volta de uma mesa com post-its, com um quadro branco ao fundo" width="860" height="1074" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a><a class="shot" href="/assets/img/bv-workshop-janela.webp" data-shot="1"><span class="cut"><img src="/assets/img/bv-workshop-janela.webp" alt="Grupo conversando diante de uma janela com cartazes e post-its" width="860" height="1074" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><p class="cap">Time trabalhando junto com o cliente em workshops</p></section>
+          <div class="dupla">
+            <section class="mvt eq tom rv"><svg viewBox="0 0 400 210" aria-hidden="true"><path class="cheio" opacity=".25" d="M200 35.7a80 80 0 0 1 0 138.6a80 80 0 0 1 0-138.6z"/><circle cx="160" cy="105" r="80"/><circle cx="240" cy="105" r="80"/></svg><header><small>M.03</small><h3>Ajuste da dinâmica e do modelo de colaboração</h3><p>Restabelecer a coesão e o equilíbrio operacional do time, para que líderes e designers colaborassem de forma saudável e produtiva.</p></header></section>
+            <section class="mvt eq esc rv"><svg viewBox="0 0 400 210" aria-hidden="true"><circle cx="200" cy="72" r="60"/><circle cx="165" cy="133" r="60"/><circle cx="235" cy="133" r="60"/><circle class="cheio" cx="200" cy="112" r="15"/></svg><header><small>M.04</small><h3>Decisão e reestruturação do time</h3><p>Garantir que o time tivesse o perfil que o projeto realmente pedia: pensamento estratégico, visão sistêmica e capacidade de conversar com o negócio.</p></header></section>
+          </div>
           <section class="mvt text rv"><header><small>M.05</small><h3>Perspectiva estratégica</h3><p>Revisitar os dados da imersão com outro olhar, não mais nos atritos de jornada, mas nos problemas estruturais que precisavam ser resolvidos para sustentar a liderança do BV.</p></header></section>
-          <section class="mvt full wide rv"><header><small>M.06</small><h3>Visão de ecossistema e roadmap estratégico</h3><p>Transformar as oportunidades identificadas em uma visão integrada de ecossistema de produtos digitais, com clareza de evolução, métricas e viabilidade.</p></header><div class="stage s-tint many arte"><a class="shot" href="/assets/img/bv-jornada-futura.webp" data-shot="3"><span class="cut"><img src="/assets/img/bv-jornada-futura.webp" alt="Jornada futura do cliente, da pesquisa à quitação do financiamento, em sete momentos" width="1100" height="736" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a><a class="shot" href="/assets/img/bv-produto-concierge.webp" data-shot="4"><span class="cut"><img src="/assets/img/bv-produto-concierge.webp" alt="Detalhamento do produto Concierge por fase: experimentos, H1, H2 e H3" width="1100" height="1472" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a><a class="shot" href="/assets/img/bv-roadmap-horizontes.webp" data-shot="5"><span class="cut"><img src="/assets/img/bv-roadmap-horizontes.webp" alt="Roadmap com os objetivos e cinco produtos distribuídos em três horizontes" width="1100" height="867" loading="lazy" decoding="async"></span><span class="exp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="sr">Ampliar imagem</span></a></div><div class="cap caps"><p>Alguns artefatos que desenvolvemos: horizontes, jornada e visão de produto.</p><p>Texto desfocado para preservar a estratégia do cliente.</p></div></section>
+          <section class="mvt full wide rv"><header><small>M.06</small><h3>Visão de ecossistema e roadmap estratégico</h3><p>Transformar as oportunidades identificadas em uma visão integrada de ecossistema de produtos digitais, com clareza de evolução, métricas e viabilidade.</p></header>
+          <div class="eco">
+            <div class="ecot"><p>Exemplo de visão de ecossistema do BV, da consideração ao pós-venda. <span class="dica">Escolha um produto para ver as ligações.</span></p><a class="ecol" href="/assets/img/bv-ecossistema.webp" data-shot="2">Ver mapa original <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></a></div>
+            <div class="ecow"><div class="mapa" id="mapa" role="group" aria-label="Mapa do ecossistema">
+              <div class="et et1" data-et="concierge cotacao"><b>Consideração / Aquisição</b><span>Atrair e personalizar</span></div>
+              <div class="et et2" data-et="area"><b>Ativação / Conversão</b><span>Qualificar e converter</span></div>
+              <div class="et et3" data-et="fideliza"><b>Pós-venda</b><span>Fidelizar</span></div>
+              <svg class="lig desk" viewBox="0 0 880 586" aria-hidden="true"><g data-a="concierge" data-b="fideliza"><path d="M151 132V104a12 12 0 0 1 12-12H725a12 12 0 0 1 12 12V132"/><path class="l" pathLength="1" d="M151 132V104a12 12 0 0 1 12-12H725a12 12 0 0 1 12 12V132"/></g><g data-a="concierge" data-b="oferta"><path d="M258 156H338"/><path class="l" pathLength="1" d="M258 156H338"/></g><g data-a="oferta" data-b="fideliza"><path d="M554 164H624"/><path class="l" pathLength="1" d="M554 164H624"/><path class="h" d="M624 164l-9 -5.5v11.0z"/></g><g data-a="concierge" data-b="area"><path d="M258 174H284a12 12 0 0 1 12 12V244a12 12 0 0 0 12 12H338"/><path class="l" pathLength="1" d="M258 174H284a12 12 0 0 1 12 12V244a12 12 0 0 0 12 12H338"/></g><g data-a="concierge" data-b="cotacao"><path d="M151 196V272"/><path class="l" pathLength="1" d="M151 196V272"/><path class="h" d="M151 272l-5.5 -9h11.0z"/></g><g data-a="cpf" data-b="concierge"><path d="M44 438H32a12 12 0 0 1-12-12V176a12 12 0 0 1 12-12H44"/><path class="l" pathLength="1" d="M44 438H32a12 12 0 0 1-12-12V176a12 12 0 0 1 12-12H44"/></g><g data-a="cpf" data-b="cotacao"><path d="M151 412V336"/><path class="l" pathLength="1" d="M151 412V336"/><path class="h" d="M151 336l-5.5 9h11.0z"/></g><g data-a="cotacao" data-b="area"><path d="M258 304H273"/><path class="l" pathLength="1" d="M258 304H273"/></g><g data-a="cotacao" data-b="area"><path d="M319 304H338"/><path class="l" pathLength="1" d="M319 304H338"/><path class="h" d="M338 304l-9 -5.5v11.0z"/></g><g data-a="dado" data-b="relacionais"><path d="M296 327V539a12 12 0 0 0 12 12H338"/><path class="l" pathLength="1" d="M296 327V539a12 12 0 0 0 12 12H338"/></g><g data-a="relacionais" data-b="area"><path d="M338 530H334a10 10 0 0 1-10-10V341a10 10 0 0 1 10-10H338"/><path class="l" pathLength="1" d="M338 530H334a10 10 0 0 1-10-10V341a10 10 0 0 1 10-10H338"/><path class="h" d="M338 331l-9 -5.5v11.0z"/></g><g data-a="area" data-b="oferta"><path d="M446 234V194"/><path class="l" pathLength="1" d="M446 234V194"/><path class="h" d="M446 194l-5.5 9h11.0z"/></g><g data-a="area" data-b="gestao"><path d="M554 310H624"/><path class="l" pathLength="1" d="M554 310H624"/><path class="h" d="M624 310l-9 -5.5v11.0z"/></g><g data-a="gestao" data-b="fideliza"><path d="M737 268V196"/><path class="l" pathLength="1" d="M737 268V196"/><path class="h" d="M737 196l-5.5 9h11.0z"/></g><g data-a="relacionais" data-b="gestao"><path d="M554 541H725a12 12 0 0 0 12-12V352"/><path class="l" pathLength="1" d="M554 541H725a12 12 0 0 0 12-12V352"/><path class="h" d="M737 352l-5.5 9h11.0z"/></g></svg>
+              <svg class="lig cel" viewBox="0 0 320 812" aria-hidden="true"><g data-a="concierge" data-b="fideliza"><path d="M292 62H308a7 7 0 0 1 7 7V780a7 7 0 0 1-7 7H292"/><path class="l" pathLength="1" d="M292 62H308a7 7 0 0 1 7 7V780a7 7 0 0 1-7 7H292"/></g><g data-a="concierge" data-b="oferta"><path d="M292 88H293a6 6 0 0 1 6 6V263a6 6 0 0 1-6 6H292"/><path class="l" pathLength="1" d="M292 88H293a6 6 0 0 1 6 6V263a6 6 0 0 1-6 6H292"/></g><g data-a="oferta" data-b="fideliza"><path d="M292 290H293a6 6 0 0 1 6 6V760a6 6 0 0 1-6 6H292"/><path class="l" pathLength="1" d="M292 290H293a6 6 0 0 1 6 6V760a6 6 0 0 1-6 6H292"/><path class="h" d="M292 766l6 -4v8z"/></g><g data-a="concierge" data-b="area"><path d="M292 75H300a7 7 0 0 1 7 7V350a7 7 0 0 1-7 7H292"/><path class="l" pathLength="1" d="M292 75H300a7 7 0 0 1 7 7V350a7 7 0 0 1-7 7H292"/></g><g data-a="concierge" data-b="cotacao"><path d="M97 102V132"/><path class="l" pathLength="1" d="M97 102V132"/><path class="h" d="M97 132l-4 -6h8z"/></g><g data-a="cpf" data-b="concierge"><path d="M241 132V102"/><path class="l" pathLength="1" d="M241 132V102"/></g><g data-a="cpf" data-b="cotacao"><path d="M190 158H166"/><path class="l" pathLength="1" d="M190 158H166"/><path class="h" d="M166 158l6 -4v8z"/></g><g data-a="cotacao" data-b="area"><path d="M28 158H17a7 7 0 0 0-7 7V263a7 7 0 0 0 7 7H28"/><path class="l" pathLength="1" d="M28 158H17a7 7 0 0 0-7 7V263a7 7 0 0 0 7 7H28"/></g><g data-a="cotacao" data-b="area"><path d="M51 302V334"/><path class="l" pathLength="1" d="M51 302V334"/><path class="h" d="M51 334l-4 -6h8z"/></g><g data-a="dado" data-b="relacionais"><path d="M28 288H17a7 7 0 0 0-7 7V557a7 7 0 0 0 7 7H28"/><path class="l" pathLength="1" d="M28 288H17a7 7 0 0 0-7 7V557a7 7 0 0 0 7 7H28"/></g><g data-a="relacionais" data-b="area"><path d="M28 544H26a6 6 0 0 1-6-6V404a6 6 0 0 1 6-6H28"/><path class="l" pathLength="1" d="M28 544H26a6 6 0 0 1-6-6V404a6 6 0 0 1 6-6H28"/><path class="h" d="M28 398l-6 -4v8z"/></g><g data-a="area" data-b="oferta"><path d="M202 334V304"/><path class="l" pathLength="1" d="M202 334V304"/><path class="h" d="M202 304l-4 6h8z"/></g><g data-a="area" data-b="gestao"><path d="M250 510V650"/><path class="l" pathLength="1" d="M250 510V650"/><path class="h" d="M250 650l-4 -6h8z"/></g><g data-a="gestao" data-b="fideliza"><path d="M160 722V750"/><path class="l" pathLength="1" d="M160 722V750"/><path class="h" d="M160 750l-4 -6h8z"/></g><g data-a="relacionais" data-b="gestao"><path d="M192 553H209a7 7 0 0 1 7 7V650"/><path class="l" pathLength="1" d="M192 553H209a7 7 0 0 1 7 7V650"/><path class="h" d="M216 650l-4 -6h8z"/></g></svg>
+              <button type="button" class="no n-con" data-n="concierge">Concierge</button>
+              <button type="button" class="no n-cot" data-n="cotacao">Melhor cotação</button>
+              <div class="no n-cpf" data-n="cpf">Oferta por CPF</div>
+              <div class="no n-dado" data-n="dado" role="img" aria-label="Dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+              <div class="no n-ofe" data-n="oferta">Oferta digital / Oferta de valor</div>
+              <button type="button" class="no n-area" data-n="area">Área do cliente</button>
+              <div class="no it-a n-i1">1. Oferta por perfil</div>
+              <div class="no it-a n-i2">2. Acompanhamento de proposta</div>
+              <div class="no it-a n-i3">3. Fluxo de pagamento</div>
+              <div class="no n-rel" data-n="relacionais">Dados relacionais</div>
+              <div class="no n-ges" data-n="gestao"><span>Gestão pós-venda</span><span>Cliente BV</span><span>Novo cliente</span></div>
+              <button type="button" class="no n-fid" data-n="fideliza">Fideliza BV</button>
+            </div></div>
+            <div class="mi" id="mi" aria-live="polite">
+              <div data-c="concierge" data-info="concierge"><h4>Concierge</h4><dl><div><dt>Etapa</dt> <dd>Consideração / Aquisição</dd></div><div><dt>Conecta com</dt> <dd><ul><li>Melhor cotação</li><li>Oferta por CPF</li><li>Oferta digital / Oferta de valor</li><li>Área do cliente</li><li>Fideliza BV</li></ul></dd></div></dl></div>
+              <div data-c="cotacao" data-info="cotacao"><h4>Melhor cotação</h4><dl><div><dt>Etapa</dt> <dd>Consideração / Aquisição</dd></div><div><dt>Conecta com</dt> <dd><ul><li>Concierge</li><li>Oferta por CPF</li><li>Área do cliente, por dados</li></ul></dd></div></dl></div>
+              <div data-c="area" data-info="area"><h4>Área do cliente</h4><dl><div><dt>Etapa</dt> <dd>Ativação / Conversão</dd></div><div><dt>Conecta com</dt> <dd><ul><li>Concierge</li><li>Melhor cotação, por dados</li><li>Oferta digital / Oferta de valor</li><li>Dados relacionais</li><li>Gestão pós-venda</li></ul></dd></div></dl></div>
+              <div data-c="fideliza" data-info="fideliza"><h4>Fideliza BV</h4><dl><div><dt>Etapa</dt> <dd>Pós-venda</dd></div><div><dt>Conecta com</dt> <dd><ul><li>Concierge</li><li>Oferta digital / Oferta de valor</li><li>Gestão pós-venda</li></ul></dd></div></dl></div>
+            </div>
+          </div>
+          <div class="road" id="road">
+            <h4 id="roadt">Roadmap por horizontes</h4><p>As fases de cada produto, numeradas, do primeiro ao terceiro horizonte.</p>
+            <table aria-labelledby="roadt">
+              <thead><tr><td></td><th scope="col">H1</th><th scope="col">H2</th><th scope="col">H3</th></tr></thead>
+              <tbody>
+                <tr data-c="concierge"><th scope="row">Concierge</th><td><div class="fs"><i><span class="sr">Fase</span> 1</i><i><span class="sr">Fase</span> 2</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 3</i><i><span class="sr">Fase</span> 4</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 5</i><i><span class="sr">Fase</span> 6</i></div></td></tr>
+                <tr data-c="cotacao"><th scope="row">Melhor cotação</th><td><div class="fs"><i><span class="sr">Fase</span> 1</i><i><span class="sr">Fase</span> 2</i><i><span class="sr">Fase</span> 3</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 4</i><i><span class="sr">Fase</span> 5</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 6</i></div></td></tr>
+                <tr data-c="area"><th scope="row">Área do cliente</th><td><div class="fs"><i><span class="sr">Fase</span> 1</i><i><span class="sr">Fase</span> 2</i><i><span class="sr">Fase</span> 3</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 4</i><i><span class="sr">Fase</span> 5</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 6</i><i><span class="sr">Fase</span> 7</i></div></td></tr>
+                <tr data-c="pagamentos"><th scope="row">Pagamentos</th><td><div class="fs"><i><span class="sr">Fase</span> 1</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 2</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 3</i></div></td></tr>
+                <tr data-c="fideliza"><th scope="row">Fideliza BV</th><td><div class="fs"><i><span class="sr">Fase</span> 1</i><i><span class="sr">Fase</span> 2</i><i><span class="sr">Fase</span> 3</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 4</i></div></td><td><div class="fs"><i><span class="sr">Fase</span> 5</i></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="orig"><div><h4>Artefatos originais</h4><p>Alguns artefatos que desenvolvemos: horizontes, jornada e visão de produto.</p><p>Texto desfocado para preservar a estratégia do cliente.</p></div><div class="origs"><a href="/assets/img/bv-jornada-futura.webp" data-shot="3"><span class="cut"><img src="/assets/img/bv-jornada-futura.webp" alt="Jornada futura do cliente, da pesquisa à quitação do financiamento, em sete momentos" width="1100" height="736" loading="lazy" decoding="async"></span>Jornada futura <span class="sr">Ampliar imagem</span></a><a href="/assets/img/bv-produto-concierge.webp" data-shot="4"><span class="cut"><img src="/assets/img/bv-produto-concierge.webp" alt="Detalhamento do produto Concierge por fase: experimentos, H1, H2 e H3" width="1100" height="1472" loading="lazy" decoding="async"></span>Visão de produto <span class="sr">Ampliar imagem</span></a><a href="/assets/img/bv-roadmap-horizontes.webp" data-shot="5"><span class="cut"><img src="/assets/img/bv-roadmap-horizontes.webp" alt="Roadmap com os objetivos e cinco produtos distribuídos em três horizontes" width="1100" height="867" loading="lazy" decoding="async"></span>Roadmap por horizontes <span class="sr">Ampliar imagem</span></a></div></div></section>
         </div>
       </article>
       <article class="chap" id="papel" data-l="Meu papel">
@@ -451,9 +643,9 @@ a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3,h4{margin:0;text-wrap:b
   <p class="lbn"><span id="lbi">1</span> / 7</p>
   <button type="button" class="lbb x" aria-label="Fechar">✕</button>
   <div class="lbt">
-    <figure class="lbs flat" style="--fw:2306px" data-zoom><img src="/assets/img/bv-ecossistema.webp" alt="Mapa do ecossistema em três etapas: consideração e aquisição, ativação e conversão, pós-venda. Concierge, Melhor cotação, Área do cliente e Fideliza BV conectados por dados" width="2306" height="1778" loading="lazy" decoding="async"><figcaption><b>Ecossistema</b><span>Exemplo de visão de ecossistema do BV, da consideração ao pós-venda</span></figcaption></figure>
     <figure class="lbs flat photo" style="--fw:860px;--ar:860/1074"><img src="/assets/img/bv-workshop-mesa.webp" alt="Pessoas trabalhando em volta de uma mesa com post-its, com um quadro branco ao fundo" width="860" height="1074" loading="lazy" decoding="async"><figcaption><b>Workshop</b><span>Time trabalhando junto com o cliente em workshops</span></figcaption></figure>
     <figure class="lbs flat photo" style="--fw:860px;--ar:860/1074"><img src="/assets/img/bv-workshop-janela.webp" alt="Grupo conversando diante de uma janela com cartazes e post-its" width="860" height="1074" loading="lazy" decoding="async"><figcaption><b>Workshop</b><span>Time trabalhando junto com o cliente em workshops</span></figcaption></figure>
+    <figure class="lbs flat" style="--fw:2306px" data-zoom><img src="/assets/img/bv-ecossistema.webp" alt="Mapa do ecossistema em três etapas: consideração e aquisição, ativação e conversão, pós-venda. Concierge, Melhor cotação, Área do cliente e Fideliza BV conectados por dados" width="2306" height="1778" loading="lazy" decoding="async"><figcaption><b>Ecossistema</b><span>Exemplo de visão de ecossistema do BV, da consideração ao pós-venda</span></figcaption></figure>
     <figure class="lbs flat" style="--fw:1100px" data-zoom><img src="/assets/img/bv-jornada-futura.webp" alt="Jornada futura do cliente, da pesquisa à quitação do financiamento, em sete momentos" width="1100" height="736" loading="lazy" decoding="async"><figcaption><b>Jornada futura</b><span>Texto desfocado para preservar a estratégia do cliente.</span></figcaption></figure>
     <figure class="lbs flat" style="--fw:1100px" data-zoom><img src="/assets/img/bv-produto-concierge.webp" alt="Detalhamento do produto Concierge por fase: experimentos, H1, H2 e H3" width="1100" height="1472" loading="lazy" decoding="async"><figcaption><b>Visão de produto</b><span>Texto desfocado para preservar a estratégia do cliente.</span></figcaption></figure>
     <figure class="lbs flat" style="--fw:1100px" data-zoom><img src="/assets/img/bv-roadmap-horizontes.webp" alt="Roadmap com os objetivos e cinco produtos distribuídos em três horizontes" width="1100" height="867" loading="lazy" decoding="async"><figcaption><b>Roadmap por horizontes</b><span>Texto desfocado para preservar a estratégia do cliente.</span></figcaption></figure>
@@ -476,6 +668,27 @@ function frame(){const h=document.documentElement.scrollHeight-innerHeight;pbar.
 const fnav=document.querySelector('.fnav');let lastY=scrollY;function navHide(){const y=scrollY;if(y>lastY+4&&y>200)fnav.classList.add('hide');if(y<lastY-4||y<200)fnav.classList.remove('hide');lastY=y}
 let t=false;addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(()=>{frame();navHide();t=false})}},{passive:true});frame();
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(e=>io.observe(e))}else document.querySelectorAll(".rv").forEach(e=>e.classList.add("vis"));
+</script>
+
+<script>
+/* ===== mapa e roadmap ===== */
+(()=>{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,io="IntersectionObserver" in window;
+/* mapa: acende o produto escolhido, as ligações dele e a etapa */
+const mapa=document.getElementById("mapa"),nos=[...mapa.querySelectorAll("[data-n]")],prods=nos.filter(n=>n.tagName==="BUTTON"),ligs=[...mapa.querySelectorAll("g[data-a]")];
+const COR={concierge:"--c-con",cotacao:"--c-cot",area:"--c-are",fideliza:"--c-fid"};
+function escolher(p){const perto=new Set([p]);mapa.style.setProperty("--c",`var(${COR[p]})`);
+ ligs.forEach(g=>{const {a,b}=g.dataset,on=a===p||b===p;g.classList.remove("on");g.classList.toggle("rev",b===p);if(on){perto.add(a).add(b);void g.getBoundingClientRect();g.classList.add("on")}});
+ if(p==="cotacao"||p==="area")perto.add("dado"); /* a ligação entre os dois passa por dados */
+ nos.forEach(n=>n.classList.toggle("on",perto.has(n.dataset.n)));
+ prods.forEach(n=>n.setAttribute("aria-pressed",n.dataset.n===p));
+ mapa.querySelectorAll("[data-et]").forEach(e=>e.classList.toggle("on",e.dataset.et.split(" ").includes(p)));
+ document.querySelectorAll("[data-info]").forEach(d=>d.hidden=d.dataset.info!==p)}
+prods.forEach(n=>n.addEventListener("click",()=>{escolher(n.dataset.n);n.scrollIntoView({block:"nearest",behavior:reduce?"instant":"smooth"})}));escolher("concierge");
+/* roadmap: H1, H2 e H3 acendem em sequência, uma vez */
+const road=document.getElementById("road");
+if(io&&!reduce){road.classList.add("espera");const o=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.34)){o.disconnect();road.classList.add("acende");road.classList.remove("espera")}},{threshold:.35});o.observe(road)}
+})();
 </script>
 
 <script>
@@ -520,7 +733,7 @@ lb.addEventListener("close",()=>{if(lb.classList.contains("zoomed"))zoom(false);
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TITLE_PT=document.title;
-const EN={"História":"Story","História Banco BV":"Banco BV Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","História 02 · Financiamento de veículos":"Story 02 · Vehicle financing","da taxa de juros":"From interest rates","ao ecossistema.":"to an ecosystem.","5 anos":"5 years","de visão de ecossistema aprovada, com orçamento acima do previsto.":"ecosystem vision approved, with a higher budget than planned.","Papel":"Role","Liderança hands-on":"Hands-on leadership","Duração":"Duration","2,5 meses":"2.5 months","Time":"Team","7 pessoas":"7 people","Extremamente alta":"Extremely high","Exemplo de visão de ecossistema, da consideração ao pós-venda.":"Example of an ecosystem vision, from consideration to post-sale.","Exemplo de visão de ecossistema do BV, da consideração ao pós-venda":"Example of BV's ecosystem vision, from consideration to post-sale","Capítulos":"Chapters","O que mudar":"What to change","A complexidade":"The complexity","O que precisava mudar":"What needed to change","A aposta":"The bet","Movimentos":"Moves","Meu papel":"My role","O valor gerado":"The value generated","Valor gerado":"Value generated","Aprendizados":"Lessons learned","01 · A complexidade":"01 · The complexity","líder de mercado,":"market leader,","sem acesso ao próprio cliente.":"with no access to its own customer.","Há mais de 12 anos o BV liderava o financiamento de veículos. Mas o financiamento acontecia, em grande parte, fora do ecossistema do banco.":"For more than 12 years, BV led vehicle financing. But most of that financing happened outside the bank's ecosystem.","Quem conduzia a jornada era o":"The journey was driven by the","vendedor da concessionária":"dealership salesperson",". O banco não tinha visibilidade sobre os próprios clientes nem capacidade de influenciar a experiência deles. O único diferencial competitivo era a":". The bank had no visibility into its own customers, nor the ability to influence their experience. Its only competitive differentiator was the","taxa de juros":"interest rate",", algo que qualquer concorrente consegue igualar, como o Santander mostrou ao ultrapassar o BV no primeiro semestre do ano.":", something any competitor can match, as Santander showed by overtaking BV in the first half of the year.","12+ anos":"12+ years","de liderança no financiamento de veículos":"leading vehicle financing","Bilhões":"Billions","movimentados por ano no segmento":"moved every year in the segment","diferencial competitivo: a taxa":"competitive differentiator: the rate","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","a jornada. Era o modelo.":"the journey. It was the model.","De":"From","Modelo transacional, com pouca visibilidade da jornada e forte dependência de intermediários.":"A transactional model, with little visibility into the journey and heavy dependence on intermediaries.","Para":"To","Modelo digital e integrado, que gera dados, personaliza a experiência e sustenta a liderança no longo prazo.":"A digital, integrated model that generates data, personalizes the experience and sustains leadership over the long run.","O banco precisava enxergar o próprio cliente ao longo de toda a jornada.":"The bank needed to see its own customer across the whole journey.","A relação precisava ser direta, e não mediada só pela concessionária.":"The relationship needed to be direct, not mediated only through the dealership.","Produtos e serviços do BV precisavam funcionar de forma integrada.":"BV's products and services needed to work in an integrated way.","A estratégia do segmento precisava ser repensada para os próximos cinco anos.":"The segment's strategy needed to be rethought for the next five years.","03 · A aposta estratégica":"03 · The strategic bet","sair dos atritos":"moving past the frictions","e olhar a estrutura.":"and looking at the structure.","Os atritos de jornada eram sintoma. O que ameaçava a liderança eram":"Journey frictions were a symptom. What threatened BV's leadership were","problemas estruturais do negócio":"structural business problems",", e era neles que a visão precisava agir.":", and that's where the vision needed to act.","Depois da imersão, voltamos aos mesmos dados com outra pergunta. Em vez de listar dores na jornada, buscamos o que precisava ser resolvido para":"After the immersion, we went back to the same data with a different question. Instead of listing journey pain points, we looked for what needed to be solved to","devolver ao BV o protagonismo em toda a jornada do cliente":"give BV back the leading role across the entire customer journey",", com evolução, métricas e viabilidade claras.":", with clear evolution, metrics and feasibility.","04 · Movimentos":"04 · Moves","seis fases,":"six phases,","uma visão aprovada.":"one approved vision.","Estruturação do time e da operação":"Structuring the team and the operation","Criar as bases operacionais e estratégicas do projeto, garantindo alinhamento entre o time e os stakeholders desde o primeiro dia.":"Creating the project's operational and strategic foundations, ensuring alignment between the team and stakeholders from day one.","Discovery: imersão e mapeamento da jornada":"Discovery: immersion and journey mapping","Entender em profundidade como a jornada de financiamento acontecia na prática, pela perspectiva do cliente, do vendedor da concessionária e do próprio banco.":"Understanding in depth how the financing journey actually happened, from the perspective of the customer, the dealership salesperson and the bank itself.","Ajuste da dinâmica e do modelo de colaboração":"Adjusting the team dynamics and collaboration model","Restabelecer a coesão e o equilíbrio operacional do time, para que líderes e designers colaborassem de forma saudável e produtiva.":"Restoring the team's cohesion and operational balance, so leaders and designers could collaborate in a healthy and productive way.","Decisão e reestruturação do time":"Decision and restructuring of the team","Garantir que o time tivesse o perfil que o projeto realmente pedia: pensamento estratégico, visão sistêmica e capacidade de conversar com o negócio.":"Making sure the team had the profile the project actually required: strategic thinking, systemic vision and the ability to speak the language of the business.","Perspectiva estratégica":"Strategic perspective","Revisitar os dados da imersão com outro olhar, não mais nos atritos de jornada, mas nos problemas estruturais que precisavam ser resolvidos para sustentar a liderança do BV.":"Revisiting the immersion data with a different lens, no longer on journey frictions but on the structural problems that needed solving to sustain BV's leadership.","Visão de ecossistema e roadmap estratégico":"Ecosystem vision and strategic roadmap","Transformar as oportunidades identificadas em uma visão integrada de ecossistema de produtos digitais, com clareza de evolução, métricas e viabilidade.":"Turning the opportunities identified into an integrated vision for a digital-product ecosystem, with clear evolution, metrics and feasibility.","Alguns artefatos que desenvolvemos: horizontes, jornada e visão de produto.":"Some of the artifacts we produced: horizons, journey and product vision.","05 · Meu papel":"05 · My role","liderança":"leadership","sob pressão.":"under pressure.","Liderei um time sênior e multidisciplinar de 7 pessoas, com product designer sênior, staff designer e PMs pleno e sênior.":"I led a senior, cross-functional team of 7 people, with a senior product designer, a staff designer and mid-level and senior PMs.","Estrutura":"Structure","Montar a base do projeto":"Setting up the project's foundation","Operação, rituais e alinhamento com stakeholders antes de qualquer entrega.":"Operations, rituals and stakeholder alignment before any delivery.","Pessoas":"People","Reequilibrar a dinâmica do time":"Rebalancing the team dynamics","Recuperar a coesão para líderes e designers colaborarem de forma saudável.":"Restoring the cohesion leaders and designers needed to collaborate in a healthy way.","Decisão":"Decision","Reestruturar o time":"Restructuring the team","Uma decisão difícil, para ter o perfil estratégico e sistêmico que o problema pedia.":"A tough decision, to get the strategic, systemic profile the problem called for.","Estratégia":"Strategy","Conduzir a visão até a aprovação":"Driving the vision to approval","Liderança técnica e estratégica da imersão ao roadmap aprovado.":"Technical and strategic leadership from the immersion to the approved roadmap.","Time trabalhando junto com o cliente em workshops":"Team working with the customer in workshops","Trabalhando junto com o cliente.":"Working together with the customer.","06 · O valor gerado":"06 · The value generated","para o cliente":"for the customer","e para o negócio.":"and for the business.","Resultado principal":"Main result","de visão de ecossistema para o financiamento de veículos, aprovada pelo BV.":"of ecosystem vision for vehicle financing, approved by BV.","Investimento":"Investment","↑ Orçamento":"↑ Budget","aprovado acima do previsto":"approved above plan","Velocidade":"Speed","da imersão à visão aprovada":"from immersion to approved vision","Direção":"Direction","Horizontes":"Horizons","roadmap com evolução, métricas e viabilidade":"roadmap with evolution, metrics and feasibility","Cliente":"Customer","Jornada":"Journey","o BV de volta como protagonista, do início ao pós-venda":"BV back in the leading role, from start to post-sale","pessoas num time sênior e multidisciplinar":"people on a senior, cross-functional team","O BV saiu com uma estratégia que não depende só da taxa: uma visão de ecossistema digital capaz de gerar dados, personalizar a experiência e sustentar a liderança no longo prazo.":"BV came out with a strategy that doesn't depend only on the rate: a digital ecosystem vision able to generate data, personalize the experience and sustain leadership over the long run.","07 · Aprendizados":"07 · Lessons learned","“Este projeto foi, acima de tudo, um exercício de":"“This project was, above all, an exercise in","liderança sob pressão.":"leadership under pressure.","O desafio técnico era complexo: redesenhar a estratégia de um segmento que movimenta centenas de bilhões de reais por ano, para um banco líder há mais de uma década que corria o risco de perder esse protagonismo por razões estruturais, muito além do produto.":"The technical challenge was complex: redesigning the strategy for a segment that moves hundreds of billions of reais a year, for a bank that had led for more than a decade and risked losing that leading role for structural reasons that went far beyond the product.","Para chegar lá, foi preciso atravessar gestão de pessoas, decisões difíceis e liderança técnica e estratégica ao mesmo tempo, até entregar uma visão aprovada com orçamento maior que o previsto.":"Getting there meant navigating people management, difficult decisions and technical and strategic leadership all at once, until delivering an approved vision with a bigger budget than planned.","Próxima história":"Next story","De um time que prototipava a um design que decide.":"From a team that prototyped to a design function that decides.","Idioma":"Language","Aproximar":"Zoom in","Afastar":"Zoom out","Fechar":"Close","Ampliar imagem":"Enlarge image","Imagens ampliadas":"Enlarged images","Imagem anterior":"Previous image","Próxima imagem":"Next image","Mapa do ecossistema em três etapas: consideração e aquisição, ativação e conversão, pós-venda. Concierge, Melhor cotação, Área do cliente e Fideliza BV conectados por dados":"Ecosystem map in three stages: consideration and acquisition, activation and conversion, post-sale. Concierge, Best quote, Customer area and Fideliza BV connected by data","Pessoas trabalhando em volta de uma mesa com post-its, com um quadro branco ao fundo":"People working around a table with sticky notes, with a whiteboard behind them","Grupo conversando diante de uma janela com cartazes e post-its":"Group talking in front of a window with posters and sticky notes","Jornada futura do cliente, da pesquisa à quitação do financiamento, em sete momentos":"Future customer journey, from research to paying off the loan, in seven moments","Detalhamento do produto Concierge por fase: experimentos, H1, H2 e H3":"Concierge product breakdown by phase: experiments, H1, H2 and H3","Roadmap com os objetivos e cinco produtos distribuídos em três horizontes":"Roadmap with the goals and five products spread across three horizons","Foto do grupo reunido em frente a uma parede azul":"Photo of the group gathered in front of a blue wall","Texto desfocado para preservar a estratégia do cliente.":"Text blurred to protect the client's strategy.","Imagem do projeto":"Project image","Ecossistema":"Ecosystem","Workshop":"Workshop","Jornada futura":"Future journey","Visão de produto":"Product vision","Roadmap por horizontes":"Roadmap by horizon","Time e cliente":"Team and client"};
+const EN={"História":"Story","História Banco BV":"Banco BV Story","← Portfólio":"← Portfolio","Complexidade":"Complexity","História 02 · Financiamento de veículos":"Story 02 · Vehicle financing","da taxa de juros":"From interest rates","ao ecossistema.":"to an ecosystem.","5 anos":"5 years","Papel":"Role","Liderança hands-on":"Hands-on leadership","Duração":"Duration","2,5 meses":"2.5 months","Time":"Team","7 pessoas":"7 people","Extremamente alta":"Extremely high","Exemplo de visão de ecossistema do BV, da consideração ao pós-venda":"Example of BV's ecosystem vision, from consideration to post-sale","Capítulos":"Chapters","O que mudar":"What to change","A complexidade":"The complexity","O que precisava mudar":"What needed to change","A aposta":"The bet","Movimentos":"Moves","Meu papel":"My role","O valor gerado":"The value generated","Valor gerado":"Value generated","Aprendizados":"Lessons learned","01 · A complexidade":"01 · The complexity","líder de mercado,":"market leader,","sem acesso ao próprio cliente.":"with no access to its own customer.","Há mais de 12 anos o BV liderava o financiamento de veículos. Mas o financiamento acontecia, em grande parte, fora do ecossistema do banco.":"For more than 12 years, BV led vehicle financing. But most of that financing happened outside the bank's ecosystem.","Quem conduzia a jornada era o":"The journey was driven by the","vendedor da concessionária":"dealership salesperson",". O banco não tinha visibilidade sobre os próprios clientes nem capacidade de influenciar a experiência deles. O único diferencial competitivo era a":". The bank had no visibility into its own customers, nor the ability to influence their experience. Its only competitive differentiator was the","taxa de juros":"interest rate",", algo que qualquer concorrente consegue igualar, como o Santander mostrou ao ultrapassar o BV no primeiro semestre do ano.":", something any competitor can match, as Santander showed by overtaking BV in the first half of the year.","12+ anos":"12+ years","de liderança no financiamento de veículos":"leading vehicle financing","Bilhões":"Billions","movimentados por ano no segmento":"moved every year in the segment","diferencial competitivo: a taxa":"competitive differentiator: the rate","02 · O que precisava mudar":"02 · What needed to change","o problema não era":"the problem wasn't","a jornada. Era o modelo.":"the journey. It was the model.","De":"From","Modelo transacional, com pouca visibilidade da jornada e forte dependência de intermediários.":"A transactional model, with little visibility into the journey and heavy dependence on intermediaries.","Para":"To","Modelo digital e integrado, que gera dados, personaliza a experiência e sustenta a liderança no longo prazo.":"A digital, integrated model that generates data, personalizes the experience and sustains leadership over the long run.","O banco precisava enxergar o próprio cliente ao longo de toda a jornada.":"The bank needed to see its own customer across the whole journey.","A relação precisava ser direta, e não mediada só pela concessionária.":"The relationship needed to be direct, not mediated only through the dealership.","Produtos e serviços do BV precisavam funcionar de forma integrada.":"BV's products and services needed to work in an integrated way.","A estratégia do segmento precisava ser repensada para os próximos cinco anos.":"The segment's strategy needed to be rethought for the next five years.","03 · A aposta estratégica":"03 · The strategic bet","sair dos atritos":"moving past the frictions","e olhar a estrutura.":"and looking at the structure.","Os atritos de jornada eram sintoma. O que ameaçava a liderança eram":"Journey frictions were a symptom. What threatened BV's leadership were","problemas estruturais do negócio":"structural business problems",", e era neles que a visão precisava agir.":", and that's where the vision needed to act.","Depois da imersão, voltamos aos mesmos dados com outra pergunta. Em vez de listar dores na jornada, buscamos o que precisava ser resolvido para":"After the immersion, we went back to the same data with a different question. Instead of listing journey pain points, we looked for what needed to be solved to","devolver ao BV o protagonismo em toda a jornada do cliente":"give BV back the leading role across the entire customer journey",", com evolução, métricas e viabilidade claras.":", with clear evolution, metrics and feasibility.","04 · Movimentos":"04 · Moves","seis fases,":"six phases,","uma visão aprovada.":"one approved vision.","Estruturação do time e da operação":"Structuring the team and the operation","Criar as bases operacionais e estratégicas do projeto, garantindo alinhamento entre o time e os stakeholders desde o primeiro dia.":"Creating the project's operational and strategic foundations, ensuring alignment between the team and stakeholders from day one.","Discovery: imersão e mapeamento da jornada":"Discovery: immersion and journey mapping","Entender em profundidade como a jornada de financiamento acontecia na prática, pela perspectiva do cliente, do vendedor da concessionária e do próprio banco.":"Understanding in depth how the financing journey actually happened, from the perspective of the customer, the dealership salesperson and the bank itself.","Ajuste da dinâmica e do modelo de colaboração":"Adjusting the team dynamics and collaboration model","Restabelecer a coesão e o equilíbrio operacional do time, para que líderes e designers colaborassem de forma saudável e produtiva.":"Restoring the team's cohesion and operational balance, so leaders and designers could collaborate in a healthy and productive way.","Decisão e reestruturação do time":"Decision and restructuring of the team","Garantir que o time tivesse o perfil que o projeto realmente pedia: pensamento estratégico, visão sistêmica e capacidade de conversar com o negócio.":"Making sure the team had the profile the project actually required: strategic thinking, systemic vision and the ability to speak the language of the business.","Perspectiva estratégica":"Strategic perspective","Revisitar os dados da imersão com outro olhar, não mais nos atritos de jornada, mas nos problemas estruturais que precisavam ser resolvidos para sustentar a liderança do BV.":"Revisiting the immersion data with a different lens, no longer on journey frictions but on the structural problems that needed solving to sustain BV's leadership.","Visão de ecossistema e roadmap estratégico":"Ecosystem vision and strategic roadmap","Transformar as oportunidades identificadas em uma visão integrada de ecossistema de produtos digitais, com clareza de evolução, métricas e viabilidade.":"Turning the opportunities identified into an integrated vision for a digital-product ecosystem, with clear evolution, metrics and feasibility.","Alguns artefatos que desenvolvemos: horizontes, jornada e visão de produto.":"Some of the artifacts we produced: horizons, journey and product vision.","05 · Meu papel":"05 · My role","liderança":"leadership","sob pressão.":"under pressure.","Liderei um time sênior e multidisciplinar de 7 pessoas, com product designer sênior, staff designer e PMs pleno e sênior.":"I led a senior, cross-functional team of 7 people, with a senior product designer, a staff designer and mid-level and senior PMs.","Estrutura":"Structure","Montar a base do projeto":"Setting up the project's foundation","Operação, rituais e alinhamento com stakeholders antes de qualquer entrega.":"Operations, rituals and stakeholder alignment before any delivery.","Pessoas":"People","Reequilibrar a dinâmica do time":"Rebalancing the team dynamics","Recuperar a coesão para líderes e designers colaborarem de forma saudável.":"Restoring the cohesion leaders and designers needed to collaborate in a healthy way.","Decisão":"Decision","Reestruturar o time":"Restructuring the team","Uma decisão difícil, para ter o perfil estratégico e sistêmico que o problema pedia.":"A tough decision, to get the strategic, systemic profile the problem called for.","Estratégia":"Strategy","Conduzir a visão até a aprovação":"Driving the vision to approval","Liderança técnica e estratégica da imersão ao roadmap aprovado.":"Technical and strategic leadership from the immersion to the approved roadmap.","Time trabalhando junto com o cliente em workshops":"Team working with the customer in workshops","Trabalhando junto com o cliente.":"Working together with the customer.","06 · O valor gerado":"06 · The value generated","para o cliente":"for the customer","e para o negócio.":"and for the business.","Resultado principal":"Main result","de visão de ecossistema para o financiamento de veículos, aprovada pelo BV.":"of ecosystem vision for vehicle financing, approved by BV.","Investimento":"Investment","↑ Orçamento":"↑ Budget","aprovado acima do previsto":"approved above plan","Velocidade":"Speed","da imersão à visão aprovada":"from immersion to approved vision","Direção":"Direction","Horizontes":"Horizons","roadmap com evolução, métricas e viabilidade":"roadmap with evolution, metrics and feasibility","Cliente":"Customer","Jornada":"Journey","o BV de volta como protagonista, do início ao pós-venda":"BV back in the leading role, from start to post-sale","pessoas num time sênior e multidisciplinar":"people on a senior, cross-functional team","O BV saiu com uma estratégia que não depende só da taxa: uma visão de ecossistema digital capaz de gerar dados, personalizar a experiência e sustentar a liderança no longo prazo.":"BV came out with a strategy that doesn't depend only on the rate: a digital ecosystem vision able to generate data, personalize the experience and sustain leadership over the long run.","07 · Aprendizados":"07 · Lessons learned","“Este projeto foi, acima de tudo, um exercício de":"“This project was, above all, an exercise in","liderança sob pressão.":"leadership under pressure.","O desafio técnico era complexo: redesenhar a estratégia de um segmento que movimenta centenas de bilhões de reais por ano, para um banco líder há mais de uma década que corria o risco de perder esse protagonismo por razões estruturais, muito além do produto.":"The technical challenge was complex: redesigning the strategy for a segment that moves hundreds of billions of reais a year, for a bank that had led for more than a decade and risked losing that leading role for structural reasons that went far beyond the product.","Para chegar lá, foi preciso atravessar gestão de pessoas, decisões difíceis e liderança técnica e estratégica ao mesmo tempo, até entregar uma visão aprovada com orçamento maior que o previsto.":"Getting there meant navigating people management, difficult decisions and technical and strategic leadership all at once, until delivering an approved vision with a bigger budget than planned.","Próxima história":"Next story","De um time que prototipava a um design que decide.":"From a team that prototyped to a design function that decides.","Idioma":"Language","Aproximar":"Zoom in","Afastar":"Zoom out","Fechar":"Close","Ampliar imagem":"Enlarge image","Imagens ampliadas":"Enlarged images","Imagem anterior":"Previous image","Próxima imagem":"Next image","Mapa do ecossistema em três etapas: consideração e aquisição, ativação e conversão, pós-venda. Concierge, Melhor cotação, Área do cliente e Fideliza BV conectados por dados":"Ecosystem map in three stages: consideration and acquisition, activation and conversion, post-sale. Concierge, Best quote, Customer area and Fideliza BV connected by data","Pessoas trabalhando em volta de uma mesa com post-its, com um quadro branco ao fundo":"People working around a table with sticky notes, with a whiteboard behind them","Grupo conversando diante de uma janela com cartazes e post-its":"Group talking in front of a window with posters and sticky notes","Jornada futura do cliente, da pesquisa à quitação do financiamento, em sete momentos":"Future customer journey, from research to paying off the loan, in seven moments","Detalhamento do produto Concierge por fase: experimentos, H1, H2 e H3":"Concierge product breakdown by phase: experiments, H1, H2 and H3","Roadmap com os objetivos e cinco produtos distribuídos em três horizontes":"Roadmap with the goals and five products spread across three horizons","Foto do grupo reunido em frente a uma parede azul":"Photo of the group gathered in front of a blue wall","Texto desfocado para preservar a estratégia do cliente.":"Text blurred to protect the client's strategy.","Ecossistema":"Ecosystem","Workshop":"Workshop","Jornada futura":"Future journey","Visão de produto":"Product vision","Roadmap por horizontes":"Roadmap by horizon","Time e cliente":"Team and client","Do % ao ecossistema":"From % to an ecosystem","entre o banco e o cliente,":"between bank and customer,","a concessionária.":"the dealership.","Único diferencial: a taxa.":"Only differentiator: the rate.","o cliente no centro,":"the customer at the center,","ligado a quatro produtos.":"linked to four products.","Relação direta e produtos integrados.":"A direct relationship and integrated products.","Concessionária":"Dealership","Melhor cotação":"Best quote","Área do cliente":"Customer area","Pagamentos":"Payments","Estado da cena":"Scene state","Antes":"Before","Depois":"After","Antes: banco e cliente separados pela concessionária, com a taxa como único diferencial.":"Before: bank and customer separated by the dealership, with the rate as the only differentiator.","Depois: o cliente está no centro, ligado a Concierge, Melhor cotação, Área do cliente e Fideliza BV.":"After: the customer is at the center, linked to Concierge, Best quote, Customer area and Fideliza BV.","Exemplo de visão de ecossistema do BV, da consideração ao pós-venda.":"Example of BV's ecosystem vision, from consideration to post-sale.","Escolha um produto para ver as ligações.":"Choose a product to see its connections.","Ver mapa original":"View original map","Mapa do ecossistema":"Ecosystem map","Consideração / Aquisição":"Consideration / Acquisition","Atrair e personalizar":"Attract and personalize","Ativação / Conversão":"Activation / Conversion","Qualificar e converter":"Qualify and convert","Pós-venda":"Post-sale","Fidelizar":"Build loyalty","Oferta por CPF":"Offer by CPF","Dados":"Data","Oferta digital / Oferta de valor":"Digital offer / Value offer","1. Oferta por perfil":"1. Offer by profile","2. Acompanhamento de proposta":"2. Proposal tracking","3. Fluxo de pagamento":"3. Payment flow","Dados relacionais":"Relational data","Gestão pós-venda":"Post-sale management","Cliente BV":"BV customer","Novo cliente":"New customer","Etapa":"Stage","Conecta com":"Connects with","Área do cliente, por dados":"Customer area, through data","Melhor cotação, por dados":"Best quote, through data","As fases de cada produto, numeradas, do primeiro ao terceiro horizonte.":"Each product's phases, numbered, from the first to the third horizon.","Fase":"Phase","Artefatos originais":"Original artifacts"};
 const ORIG=new WeakMap(),ATTR=new WeakMap();let lang="pt";
 const norm=t=>t.replace(/\s+/g," ").trim();
 function trText(n){const pe=n.parentElement;if(!pe||pe.closest("script,style"))return;
@@ -541,10 +754,10 @@ function apply(l,anim){lang=l;walk(document.body);mo.takeRecords();
  if(anim&&!reduce){document.body.classList.remove("i18n-fade");void document.body.offsetWidth;document.body.classList.add("i18n-fade")}
  try{localStorage.setItem("gp-lang",l)}catch(e){}}
 mo.observe(document.body,{subtree:true,childList:true,characterData:true});
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang,true)}));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang,true);if(location.hash==="#pt"||location.hash==="#en")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}));
 let init="en";try{const s=localStorage.getItem("gp-lang");if(s==="pt"||s==="en")init=s}catch(e){}
 if(location.hash==="#en")init="en";if(location.hash==="#pt")init="pt";
-if(init==="en")apply("en",false);
+if(init==="en")apply("en",false);else try{localStorage.setItem("gp-lang","pt")}catch(e){}
 })();
 </script>
 

@@ -1,0 +1,57 @@
+/* Todos os textos do filme. ?lang=en troca o idioma. */
+const TXT={
+pt:{
+ s1:["Todo produto que cresce","fica complexo."],
+ s2:["Complexidade vira","valor."],name:"Gabriel Pinheiro",
+ s3:["Muita gente","tentando entrar.","Pouca gente","chegando."],r3:"FLUTTER · CADASTRO E ACESSO",
+ /* na ordem da cena: recuperação de senha, entrada única, cadastro e depósito, biometria */
+ n3:[["−83%","nos chamados sobre\nrecuperação de senha"],["17%","de quem começava o\ncadastro já tinha conta"],["1min35s","no fluxo de cadastro.\nAntes, eram 2min45s"],["+24%","na taxa de conclusão\nde novos cadastros"],["+13%","na taxa de\ndepósitos"],["7 dias","de login estendido\nno app, com segurança"]],
+ fl:{h1:["Do e-mail para a","validação facial."],h2:"Uma entrada só.",h3:"Um passo por vez.",h4:["Entrar com","biometria."],card:["Entrar","Criar conta"],step:["CPF","Identidade","Conta","Depósito"],unit:["min","s"],time:"1min35s",sr:"no fluxo de cadastro, que antes levava 2min45s"},
+ s4:["10 milhões de usuários.","Cinco frentes.","Um só produto."],r4:"SANTANDER WAY · FINTECH",
+ n4:["+30%","de transações dos clientes que usam\no app, frente ao restante da base"],
+ s5:["Do vinho para iniciados","ao novo consumidor."],r5:"WINE · E-COMMERCE",
+ n5:["R$ 1 milhão","por mês de receita adicionada\npela recomendação"],c5:k=>k<1?"R$ "+Math.max(1,Math.floor(k*999))+" mil":"R$ 1 milhão",
+ sg:["Da venda de leads","ao marketplace de serviços."],rg:"GETNINJAS · MARKETPLACE",mg:["Anúncio","Negociação","Pagamento","Realização"],
+ neg:{rot:"SIMULAÇÃO DA NEGOCIAÇÃO",m:["Quero pintar meu portão.","Faço por R$ 480, em 2 dias.","Com a tinta inclusa?"],t:"Proposta ajustada",r:["Serviço","Tinta","Total"],cur:"R$ ",b:["Aprovar","Valor aprovado"],who:["Cliente","Profissional","Agente GetNinjas"]},
+ ng:[["100+","categorias em uma\njornada modular"],["15%","de ROI estimado\nem 2 anos"]],
+ s6:["Às vezes, o valor","ainda não existe."],r6a:"VOLKSWAGEN · MOBILIDADE",r6b:"BANCO BV · FINANCIAMENTO DE VEÍCULOS",
+ n6:[["91","jobs to be done\nmapeados"],["55","funcionalidades para\no carro de 2027"]],
+ vw:{ac:"21,5°",hi:"Oi Camila,",q:["Hoje está 29°C, posso","ligar o ar-condicionado","remotamente?"],yes:"Sim",no:"Não",sr:q=>`O carro reconhece o motorista, Ricardinho, e a central acende com a viagem, o mapa e 5.000 VW Coins. No celular: ${q} Sim. O ar-condicionado liga e o carro esfria.`},
+ b6:[["5 anos","de visão aprovada"],["Orçamento","aprovado\nacima do previsto"],["2,5 meses","da imersão à\nvisão aprovada"]],
+ bv:{m1:["Líder há mais de 12 anos.","Só a taxa como diferencial."],m2:["Da taxa de juros","ao ecossistema."],who:["Banco","Concessionária","Cliente"],mods:["Concierge","Melhor cotação","Área do cliente","Fideliza BV"]},
+ co:{room:["COOPS · PRODUTO PRÓPRIO","CONTEÚDO DAS CARTAS FICTÍCIO"],s:["A IA amplia o trabalho.","Quem decide é o time."],ini:["INICIATIVA",["Abertura","de conta"]],ctx:[["Impacto para","o negócio"],["Objetivo"],["Usuários"],["Métricas"]],btn:"Analisar com o meu Claude",rp:"PARECER DO AGENTE",par:[["Resumo e","prioridades"],["Usabilidade"],["Tagueamento"],["Leitura","estratégica"]],dk:[["Gestão","de time"],["Iniciativas"],["Ecossistema"]],n:["3 áreas","em uma plataforma só,\nconstruída com agentes de IA"]},
+ s7:["Nada disso se faz sozinho.","Eu construo junto com os times."],
+ g7:[{r:"AVANADE",n:[["12","designers\ncom PDI"],["~0%","de turnover"]]},{r:"INVOLVES",n:[["0 → 1","área de design\ndo 0 ao 1"]]},{r:"FLUTTER",n:[["4,85","de 5 em satisfação\ndo time"]]}],
+ n8:[["40+","iniciativas"],["10+","setores"],["50+","pessoas mentoradas"]],
+ r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TIMES","BANCO BV","VOLKSWAGEN","COOPS"],
+ s9:["Complexidade real.","Agora, as histórias."],
+ c9:[["Liderança estratégica","e hands-on."],["Estratégia e fundação","de time."],["Comunidade e","experimentação."]]
+},
+en:{
+ s1:["Every product that grows","gets complex."],
+ s2:["Complexity becomes","value."],name:"Gabriel Pinheiro",
+ s3:["Lots of people","trying to get in.","Few","making it."],r3:"FLUTTER · SIGN-UP AND ACCESS",
+ n3:[["−83%","in password\nrecovery tickets"],["17%","of people starting sign-up\nalready had an account"],["1m35s","in the sign-up flow,\ndown from 2m45s"],["+24%","in new sign-up\ncompletion rate"],["+13%","in deposit\nrate"],["7 days","of extended login\non the app, securely"]],
+ fl:{h1:["From email to","facial validation."],h2:"A single entry point.",h3:"One step at a time.",h4:["Biometric","access."],card:["Log in","Sign up"],step:["Tax ID","Identity","Account","Deposit"],unit:["m","s"],time:"1m35s",sr:"in the sign-up flow, down from 2m45s"},
+ s4:["10 million users.","Five fronts.","One product."],r4:"SANTANDER WAY · FINTECH",
+ n4:["+30%","in transactions from customers who use\nthe app, compared with the rest of the base"],
+ s5:["From wine for insiders","to a new consumer."],r5:"WINE · E-COMMERCE",
+ n5:["R$1 million","a month in revenue added\nby recommendations"],c5:k=>k<1?"R$"+Math.max(1,Math.floor(k*999))+"k":"R$1 million",
+ sg:["From selling leads","to a services marketplace."],rg:"GETNINJAS · MARKETPLACE",mg:["Listing","Negotiation","Payment","Delivery"],
+ neg:{rot:"SIMULATED NEGOTIATION",m:["I want my gate painted.","I can do it for R$480, in 2 days.","Paint included?"],t:"Updated quote",r:["Service","Paint","Total"],cur:"R$",b:["Approve","Price approved"],who:["Client","Professional","GetNinjas agent"]},
+ ng:[["100+","categories in one\nmodular journey"],["15%","estimated ROI\nover 2 years"]],
+ s6:["Sometimes the value","doesn't exist yet."],r6a:"VOLKSWAGEN · MOBILITY",r6b:"BANCO BV · VEHICLE FINANCING",
+ n6:[["91","jobs to be done\nmapped"],["55","features for\nthe 2027 car"]],
+ vw:{ac:"21.5°",hi:"Hi Camila,",q:["It's 29°C today. Shall I","turn on the air conditioning","remotely?"],yes:"Yes",no:"No",sr:q=>`The car recognizes the driver, Ricardinho, and the central screen lights up with the trip, the map and 5,000 VW Coins. On the phone: ${q} Yes. The air conditioning turns on and the car cools down.`},
+ b6:[["5-year","vision approved"],["Budget","approved\nabove plan"],["2.5 months","from immersion to\napproved vision"]],
+ bv:{m1:["Market leader for 12+ years.","With only the rate to stand out."],m2:["From interest rates","to an ecosystem."],who:["Bank","Dealership","Customer"],mods:["Concierge","Best quote","Customer area","Fideliza BV"]},
+ co:{room:["COOPS · OWN PRODUCT","FICTIONAL CARD CONTENT"],s:["AI amplifies the work.","The team decides."],ini:["INITIATIVE",["Account","opening"]],ctx:[["Business","impact"],["Goal"],["Users"],["Metrics"]],btn:"Analyze with my Claude",rp:"AGENT REVIEW",par:[["Summary and","priorities"],["Usability"],["Tagging"],["Strategic","reading"]],dk:[["Team","management"],["Initiatives"],["Ecosystem"]],n:["3 areas","in a single platform,\nbuilt with AI agents"]},
+ s7:["None of this happens alone.","I build together with the teams."],
+ g7:[{r:"AVANADE",n:[["12","designers with\ndevelopment plans"],["~0%","turnover"]]},{r:"INVOLVES",n:[["0 → 1","design function\nfrom 0 to 1"]]},{r:"FLUTTER",n:[["4.85","out of 5 in\nteam satisfaction"]]}],
+ n8:[["40+","initiatives"],["10+","industries"],["50+","people mentored"]],
+ r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TEAMS","BANCO BV","VOLKSWAGEN","COOPS"],
+ s9:["Real complexity.","Now, the stories."],
+ c9:[["Strategic, hands-on","leadership."],["Strategy and team","foundation."],["Community and","experimentation."]]
+}};
+const LANG=new URLSearchParams(location.search).get("lang")==="en"?"en":"pt";
+const D=TXT[LANG];
