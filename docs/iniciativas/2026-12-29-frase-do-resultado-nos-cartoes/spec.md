@@ -36,6 +36,7 @@ As frases e as traduções já existem em `CZ` e `EN`, com duas correções:
 - [x] CA5: os cartões de uma mesma categoria têm a mesma altura e os botões ficam alinhados.
 - [x] CA6: contraste da frase de pelo menos 4,5:1.
 - [x] CA7: carrossel (setas, pontos, contador), abrir, fechar e links seguem funcionando, sem erro novo no console.
+- [x] CA8: o número do cartão da Plots é "Até 4h" em português e "Up to 4h" em inglês, com a frase atual abaixo.
 
 ## Quem participa
 
@@ -53,4 +54,4 @@ Hipótese: mais cliques em "Ler a história" a partir dos cartões, a observar n
 ## Decisões e suposições
 
 - O PR 56 (vídeo na mesma seção) está aberto e altera a primeira linha do dicionário `EN`. Para não criar conflito, as entradas novas entram na linha do `EN` que já traz os textos da Avanade, e a primeira linha não é tocada. A chave antiga da Flutter, com ponto, fica lá sem uso.
-- Os números e as frases foram conferidos com as páginas das histórias. Diferença encontrada: a página da Plots diz "até 4 horas por tema", e o cartão, "4h". Fica para o Gabriel decidir.
+- Os números e as frases foram conferidos com as páginas das histórias. A página da Plots diz "até 4 horas por tema", e o cartão dizia "4h". O Gabriel escolheu "Até 4h" em 2026-12-29.
