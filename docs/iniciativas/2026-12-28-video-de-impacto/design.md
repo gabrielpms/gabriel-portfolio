@@ -1,6 +1,6 @@
 # Design: vídeo de impacto
 
-Filme de 118 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
+Filme de 126,5 segundos, doze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
 
 ## Conceito
 
@@ -16,7 +16,8 @@ Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, 
 | 4. Santander Way | Cinco linhas e cinco telas, vista explodida, um aparelho. Recuo até um campo de milhares | Mergulho no campo. O fio sobe e vira garrafa |
 | 5. Wine | A página abre como janela a partir da garrafa. Etiquetas se ligam ao perfil | A página sai pela direita e o fio se parte em 46 linhas soltas |
 | 6. GetNinjas | Linhas corais entram, viram e saem sem se encontrar. A vitrine sobe, a câmera chega perto e a negociação acontece mensagem a mensagem. Na aprovação os fios se ligam em menta, a câmera recua, quatro peças se encaixam no aparelho, e as linhas viram um feixe menta que liga clientes e profissionais | O aparelho recua até o ponto de fuga e o feixe se abre nas pistas da estrada |
-| 7. Futuro | Estrada em velocidade e a central curva apagada. O fio vira o anel que lê o rosto, as camadas da central chegam uma a uma, o celular pergunta e o carro esfria. As placas passam | A rota do mapa cresce até virar o caminho do mapa do BV, e os nós do mapa saem da tela, giram e viram cartas |
+| 7. Futuro | Estrada em velocidade e a central curva apagada. O fio vira o anel que lê o rosto, as camadas da central chegam uma a uma, o celular pergunta e o carro esfria. As placas passam | A câmera mergulha no mapa, que ganha altura e vira a rua do Banco BV |
+| 7b. Banco BV | O banco no escuro e o "%" na mão do vendedor. O "%" se abre em quatro módulos em volta do cliente. Um carro acende cinco marcos | Cada módulo se separa em frente e placa, e as oito peças giram e viram cartas |
 | 8. Coops | As cartas embaralham, abrem em leque e são distribuídas na mesa. Uma luz lê as cinco, o fio as costura, elas se fundem e voltam como parecer. Três decks se formam | Os decks se desfazem em pontos, que viram as pessoas |
 | 9. Times | 21 pontos soltos se organizam em grupos de 12, 4 e 5 | Recuo de uma vez: a cena inteira vira a sala "Times" |
 | 10. O conjunto | Planta com oito salas em perspectiva: quatro ao fundo e quatro à frente, com o fio passando por elas na ordem do filme | Pisos se dobram em três cartões. Wine e GetNinjas dividem a capa do terceiro; Coops e Volkswagen, a base |
@@ -172,6 +173,29 @@ Pedido do Gabriel: contar a Flutter como uma série de ações, com os números 
 - **Tempo no código:** a cena está em `acesso.js` e vale de 13 a 36,3 s. Depois dela, `frame()` desconta 10 segundos (`FLSH`); na trilha, `B`. Os instantes das seções anteriores são os de cada versão.
 - **Quadros:** até o 389, os da quinta versão; do 1089 em diante, os mesmos com 300 a mais. Só o meio foi renderizado: `node exportar.js <pasta> pt 16 4 13 36.3`. Com o Face ID e a nota 4,85, foram refeitos os quadros 950 a 1082 (16 subquadros) e 3044 a 3158 (8), nos dois idiomas, e a trilha de 32 a 34,5 s.
 
+## Sétima versão
+
+Pedido do Gabriel: uma cena mais atrativa para o Banco BV. Ela vale de 79,3 a 91,8 s e o resto andou 8,5.
+
+| Instante | O que aparece |
+| --- | --- |
+| 79,3 a 80,8 s | A rota da central vira a rua. As quadras do mapa ganham altura e a câmera desce até a concessionária |
+| 81,3 a 83,1 s | Frase da liderança completa. Banco, concessionária e cliente identificados. O fio sai do banco e só chega ao cliente passando pelo vendedor |
+| 83,1 a 84,2 s | O "%" voa até o cliente e se abre em quatro módulos. A loja recolhe, o vendedor some e o banco se acende |
+| 84,4 a 86,3 s | "Da taxa de juros ao ecossistema." completa. As placas encaixam e o fio dá a volta no cliente, sem intermediário |
+| 87,05 a 88,65 s | Cinco marcos, um a cada 0,4 s, no instante em que o carro passa por eles |
+| 87,6 a 91 s | "5 anos", o orçamento, que para no previsto e passa dele em 88 s, e "2,5 meses" |
+| 91,2 a 91,8 s | Passagem para a Coops |
+
+- **Módulos:** nomes e cores de `bv-ecossistema.webp`, com a cor escurecida atrás do título, para o branco ter contraste. Conversa, cotação, simulação de parcela e fidelidade são animações sem nenhum valor. O nome é "Fideliza BV", como na imagem e na página. Em inglês, os nomes são os da página da história.
+- **Desenho em código:** banco, loja, carro e pessoas são sólidos simples e silhuetas, sem rosto e sem marca. A imagem do mapa saiu do filme.
+- **Palavras a mais:** "Banco", "Concessionária" e "Cliente", para a cena ser entendida sem som.
+- **Marcos:** numerados de 1 a 5, sem ligar módulo a ano, porque a história não diz essa ordem.
+- **Letra:** frases de 92 a 138 px, números de 126 px, legendas de até 47 px, nomes dos módulos perto de 42 px. Tudo fora das faixas de fusão.
+- **Planta:** a sala do BV mostra o cliente e os quatro módulos.
+- **Tempo no código:** a cena está em `bv.js`. O começo é montado por `frameVW()` e o fim por `frameCoops()`. Depois dela, `frame()` desconta 8,5 segundos (`BVSH`); na trilha, `B`.
+- **Quadros:** até o 2367, os da sexta versão; do 2778 em diante, os mesmos com 255 a mais. Foram renderizados 2368 a 2777 (16 subquadros) e 3435 a 3591 (planta, 8).
+
 ## Leitura e acessibilidade
 
 - Cada resultado fica parado por 2 segundos ou mais.
@@ -191,6 +215,7 @@ Pedido do Gabriel: contar a Flutter como uma série de ações, com os números 
 | `prototipo/negociacao.js` | Negociação simulada: aparelho, balões, cartão, fios e relógio |
 | `prototipo/coops.js` | Coops: mesa, cartas, leitura da IA, decks e relógio |
 | `prototipo/central.js` | Volkswagen: painel curvo, camadas, carro, celular, placas e relógio |
+| `prototipo/bv.js` | Banco BV: rua, módulos, marcos, textos e relógio |
 | `prototipo/nivus-recorte.webp` | Recorte do carro usado na central |
 | `prototipo/textos.js` | Textos em português e inglês |
 | `prototipo/trilha.py` | Trilha original, sintetizada com numpy |
@@ -208,9 +233,9 @@ NODE_PATH=$(npm root -g) node exportar.js /tmp/video/frames pt   # ou en
 python3 trilha.py /tmp/video/t.wav
 cd /tmp/video
 VF="scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"
-CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 4500k -maxrate 18M -bufsize 24M"
+CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 4180k -maxrate 18M -bufsize 24M"
 ffmpeg -y -framerate 30 -i frames/f%05d.jpg -vf "$VF" $CO -pass 1 -an -f null /dev/null
-ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 118 -movflags +faststart video.mp4
+ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -aac_coder fast -aac_pns 0 -b:a 192k -ar 48000 -t 126.5 -movflags +faststart video.mp4
 ```
 
 A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 13 a 36,3 s, de 54,7 a 63 s, de 65,7 a 80,4 s e de 82,7 a 96,6 s foram 16, porque há texto ou cartas em movimento rápido.

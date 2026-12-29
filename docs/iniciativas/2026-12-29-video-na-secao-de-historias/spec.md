@@ -125,3 +125,22 @@ Pedidos do Gabriel no mesmo dia, somados à rodada 3:
 - [x] CA20: a parte da biometria mostra uma tela da Flutter com escurecimento e o componente nativo do Face ID, a mesma da página do case.
 - [x] CA21: a nota do time da Flutter no vídeo é 4,85 (4.85 em inglês), e não 4,18.
 - [x] CA22: texto da seção mais curto e vídeo com mais espaço. Português: "O contexto de cada projeto, sem os mínimos detalhes. A história completa, a gente conversa num café." Inglês: "The context behind each project, without every detail. For the full story, let's grab a coffee."
+
+## Rodada 4: cena do Banco BV
+
+**Pedido do Gabriel (2026-12-29):** deixar o case do BV mais atrativo, "e a cena no vídeo". A página é outra iniciativa; aqui entra só o vídeo.
+
+A cena, que mostrava um mapa parado por 4 s, passa a contar a história em três momentos:
+
+| Momento | Português | Inglês |
+| --- | --- | --- |
+| O banco no escuro, com a concessionária entre ele e o cliente | Líder há mais de 12 anos. *Só a taxa como diferencial.* | Market leader for 12+ years. *With only the rate to stand out.* |
+| O "%" se abre em módulos que orbitam o cliente | Da taxa de juros *ao ecossistema.* | From interest rates *to an ecosystem.* |
+| Caminho de cinco marcos, um por ano | 5 anos de visão aprovada; orçamento aprovado acima do previsto; 2,5 meses da imersão à visão aprovada | 5-year vision approved; budget approved above plan; 2.5 months from immersion to approved vision |
+
+- [ ] CA23: os três momentos aparecem animados, com esses textos, iguais aos fatos da página do BV.
+- [ ] CA24: cada frase ou número fica completo e legível por pelo menos 1,8 s, também em 390 px, fora das faixas de fusão.
+- [ ] CA25: nenhum texto estratégico do cliente legível, nenhum rosto real, nenhum dado pessoal.
+- [ ] CA26: duração no rótulo, trecho fixo da máscara e tamanhos conferidos; 540p até 13 MB e 720p até 25 MB; som sem estalo.
+
+Desvio aceito: as palavras "Banco", "Concessionária" e "Cliente" ("Bank", "Dealership", "Customer") aparecem no primeiro momento, para a cena funcionar sem som. Os marcos 1 a 5 são os anos da visão, sem entregas ligadas a eles, porque o roadmap real tem três horizontes.

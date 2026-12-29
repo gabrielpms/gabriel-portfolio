@@ -3,11 +3,11 @@
 Uso: python3 trilha.py saida.wav   (depois: ffmpeg ajusta para -16 LUFS, ver design.md)"""
 import sys, wave
 import numpy as np
-SR=48000; DUR=118.0; S=0.0; B=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
+SR=48000; DUR=126.5; S=0.0; B=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
 dry=np.zeros((N,2)); wet=np.zeros((N,2)); duck=np.ones(N)
 f=lambda m:440*2**((m-69)/12)
 def put(sig,t,g=1.,pan=0.,rev=.25):
-    i=int((t+S+B)*SR)  # B é a cena da Flutter, que cresceu 10 s: vale do Santander em diante. S desloca o relógio das cenas que vieram depois da GetNinjas, da negociação e da Coops
+    i=int((t+S+B)*SR)  # B é a cena da Flutter, que cresceu 10 s (do Santander em diante), mais a do Banco BV, que cresceu 8,5 s (da Coops em diante). S desloca o relógio das cenas que vieram depois da GetNinjas, da negociação e da Coops
     if i>=N: return
     sig=sig[:N-i]; a=(pan+1)*np.pi/4; st=np.stack([sig*np.cos(a),sig*np.sin(a)],1)*g
     dry[i:i+len(sig)]+=st*(1-rev*.5); wet[i:i+len(sig)]+=st*rev
@@ -175,9 +175,29 @@ n=int(1.9*SR); air=bp(rg.normal(size=n),900,6500)*np.minimum(1,T(1.9)[:n]/.18)*n
 put(whoosh(.6,True,400,7000),66.35,.15,0,.3); hit(66.95,[69,76],.62); put(bell(81,2),67.05,.12,.4,.5)
 bed(67,['C'],.05,.26,.36,1600); kicks(67,69,.5,.66); hats(67,69,.055)
 put(whoosh(.9,True,300,8000),68.8,.20,0,.35); put(whoosh(1.2,False,300,5000),69.1,.12,.2,.4)
-S=21.0  # mapa do BV: tempo do filme menos 21 s
-for i in range(8): put(bell([62,65,69,72,74,77,81,86][i],2),48.65+i*.22,.10,-.5+i*.14,.6)
-bed(48,['F','C'],.0,.18,.46,1500); kicks(48,51.5,1.,.55); hit(50.0,[65,72,77,81],.8,29)
+# ---- Banco BV: da taxa ao ecossistema. Tempo do filme
+S=0.0; B0=B; B=0.0
+# 1. a rua: grave, quase parado. Só o "%" brilha, como uma nota presa que se repete
+put(pad(CH['Dm'],3.7,.4,.5,800),79.5,.46,0,.45); put(boom(26,2.2),80.3,.34,0,.3); kicks(80.5,83,1.,.42)
+for i in range(6): tick(79.62+i*.09,-.4+i*.15,.05)                                     # quadras que sobem
+for j in range(5): put(sub(38,.21),80.5+j*.5,.17)
+for i in range(6): put(bell([74,75][i%2],1.0),80.5+i*.43,.075,.1,.55); put(pluck(62,.2,1.6),80.5+i*.43,.06,-.3,.3)
+# 2. o "%" se abre, um módulo por batida, e as placas encaixam
+put(whoosh(.55,True,300,7500),82.8,.20,0,.4); hit(83.3,[62,69,74],.8)
+for k,m in enumerate([65,69,72,77]):
+    t0=83.3+k*.13; pn=[-.4,.4,.4,-.4][k]
+    put(whoosh(.35,True,600,5200),t0-.05,.08,pn,.3); put(pluck(m,.35,1.4),t0+.05,.13,pn,.35)
+    put(np.sin(2*np.pi*(92*T(.14)+1.2*(1-np.exp(-40*T(.14)))))*np.exp(-T(.14)*32),84.15+k*.09,.24,pn,.12); tick(84.15+k*.09,pn,.08); put(bell(m+12,1.6),84.17+k*.09,.10,pn,.5)
+bed(84.0,['Bb'],.05,.22,.44,1900,dl=2.4); kicks(84.5,86.5,.5,.55); hats(84.5,86.5,.05)
+for i in range(12): put(pluck([74,77,81,84][i%4],.22,.6),84.75+i*.14,.04,.6*np.sin(i*.52),.45)      # luz que dá a volta no anel
+# 3. a câmera desce; cinco marcos, uma nota acima a cada ano
+put(whoosh(1.0,True,300,6500),86.25,.17,0,.4); put(whoosh(.7,False,300,5000),87.05,.08,0,.4)
+bed(86.9,['F','C'],.045,.24,.44,2000,dl=2.); kicks(87.0,90.8,.5,.58); hats(87.0,90.8,.05)
+for i,m in enumerate([65,69,72,77,81]): put(bell(m,2.2),87.05+i*.4,.16,-.6+i*.3,.55); put(pluck(m+12,.3,1.),87.05+i*.4,.10,-.6+i*.3,.35); put(boom(29,.9),87.05+i*.4,.14,0,.2)
+put(whoosh(.35,True,500,6500),87.85,.09,0,.3); put(pluck(84,.3,.8),88.12,.12,0,.4); put(pluck(89,.35,.8),88.2,.11,.1,.45)   # orçamento passa do previsto
+hit(88.68,[65,72,77,81],.7,29); put(bell(86,2.2),89.6,.07,.3,.6)
+put(whoosh(.6,True,400,6000),90.75,.09,0,.35)
+B=B0+8.5  # daqui em diante, tudo como antes, 8,5 s depois
 # ---- 8: Coops, com IA. tempo do filme menos 7 s; cartas são estalos secos com um sopro curto
 S=7.0
 def flick(t,pan=0.,g=.10,d=.05): put(bp(rg.normal(size=int(d*SR)),1400,7500)*np.exp(-T(d)*(5/d))*np.minimum(1,T(d)/.0015),t,g*3.2,pan,.16)

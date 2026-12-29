@@ -1,14 +1,14 @@
 /* As cenas do filme. Cada cena tem fundo (a), frente (b), textos (c) e o caminho do fio (th).
    As cenas 7 a 10 foram escritas antes da GetNinjas e contam o tempo num relógio próprio: tempo do filme menos LATE.
    A central da Volkswagen (central.js) para o relógio do filme por VWSH segundos na cena 7. A negociação da GetNinjas (negociacao.js) para esse relógio por NSH segundos no meio da cena 6, e a Coops (coops.js)
-   por mais COSH segundos entre o Banco BV e os times. A Flutter (acesso.js) desloca todos eles por FLSH segundos: frame() converte. */
+   por mais COSH segundos entre o Banco BV e os times. A Flutter (acesso.js) desloca todos eles por FLSH segundos: frame() converte. O Banco BV (bv.js) desloca o que vem depois dele por BVSH segundos. */
 "use strict";
-const DURATION=118,LATE=8,N=420;
+const DURATION=126.5,LATE=8,N=420;
 const T0=[0,7,13,25,35,42,50,60,70,76,83];
 let SIL,TX={};
 const path=()=>new Float32Array(N*2);
 /* ---------- texturas preparadas uma vez ---------- */
-const FILES={cpf:"flutter-acesso-informe-cpf",conta:"flutter-acesso-conta-encontrada",dep:"flutter-acesso-primeiro-deposito",id:"flutter-acesso-confirmar-identidade",sini:"santander-way-inicio",sfat:"santander-way-fatura",slim:"santander-way-limite",sbat:"santander-way-bateu-ganhou",smen:"santander-way-menu",wpdp:"wine-pagina-de-produto",wcli:"wine-area-do-cliente",vw:"volkswagen-central-multimidia",bv:"bv-ecossistema",vagenda:"volkswagen-app-agenda",vcarro:"volkswagen-app-carro",gn1:"getninjas-tela-valores",gn2:"getninjas-mapa-hoje",gvi:"getninjas-tela-vitrine-inicio",gvp:"getninjas-tela-vitrine-progresso",gne:"getninjas-tela-negociacao",wcheck:"wine-checkout",bvr:"bv-roadmap-horizontes"};
+const FILES={cpf:"flutter-acesso-informe-cpf",conta:"flutter-acesso-conta-encontrada",dep:"flutter-acesso-primeiro-deposito",id:"flutter-acesso-confirmar-identidade",sini:"santander-way-inicio",sfat:"santander-way-fatura",slim:"santander-way-limite",sbat:"santander-way-bateu-ganhou",smen:"santander-way-menu",wpdp:"wine-pagina-de-produto",wcli:"wine-area-do-cliente",vw:"volkswagen-central-multimidia",vagenda:"volkswagen-app-agenda",vcarro:"volkswagen-app-carro",gn1:"getninjas-tela-valores",gn2:"getninjas-mapa-hoje",gvi:"getninjas-tela-vitrine-inicio",gvp:"getninjas-tela-vitrine-progresso",gne:"getninjas-tela-negociacao",wcheck:"wine-checkout",bvr:"bv-roadmap-horizontes"};
 const OWN={nivus:"nivus-recorte.webp"};/* recorte do carro das telas da Volkswagen, com fundo transparente */
 /* áreas com a marca da casa de apostas, em pixels da imagem original: [x,y,w,h,cor] */
 const BRAND={cpf:[[370,200,380,112,"#0a1624"],[225,2390,680,100,"#0a1624"]],conta:[[370,200,380,112,"#0a1624"],[225,2390,680,100,"#0a1624"]],dep:[[690,160,390,112,"#ffffff"],[225,2345,680,105,"#ffffff"]],id:[[225,2245,680,90,"#ffffff"]]};
@@ -16,15 +16,13 @@ function phoneTex(im,w,h,key){const b=Math.round(w*.032),R=w*.12,c=off(w+b*2,h+b
  if(HIDE_BET_BRAND&&BRAND[key])for(const q of BRAND[key]){x.fillStyle=q[4];x.fillRect(b+q[0],b+q[1],q[2],q[3])}
  x.restore();const g=x.createLinearGradient(0,0,c.width,c.height*.4);g.addColorStop(0,"rgba(255,176,134,1)");g.addColorStop(.35,"rgba(120,130,125,.7)");g.addColorStop(1,"rgba(191,240,210,1)");x.strokeStyle=g;x.lineWidth=w*.012;x.beginPath();x.roundRect(x.lineWidth/2,x.lineWidth/2,c.width-x.lineWidth,c.height-x.lineWidth,R+b);x.stroke();return tex(c)}
 function cardTex(im,sx,sy,sw,sh,r){const c=off(sw,sh),x=c.x;x.beginPath();x.roundRect(0,0,sw,sh,r);x.clip();x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);x.strokeStyle="rgba(191,240,210,.9)";x.lineWidth=Math.max(3,sw*.006);x.beginPath();x.roundRect(0,0,sw,sh,r);x.stroke();return tex(c)}
-const NODES=[ /* mapa do BV, na ordem em que acendem: x,y,w,h na imagem */
- [139,988,488,90],[139,670,488,114],[139,358,488,114],[917,361,491,90],[917,534,491,649],[917,1241,491,442],[1677,639,491,170],[1677,349,491,114]];
 const TAGS=[[845,386,150,36],[1012,386,98,36],[1128,386,86,36],[1235,384,106,38]];
 async function loadAll(){const ims={};await Promise.all([...Object.entries(FILES).map(([k,f])=>[k,IMG+f+".webp"]),...Object.entries(OWN)].map(([k,f])=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{ims[k]=i;ok()};i.onerror=()=>no(new Error(f));i.src=f})));
  await Promise.all(["800 90px Inter","500 30px Inter",'italic 400 90px "Instrument Serif"','400 90px "Instrument Serif"','500 22px "JetBrains Mono"'].map(f=>document.fonts.load(f,"Aãé9%")));await document.fonts.ready;
  for(const k of["cpf","conta","dep","id","sini","sfat","slim","sbat","smen","vagenda","vcarro","gn1"])TX[k]=phoneTex(ims[k],ims[k].naturalWidth,ims[k].naturalHeight,k);
- for(const k of["wpdp","bv","gn2","wcheck","bvr"])TX[k]=cardTex(ims[k],0,0,ims[k].naturalWidth,ims[k].naturalHeight,ims[k].naturalWidth*.014);
+ for(const k of["wpdp","gn2","wcheck","bvr"])TX[k]=cardTex(ims[k],0,0,ims[k].naturalWidth,ims[k].naturalHeight,ims[k].naturalWidth*.014);
  for(const k of["gvi","gvp","gne"])TX[k]=tex(ims[k]);/* estas telas já vêm com a moldura do aparelho */TX.mods=D.mg.map(modTex);
- TX.prof=cardTex(ims.wcli,26,272,544,500,40);TX.nodes=NODES.map(n=>cardTex(ims.bv,...n,n[3]<200?n[3]*.42:60));
+ TX.prof=cardTex(ims.wcli,26,272,544,500,40);
  TX.tags=TAGS.map(q=>{const s=3,c=off((q[2]+26)*s,(q[3]+18)*s),x=c.x;x.fillStyle="#fff";x.beginPath();x.roundRect(0,0,c.width,c.height,c.height/2);x.fill();x.imageSmoothingQuality="high";x.drawImage(ims.wpdp,q[0],q[1],q[2],q[3],13*s,9*s,q[2]*s,q[3]*s);x.strokeStyle=rgba(C.mint2);x.lineWidth=7;x.beginPath();x.roundRect(4,4,c.width-8,c.height-8,c.height/2);x.stroke();return tex(c)});
  {const c=off(300,620);c.x.fillStyle="#050807";c.x.beginPath();c.x.roundRect(0,0,300,620,42);c.x.fill();c.x.strokeStyle="rgba(191,240,210,.45)";c.x.lineWidth=4;c.x.stroke();SIL=tex(c)}
  TX.cards=D.c9.map(cardFace);negInit();flInit(ims);coInit();vwInit(ims);grainInit()}
@@ -209,23 +207,18 @@ const SCG={a(t){streaks(t*.1,.10*L(t,42.4,43.6)*(1-L(t,49.4,50.2)),0,1);const ba
  w:()=>4.8,col:(t,u)=>NG?nCol(NG.T,u):cl(L(t,45.0,46.2)*1.6-Math.abs(u-.5)*1.2),front:false};
 
 /* ================= 7 · Futuro ================= */
-/* aqui ficam a curva da estrada e o mapa do BV; a central da Volkswagen está em central.js */
+/* aqui fica a curva da estrada; a central da Volkswagen está em central.js */
 /* relógio visual desta cena: segura .5 s no começo, para a frase, e devolve no mapa do BV */
 const clk7=t=>{const s=k=>k*k*(3-2*k);return t-.5*s(L(t,42.4,45.6))+.5*s(L(t,50.2,51.8))};
 const crv=(z,t)=>Math.sin(z*.00055+t*.35)*z*z*.00006*1.4;
 const SPD=1500;
 const c6=t=>{const r=IO(t,47.35,48.7);return{x:16*drift(t*1.3,1),y:lerp(135,1500,r),z:0,pitch:lerp(-.05,1.25,r)+.004*drift(t*3,3),yaw:.01*drift(t,2),roll:-.018*Math.sin(t*.35)*(1-r),cy:lerp(500,540,r)}};
 const LAMP=(()=>{const r=rng(8);return Array.from({length:130},(_,i)=>({x:(r()<.5?-1:1)*(380+Math.pow(r(),1.6)*1700),y:r()<.35?6:30+r()*520,z:r()*4200,l:120+r()*420,c:r(),w:1.5+r()*3.5}))})();
-const map6=t=>{const e=IO(t,47.7,49),o=IO(t,51.8,53);const pi=lerp(1.35,.42,e)+.02*drift(t,1),ya=lerp(.5,-.20,e)+.03*drift(t,2);const z=lerp(3400,2150,e)-(t-49)*18,pl=plane((1425-960)/1200*z,-(560-540)/1200*z,z,2306*.96,1778*.96,ya,pi,0);return pl};
-const mp=(pl,x,y,n=0)=>{const q=pl(x/2306,y/1778,n);return P(q[0],q[1],q[2])};
-const NT=i=>48.15+i*.22;
+/* rota do mapa da central */
 const MAPP=[[383,1900],[383,1033],[383,727],[383,415],[1162,406],[1162,858],[1162,1462],[1922,1462],[1922,724],[1922,406],[2500,406]];
-const SC6={a(t){t=clk7(t);if(t>47.5){setCam({});const pl=map6(t),a=L(t,47.7,48.5)*(1-L(t,52.1,52.9));/* malha do mapa */for(let i=0;i<=12;i++){const p=mp(pl,-300+i*242,-200),q=mp(pl,-300+i*242,2000);if(p&&q)seg(p[0],p[1],q[0],q[1],C.mint2,1,.13*a,0)}for(let i=0;i<=9;i++){const p=mp(pl,-300,-200+i*244),q=mp(pl,2600,-200+i*244);if(p&&q)seg(p[0],p[1],q[0],q[1],C.mint2,1,.13*a,0)}
-   for(const l of[[[383,1000],[60,1000],[60,406],[383,406]],[[383,340],[383,250],[1922,250],[1922,340]],[[1162,727],[383,727]],[[1162,724],[1922,724]]]){const o=new Float32Array(8);l.forEach((p,i)=>{const q=mp(pl,p[0],p[1]);o[i*2]=q[0];o[i*2+1]=q[1]});poly(o,l.length,C.mint2,2,.4*a*L(t,49,50),2)}}},
- b(t){t=clk7(t);if(t>47.9){setCam({});const pl=map6(t),out=t>51.9;NODES.forEach((n,i)=>{const e=E(t,NT(i),NT(i)+.8);if(e<=0)return;const sh=1-easeIO((t-51.75-i*.05)/.7);if(sh<=0)return;const lift=-70*e+0;const k=lerp(.5,1,e)*sh;const cx=n[0]+n[2]/2,cy=n[1]+n[3]/2;const f=(u,v)=>pl((cx+(u-.5)*n[2]*k)/2306,(cy+(v-.5)*n[3]*k)/1778,lift);const g=(u,v)=>pl((cx+(u-.5)*n[2]*k)/2306,(cy+(v-.5)*n[3]*k)/1778,0);quad([g(0,0),g(1,0),g(1,1),g(0,1)],rgba([4,8,6],.5*e));surf(TX.nodes[i],f,4,n[3]>300?5:2,{a:cl(e*3)});const fl=1-L(t,NT(i),NT(i)+.9);const q=P(...f(.5,.5));if(fl>0){for(const z of[X,G]){}quad([f(0,0),f(1,0),f(1,1),f(0,1)],rgba(C.mint,fl*.55),rgba(C.mint,fl),3,10)}})}},
- c(t){if(t>48.7){room(D.r6b,t,49.1,52.1);scrim(380,590,820,480,.8*L(t,49.0,49.7)*(1-L(t,52.1,52.6)));num(D.b6[0],108,600,214,t,49.25,50,52.2);body(D.b6[1],120,700,t,49.05,52.2,{s:42,col:C.on})}},
- th(t){t=clk7(t);setCam(c6(t));const pts=[];const pit=L(t,47.35,48.7);for(let i=0;i<=60;i++){const z=(pit>0?lerp(48,-700,ease(pit)):48)+Math.pow(i/60,2.2)*7000,q=P(crv(z,t),0,z);if(q&&Math.abs(q[1])<4000)pts.push([q[0],q[1]])}const o1=pts.length>3?sample(pts,path()):null;if(t<47.6)return o1;setCam({});const pl=map6(t);const o2=sample(round(MAPP.map(p=>{const q=mp(pl,p[0],p[1]);return[q[0],q[1]]}),34),path());return t<48.7&&o1?morph(o1,o2,L(t,47.6,48.7),.2):o2},
- w:t=>lerp(6,4.5,L(t,47,48)),col:(t,u)=>(t=clk7(t))<47.6?lerp(.0,1,cl(L(t,43,45)*2-u)):cl((L(t,48.1,49.9)*1.1-u)/.06),front:false};
+const SC6={a(){},b(){},c(){},
+ th(t){t=clk7(t);setCam(c6(t));const pts=[];for(let i=0;i<=60;i++){const z=48+Math.pow(i/60,2.2)*7000,q=P(crv(z,t),0,z);if(q&&Math.abs(q[1])<4000)pts.push([q[0],q[1]])}return pts.length>3?sample(pts,path()):null},
+ w:t=>lerp(6,4.5,L(t,47,48)),col:(t,u)=>lerp(.0,1,cl(L(clk7(t),43,45)*2-u)),front:false};
 
 /* ================= 8 · Times ================= */
 const GX=[392,985,1560],GY=470;
@@ -264,7 +257,7 @@ const SC8={a(t){if(t<61.75)return;base=base8(t);setCam(c8(t));const ap=L(t,61.8,
   RM.forEach((r,i)=>{const e=FOLD(i,t);const q=roomQuad(i,t);const lit=i===TIMES?1:L(t,62.5+i*.12,63.2+i*.12);const g=X.createLinearGradient(q[0][0],q[0][1],q[2][0],q[2][1]);g.addColorStop(0,rgba(mixc(C.g0,C.ink2,e),.93*ap));g.addColorStop(1,rgba(mixc(C.ink,C.g1,Math.max(lit*.7,e)),.93*ap));quad(q,g,rgba(C.mint,(.35+.5*lit)*ap),2.2,5);
    const wh=74*(1-L(t,67.6,68.3));if(wh>1){const p=(x,z,y)=>P(r.x+x*r.w/2,y,r.z+z*r.d/2);const face=(a,b,al)=>quad([p(...a,0),p(...b,0),p(...b,wh),p(...a,wh)],rgba(C.mint,al*ap*(.4+.6*lit)),rgba(C.mint,.45*ap*(.5+.5*lit)),1.4,0);face([-1,1],[1,1],.13);face([-1,1],[-1,-1],.08);face([1,1],[1,-1],.08)}})},
  b(t){if(t<61.75)return;base=base8(t);setCam(c8(t));const g=1-easeIO((t-67.55)/.6);if(g>0)RM.forEach((r,i)=>{const e=i===TIMES?1:E(t,62.45+i*.13,63.5+i*.13);if(e<=0)return;const s=e*g,yw=.0;const put=(k,x,z,h,asp,ya=0)=>{const hh=h*s;if(hh>2)device(TX[k],plane(r.x+x,hh/2+6,r.z+z,hh*asp,hh,ya,.42),{n:3,th:k==="wpdp"||k==="vw"||k==="bv"?0:8})};
-   if(i===0)PH3.forEach((k,j)=>put(k,-195+j*130,10+(j%2)*30,235,.455,.14));if(i===1){for(let a=-6;a<=6;a++)for(let b=-3;b<=4;b++){const q=P(r.x+a*42,4+10*Math.sin(a+b+t*2),r.z+b*48);if(q)dot(q[0],q[1],2.2*q[2]*s,C.mint2,.6*s,2)}put("sini",0,0,290,.519,-.12)}if(i===2)put("wpdp",0,20,290,2420/1578,-.1);if(i===3){put("gvp",-150,20,250,.472,.12);put("gne",0,-10,290,.472);put("gn1",150,20,250,.472,-.12)}if(i===5)put("bv",0,10,300,2306/1778,.06);if(i===6)put("vw",0,0,252,2.155,-.1);if(i===7)coMini(r,s,t)})},
+   if(i===0)PH3.forEach((k,j)=>put(k,-195+j*130,10+(j%2)*30,235,.455,.14));if(i===1){for(let a=-6;a<=6;a++)for(let b=-3;b<=4;b++){const q=P(r.x+a*42,4+10*Math.sin(a+b+t*2),r.z+b*48);if(q)dot(q[0],q[1],2.2*q[2]*s,C.mint2,.6*s,2)}put("sini",0,0,290,.519,-.12)}if(i===2)put("wpdp",0,20,290,2420/1578,-.1);if(i===3){put("gvp",-150,20,250,.472,.12);put("gne",0,-10,290,.472);put("gn1",150,20,250,.472,-.12)}if(i===5)bvMini(r,s,t);if(i===6)put("vw",0,0,252,2.155,-.1);if(i===7)coMini(r,s,t)})},
  c(t){if(t<62.4)return;const o=67.45;RM.forEach((r,i)=>{base=[1,0,0];setCam(c8(t));const a=63.1+i*.1;if(t<a||t>o+.4)return;const p=P(r.x-r.w/2+14,0,r.z-r.d/2);if(!p)return;X.save();X.globalAlpha=L(t,a,a+.4)*(1-L(t,o,o+.3));setFont("mono",19);const w=X.measureText(D.r8[i]).width+26;X.fillStyle=rgba(C.page,.86);X.beginPath();X.roundRect(p[0]-8,p[1]-30,w,34,8);X.fill();X.fillStyle=rgba(C.mint);X.fillText(D.r8[i],p[0]+5,p[1]-6);X.restore()});
   scrim(960,940,1300,260,.92*L(t,63,63.6)*(1-L(t,67.5,68)));D.n8.forEach((n,i)=>{const a=63.4+i*.5,x=[150,760,1300][i];const w=num(n[0],x,956,196,t,a,a+.8,o);body(n[1],x+8,1020,t,a+.2,o,{s:38,col:C.on})})},
  th(t){base=base8(t);setCam(c8(t));const y=14,p=[[-2600,-560],[-1640,-420],[-1580,60],[-1420,300],[-1130,275],[-810,325],[-490,275],[-170,325],[150,275],[470,325],[790,275],[1130,290],[1290,60],[1210,-250],[1000,-370],[680,-385],[260,-330],[-150,-385],[-560,-330],[-900,-385],[-1300,-420],[-1480,-700],[-900,-960],[600,-1010],[2600,-900]].map(a=>{const q=P(a[0],y,a[1]);return q?[q[0],q[1]]:null}).filter(Boolean);const o=sample(spline(p,12),path());base=[1,0,0];return o},
@@ -292,14 +285,14 @@ function strokeThread(p,wd,co,t,bd=-1){X.lineCap=X.lineJoin="round";const M=6;le
  while(i0<N-1){const c=co((i0+M/2)/N);let i1=i0+M;while(i1<N-1&&Math.abs(co((i1+M/2)/N)-c)<.02&&i1-i0<60)i1+=M;i1=Math.min(N-1,i1);const col=mixc(C.coral,C.mint,c);const draw=x=>{x.beginPath();x.moveTo(p[i0*2],p[i0*2+1]);for(let i=i0+1;i<=i1;i++)x.lineTo(p[i*2],p[i*2+1])};draw(G);G.lineCap="butt";G.lineJoin="round";G.strokeStyle=rgba(col,.95);G.lineWidth=wd*2.6;G.stroke();draw(X);X.strokeStyle=rgba(col);X.lineWidth=wd;X.stroke();X.strokeStyle=rgba(mixc(col,C.white,.6),.85);X.lineWidth=wd*.38;X.stroke();i0=i1}
  /* pulsos que correm pelo fio */
  const run=(u,len,r)=>{const e0=u*(N-1);if(e0<0||e0>N-1)return;const i=e0|0;for(let j=0;j<len;j++){const n=i-j;if(n<1)break;const x0=p[n*2],y0=p[n*2+1],x1=p[n*2-2],y1=p[n*2-1];seg(x0,y0,x1,y1,C.white,wd*(1-j/len)*1.1,(1-j/len)*.8,3)}dot(p[i*2],p[i*2+1],r,C.white,1,3.4)};
- if(bd>=0&&bd<1)run(bd,30,11);if(t>1&&(t<6||t>10))for(let j=0;j<2;j++){const v=.22+j*.05,u=(((FQ?fph(v):NG?nph(v):VQ?vph(v):CO?cph(v):t*v)+j*.47)%1+1)%1;run(u,14,wd*.95)}}
+ if(bd>=0&&bd<1)run(bd,30,11);if(t>1&&(t<6||t>10))for(let j=0;j<2;j++){const v=.22+j*.05,u=(((FQ?fph(v):BQ?bph(v):NG?nph(v):VQ?vph(v):CO?cph(v):t*v)+j*.47)%1+1)%1;run(u,14,wd*.95)}}
 function thread(t,front){let k=0;while(k<9&&t>=T0[k+1])k++;let a=k,b=-1,e=0;for(let i=1;i<TR.length;i++){const r=TR[i];if(r&&t>r[0]&&t<r[1]){a=i;b=i+1;e=L(t,r[0],r[1])}else if(r&&t>=r[1]&&a===i&&k===i){a=i+1}}
  const inFront=b>=0?(e<.5?fr(SC[a],t):fr(SC[b],t)):fr(SC[a],t);if(inFront!==front)return;base=[1,0,0];let p=SC[a].th(t);base=[1,0,0];let q=null;if(b>=0){q=SC[b].th(t);base=[1,0,0];p=morph(p,q,e,.35)}
  const wd=b>=0?lerp(SC[a].w(t),SC[b].w(t),e):SC[a].w(t),ap=1;
  const co=u=>b>=0?lerp(SC[a].col(t,u),SC[b].col(t,u),easeIO(cl(e*1.3-u*.3))):SC[a].col(t,u);
  strokeThread(p,wd,co,t,SC[a].bead?SC[a].bead(t):-1);
  if(SC[a].arrow||(b>=0&&SC[b].arrow&&e>.9)){const a1=L(t,77.4,78.2),n=N-1,x=p[n*2],y=p[n*2+1]+0;const bob=0;for(const z of[X,G]){z.strokeStyle=rgba(C.mint,a1);z.lineWidth=z===G?12:6;z.lineCap=z.lineJoin="round";z.beginPath();z.moveTo(x-20,y-20+bob);z.lineTo(x,y+bob);z.lineTo(x+20,y-20+bob);z.stroke()}const k=(t*.75)%1;if(a1>0)dot(960,lerp(985,1034,k),5,C.white,a1*Math.sin(Math.PI*k),4)}}
-function frame(t){t=cl(t,0,DURATION-1e-4);if(t>=FLA&&t<FLB){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);return frameFl(t)}if(t>=FLB)t-=FLSH;/* daqui em diante, o relógio da quinta versão */if(t>=VWA&&t<VWB){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);return frameVW(t)}if(t>=VWB)t-=VWSH;/* daqui em diante, o relógio da quarta versão */const T=t;if(T>=NEG1)t=T-NSH;if(T>=COB)t-=COSH;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);if(T>=NEG0&&T<NEG1)return frameNeg(T);if(T>=COA&&T<COB)return frameCoops(T);bg(t);
+function frame(t){t=cl(t,0,DURATION-1e-4);if(t>=BVA&&t<BVB){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);return frameBV(t)}if(t>=BVB)t-=BVSH;/* daqui em diante, o relógio da sexta versão */if(t>=FLA&&t<FLB){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);return frameFl(t)}if(t>=FLB)t-=FLSH;/* daqui em diante, o relógio da quinta versão */if(t>=VWA&&t<VWB){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);return frameVW(t)}if(t>=VWB)t-=VWSH;/* daqui em diante, o relógio da quarta versão */const T=t;if(T>=NEG1)t=T-NSH;if(T>=COB)t-=COSH;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);if(T>=NEG0&&T<NEG1)return frameNeg(T);if(T>=COA&&T<COB)return frameCoops(T);bg(t);
  const act=[];for(let i=0;i<10;i++)if(t>=T0[i]-PRE[i]&&t<T0[i+1]+POST[i])act.push(i);
  const reset=()=>{base=[1,0,0];X.setTransform(1,0,0,1,0,0);X.globalAlpha=1};
  for(const i of act){reset();SC[i].a(t)}reset();thread(t,false);const gk=t<9?lerp(1,lerp(.26,1,L(t,8,8.8)),L(t,1.5,5)):1;reset();bloom(gk);for(const i of act){reset();SC[i].b(t)}reset();thread(t,true);reset();bloom(.9*gk);vignette(X);for(const i of act){reset();SC[i].c(t)}reset()}

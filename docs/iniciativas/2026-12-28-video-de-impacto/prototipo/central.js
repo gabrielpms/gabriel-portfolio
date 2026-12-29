@@ -43,7 +43,7 @@ const circ=(x,cx,cy,r,f,s,lw)=>{x.beginPath();x.arc(cx,cy,r,0,TAU);if(f){x.fillS
 function glassRect(c,w,h,g,r=30){const x=c.x;x.beginPath();x.roundRect(0,0,w,h,r);x.clip();x.fillStyle=g;x.fillRect(0,0,w,h)}
 Object.assign(ICN,{lock:'<path d="M6 11h12v8.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',bell:'<path d="M5.5 16.5c1.4-1.4 1.6-3 1.6-5.4a4.9 4.9 0 0 1 9.8 0c0 2.4.2 4 1.6 5.4ZM10.3 19.5a2 2 0 0 0 3.4 0"/>',tick:'<path d="m5.5 12.6 4.2 4.2 8.8-9.4"/>',seat:'<path d="M8 3.5c-1.8 0-2.6 1.2-2.2 3l1.7 8.2c.3 1.4 1.2 2 2.5 2h6.5M7.6 20h9.4M9.6 11.5h5"/>',slid:'<path d="M3.5 7h9M16.5 7h4M3.5 12h3M10.5 12h10M3.5 17h9M16.5 17h4"/><circle cx="14.5" cy="7" r="1.9"/><circle cx="8.5" cy="12" r="1.9"/><circle cx="14.5" cy="17" r="1.9"/>',fan:'<circle cx="12" cy="12" r="1.5"/><path d="M12 10.4c-2.6-1.7-3-6.3.2-6.9 3-.4 3.3 3.2 1.2 6.7M13.6 12c1.7-2.6 6.3-3 6.9.2.4 3-3.2 3.3-6.7 1.2M12 13.6c2.6 1.7 3 6.3-.2 6.9-3 .4-3.3-3.2-1.2-6.7M10.4 12c-1.7 2.6-6.3 3-6.9-.2-.4-3 3.2-3.3 6.7-1.2"/>',nx:'<path d="M9 5l7 7-7 7"/>',skipn:'<path d="M6 5.5v13l9.5-6.5zM18.5 5.5v13"/>',skipp:'<path d="M18 5.5v13L8.5 12zM5.5 5.5v13"/>'});
 
-/* rota no mapa: o mesmo desenho do caminho do mapa do BV, em miniatura */
+/* rota no mapa: o mesmo desenho do caminho do mapa do ecossistema do BV, em miniatura */
 const mpt=(x,y)=>[76+(x-383)/2117*470,206+(y-406)/1494*390];
 const ROUTE=MAPP.map(p=>mpt(...p)),ROUTR=round(ROUTE,16);
 const RLEN=(()=>{const l=[0];for(let i=1;i<ROUTR.length;i++)l.push(l[i-1]+Math.hypot(ROUTR[i][0]-ROUTR[i-1][0],ROUTR[i][1]-ROUTR[i-1][1]));return l})();
@@ -186,9 +186,9 @@ function pRing(T,rc,top){const o=roadPts(T,rc,top-6);dashCam(T);const f=pfn(PN.p
 /* a estrada entra na central pelo vão entre as camadas e vira a rota do mapa. Guarda em que ponto do fio a rota começa */
 let RU=0;
 function pMap(T,rc,top){const o=roadPts(T,rc,top-4);dashCam(T);const f=pfn({...PN.map,t:0},T),D0=(a,b)=>{const z=P(...dash(a,b,4));return[z[0],z[1]]},m=(a,b)=>{const z=P(...f(a,b,6));return z?[z[0],z[1]]:[960,540]};const a=[...o,D0(1319,40),D0(1319,300),D0(1319,300+396)].map(p=>p);const b=ROUTR.map(p=>m(...p));let la=0,lb=0;const full=[...round([...a,b[0]],16),...b.slice(1)],na=full.length-b.length+1;for(let i=1;i<full.length;i++){const d=Math.hypot(full[i][0]-full[i-1][0],full[i][1]-full[i-1][1]);i<na?la+=d:lb+=d}RU=la/(la+lb);return sample(full,path())}
-/* a rota cresce: cada ponto dela vai para o ponto igual do mapa do BV, e o trecho da estrada se recolhe */
+/* a rota cresce: cada ponto dela vai para um ponto da rua do BV, e o trecho da estrada se recolhe */
 const GROWP=(()=>{const o=[];const q=round(MAPP,70);for(let i=0;i<q.length-1;i++){const a=q[i],b=q[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/60));for(let j=0;j<n;j++)o.push([lerp(a[0],b[0],j/n),lerp(a[1],b[1],j/n)])}o.push(q[q.length-1]);return o})();
-function pGrow(T,rc,top){const full=pMap(T,rc,top),k=IO(T,VT.grow,70.0),f=pfn({...PN.map,t:0},T);dashCam(T);const a=GROWP.map(p=>{const m=mpt(...p),z=P(...f(m[0],m[1],6));return z||[960,700]});setCam({});const pl=map6(clk7(T-21)),b=GROWP.map(p=>mp(pl,p[0],p[1])),g=a.map((q,i)=>b[i]?[lerp(q[0],b[i][0],k),lerp(q[1],b[i][1],k)]:[q[0],q[1]]);
+function pGrow(T,rc,top){const full=pMap(T,rc,top),k=IO(T,VT.grow,70.0),f=pfn({...PN.map,t:0},T);dashCam(T);const a=GROWP.map(p=>{const m=mpt(...p),z=P(...f(m[0],m[1],6));return z||[960,700]});setCam({});const e=bvPath(T+10),b=GROWP.map((_,i)=>{const j=Math.round(i/(GROWP.length-1)*(N-1));return[e[j*2],e[j*2+1]]}),g=a.map((q,i)=>b[i]?[lerp(q[0],b[i][0],k),lerp(q[1],b[i][1],k)]:[q[0],q[1]]);
  const cut=L(T,VT.grow-.02,VT.grow+.55),i0=Math.floor(N*RU*cut),i1=Math.floor(N*RU),h=[];for(let i=i0;i<i1-2;i+=2){const w=ss((i-i0)/Math.max(1,i1-i0),0,1);h.push([full[i*2]+(g[0][0]-a[0][0])*w,full[i*2+1]+(g[0][1]-a[0][1])*w])}return sample(cut<1?[...h,...g]:g,path())}
 /* do celular até o carro, com uma volta em torno dele */
 function pAir(T){const cx=CARS[0],cy=CARS[1]-4,sp=[[2040,250],[1760,330],[1420,520],[1130,880],[900,940]];for(let i=0;i<=44;i++){const a=.80-i/44*TAU*1.60;sp.push([cx+Math.cos(a)*(322+i*.9+8*Math.sin(T*2+i*.4)),cy+Math.sin(a)*(478+6*Math.sin(T*1.7+i*.5))])}sp.push([84,960],[20,1190]);return sample(spline(sp,8),path())}
@@ -198,8 +198,8 @@ function vThread(T,rc,top){let p,col,w=lerp(6,5,L(T,58.6,59.4));const e1=L(T,58.
  else if(e2<1){p=pRing(T,rc,top);col=cs;if(e2>0){p=morph(p,pMap(T,rc,top),e2,.3);col=u=>lerp(cs(u),cm(u),e2)}}
  else if(e3<1){p=pMap(T,rc,top);col=cm;if(e3>0){p=morph(p,pAir(T),e3,.35);col=u=>lerp(cm(u),ca(u),e3)}}
  else if(e4<1){p=pAir(T);col=ca;if(e4>0){p=soft(morph(p,pMap(T,rc,top),e4,.35),Math.sin(Math.PI*e4)*.6);col=u=>lerp(ca(u),cm(u),e4)}}
- else if(e5<1){p=pMap(T,rc,top);col=cm;if(e5>0){const b=SC6.th(T-21);base=[1,0,0];p=pGrow(T,rc,top);const z=ss(T,69.7,70.05);if(z>0)for(let i=0;i<N*2;i++)p[i]=lerp(p[i],b[i],z);col=u=>lerp(cm(u),SC6.col(T-21,u),easeIO(cl(e5*1.3-u*.3)));w=lerp(5,4.5,e5)}}
- else{p=SC6.th(T-21);base=[1,0,0];col=u=>SC6.col(T-21,u);w=4.5}
+ else if(e5<1){p=pMap(T,rc,top);col=cm;if(e5>0){const b=bvPath(T+10),bc=bvCol(T+10);p=pGrow(T,rc,top);const z=ss(T,69.7,70.05);if(z>0)for(let i=0;i<N*2;i++)p[i]=lerp(p[i],b[i],z);p=soft(p,Math.sin(Math.PI*e5)*.9);col=u=>lerp(cm(u),bc(u),easeIO(cl(e5*1.3-u*.3)));w=lerp(5,4.5,e5)}}
+ else{p=bvPath(T+10);col=bvCol(T+10);w=4.5}
  strokeThread(p,w,col,T)}
 /* seta do carro no mapa */
 function navArrow(T,A){const e=ease((T-VT.map-.55)/.5)*A;if(e<=0)return;const f=pfn(PN.map,T),[x,y]=onRoute(drive(T)),a0=onRoute(drive(T)-.012),a1=onRoute(drive(T)+.03),an=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]),c=vcv("nav",120,120,1.6),z=c.x,p=(T*1.1)%1;circ(z,60,60,24+34*p,null,`rgba(120,180,255,${.7*(1-p)})`,3);circ(z,60,60,31,"rgba(20,30,40,.6)");circ(z,60,60,26,VC.vw,"#fff",3);z.translate(60,60);z.rotate(an+Math.PI/2);z.fillStyle="#fff";z.beginPath();z.moveTo(0,-14);z.lineTo(11,12);z.lineTo(0,6);z.lineTo(-11,12);z.closePath();z.fill();surf(one(c),(u,v)=>f(x-60+u*120,y-60+v*120,14),1,1,{a:e})}
@@ -220,17 +220,17 @@ const PORD=["prof","trip","map","pers","coins","mus","bar"];
 function amb(x,y,r,col,a){if(a<.005)return;X.save();X.globalCompositeOperation="lighter";const g=X.createRadialGradient(x,y,0,x,y,r);for(let j=0;j<=6;j++){const q=j/6;g.addColorStop(q,rgba(col,a*Math.pow(1-q,1.8)))}X.fillStyle=g;X.fillRect(0,0,W,H);X.restore()}
 function frameVW(T){VQ={T,k:ss(T,58,69)};const t=T-NSH,reset=()=>{base=[1,0,0];X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";setCam({})};
  bg(lerp(VWA-NSH,VWB-NSH-VWSH,(T-VWA)/(VWB-VWA)));reset();dashCam(T);const tq0=P(...dash(1310,-20)),top=tq0?tq0[1]:1200,rc=roadCam(T,top),A=1-L(T,69.3,69.95);
- if(T<57.2){SCG.a(t);reset()}setCam(rc);road(T);reset();if(T>69){SC6.a(T-21);reset()}if(T<56.75){thread(t,false);reset()}else if(T<58.5){vThread(T,rc,top);reset()}bloom(1);reset();
+ if(T<57.2){SCG.a(t);reset()}setCam(rc);road(T);reset();if(T>69.3){bvBack(T+10);reset()}if(T<56.75){thread(t,false);reset()}else if(T<58.5){vThread(T,rc,top);reset()}bloom(1);reset();
  const lf=fade(T,VT.lift,63.4,VT.back+.05,66.9),dim=.80*lf;
  if(T>56.3&&A>0){dashCam(T);slab(T,A);for(const k of PORD)drawLayer(k,T,A);
   /* no fundo do celular a central recua para a sombra */if(dim>0){X.fillStyle=rgba([6,9,10],dim);X.fillRect(0,0,W,H)}}
  reset();{const c=ss(T,VT.ok+.1,VT.ok+.7),o=lf*(1-c);amb(470,620,1150,[235,96,20],.62*o);amb(1500,900,900,[210,90,30],.22*o);amb(470,620,300+1250*ease((T-VT.ok-.1)/.8),[26,110,235],.80*lf*c);amb(1500,500,900,[20,80,190],.35*lf*c);/* o painel guarda o azul depois do toque */const af=fade(T,66.4,67,68.9,69.5);amb(480,860,820,[26,110,235],.34*af)}
  dashCam(T);reader(T);reset();if(T>=58.5){vThread(T,rc,top);reset()}dashCam(T);if(A>0&&T<VT.lift+.8||T>66.3)navArrow(T,A*(1-lf));reset();bloom(.95);
- if(T>59&&A>0){dashCam(T);drawCar(T,A)}reset();phone(T);reset();if(T>69.4){SC6.b(T-21);reset()}bloom(.9);
+ if(T>59&&A>0){dashCam(T);drawCar(T,A)}reset();phone(T);reset();if(T>69.85){bvFront(T+10);reset()}bloom(.9);
  if(T<57.2){SCG.b(t);reset()}vignette(X);
  if(T<57.2){SCG.c(t);reset()}
  /* textos */const o=VT.sayOut;if(T<59.3){scrim(960,240,1250,280,.62*L(T,VT.say,56.5)*(1-L(T,o,o+.35)));const z={dur:.62,st:.009,q:.32,al:"c"};line(D.s6[0],960,212,T,VT.say,o,{s:100,...z});line(D.s6[1],960,350,T,VT.say+.14,o+.03,{k:"serif",s:146,col:C.mint,...z})}
- room(D.r6a,T,56.7,68.9,120,46);D.n6.forEach((s,i)=>vSign(T,i,s));reset();bloom(.6);if(T>69.7)SC6.c(T-21);reset();VQ=null}
+ room(D.r6a,T,56.7,68.9,120,46);D.n6.forEach((s,i)=>vSign(T,i,s));reset();bloom(.6);if(T>70){bvText(T+10);reset()};VQ=null}
 
 /* central completa, parada, para a miniatura da planta e para o fragmento da primeira cena */
 function vwStill(){const c=off(DWD,DHT),x=c.x,T=68;x.beginPath();x.roundRect(0,0,DWD,DHT,37);x.clip();const g=x.createLinearGradient(0,0,0,DHT);g.addColorStop(0,"#2A353E");g.addColorStop(1,"#07090A");x.fillStyle=g;x.fillRect(0,0,DWD,DHT);txt(x,"7:21   Sex 10 Fev",36,58,34,500);x.drawImage(VS.sig,2440,26);for(const k of PORD){const[a,b,w,h]=PN[k].b;x.drawImage(layer(k,T),a,b,w,h)}x.drawImage(TX.car,CARD0[0]-CARD0[2]/2,CARD0[1]-CARD0[2]*CAH/2,CARD0[2],CARD0[2]*CAH);

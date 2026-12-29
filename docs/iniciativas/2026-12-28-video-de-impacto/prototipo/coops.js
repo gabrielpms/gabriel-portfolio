@@ -87,14 +87,14 @@ function wind(T,X0,Y0){let h=0,r=0;for(let j=0;j<4;j++){const q=deal(j,T);if(q.k
 const beamX=T=>lerp(-170,2090,easeIO(L(T,CT.s0,CT.s1))*.35+L(T,CT.s0,CT.s1)*.65);
 const beamOn=T=>L(T,CT.s0,CT.s0+.08)*(1-L(T,CT.s1-.05,CT.s1+.05));
 
-/* A · nós do mapa viram cartas, embaralham e abrem em leque. A 7 é a da iniciativa, por cima */
+/* A · módulos do BV viram cartas, embaralham e abrem em leque. A 7 é a da iniciativa, por cima */
 const FANF=i=>i===7?CX.init:i<4?CX.ctxP[i]:CX.parP[i-4+0];
 const EDG=i=>i===7?CC.lil[2]:CC[(i<4?NC2[i]:NP[i-4])[1]][2];
 function fanPose(i,T){const wv=Math.exp(-Math.pow((i-lerp(-2,10,L(T,67.75,68.95)))/1.15,2)),a=(i-3.5)*.119*(1+.03*Math.sin(T*1.3)),R=545+34*wv+5*drift(T*1.4,i);return{X:1358+R*Math.sin(a),Y:1085-R*Math.cos(a),ro:-a,H:20+i*11+14*wv,w:FW,h:FH}}
 function mix(a,b,e){const o={};for(const k in b)o[k]=typeof b[k]==="number"?lerp(a[k]==null?b[k]:a[k],b[k],e):b[k];return o}
 function deckA(i,T){const h=i%2,s=h?1:-1,half={X:1385+s*185,Y:600,H:12+(i>>1)*9,ro:-s*.20,w:FW,h:FH},t0=CT.fly+.045*i,k=L(T,t0,t0+.62);
- if(k<1){const e=easeIO(k),n=NODES[i],m=map6(clk7(Math.min(T,66.9)-14)),c=m((n[0]+n[2]/2)/2306,(n[1]+n[3]/2)/1778,-70),ec=ss(k,0,.46),q=tp(half.X,half.Y,half.H),pt=.42+.02*drift(T-14,1),ya=-.20+.03*drift(T-14,2);
-  return{p:[lerp(c[0],q[0],e),lerp(c[1],q[1],e)+90*arc(k)*(h?1:.4),lerp(c[2],q[2],e)-330*arc(k)],w:lerp(n[2]*.96,FW,ec),h:lerp(n[3]*.96,FH,ec),yaw:lerp(ya,TY,e),pi:lerp(pt,TP,e),ro:half.ro*e+s*.5*arc(k),fy:s*Math.PI*easeIO(k*1.05),front:TX.nodes[i],edge:EDG(i),key:40+i+(k>.02?200*arc(k):0)}}
+ if(k<1){const e=easeIO(k),m=bvPart(i>>1,i%2,T+BVF),O=m.o,c=m.pl(.5,.5),ec=ss(k,0,.46),q=tp(half.X,half.Y,half.H),pt=O.pi,ya=O.ya;
+  return{p:[lerp(c[0],q[0],e),lerp(c[1],q[1],e)+90*arc(k)*(h?1:.4),lerp(c[2],q[2],e)-330*arc(k)],w:lerp(m.w,FW,ec),h:lerp(m.h,FH,ec),yaw:lerp(ya,TY,e),pi:lerp(pt,TP,e),ro:lerp(O.ro,half.ro,e)+s*.5*arc(k),fy:s*Math.PI*easeIO(k*1.05),front:m.tx,edge:EDG(i),key:40+i+(k>.02?200*arc(k):0)}}
  const land=T-t0-.62,kr=L(T,CT.rif+.036*i,CT.rif+.036*i+.32),er=easeIO(kr);let o=mix(half,{X:1380,Y:575,H:12+i*9,ro:0,w:FW,h:FH},er);o.H+=70*arc(kr)+10*Math.abs(wob(land,26,11));o.ro+=-s*.26*arc(kr);o.fy=s*Math.PI+s*.42*arc(kr);
  const kf=(T-CT.fan-.028*(7-i))/.62;if(kf>0){const e=easeIO(kf),f=fanPose(i,T);const b=o;o=mix(b,f,e);o.H+=60*arc(kf);o.ro+=-.05*wob(T-CT.fan-.028*(7-i)-.5,18,6)*(kf>.8?1:0)*(i-3.5)/3.5;o.fy=s*Math.PI*(1+flipE((T-CT.fan-.03*i-.04)/.5))}
  return onTable({...o,front:FANF(i),edge:EDG(i),key:o.H+i*.4})}
@@ -153,7 +153,7 @@ function fiveCards(T){return[ctxPose(0,T),ctxPose(1,T),iniPose(T),ctxPose(2,T),c
 function stitchPath(T){const h=holes(T,fiveCards(T)),j=ss(T,CT.join,CT.hit);const a=[[-110,760],[-40,690]],b=[[1965,690],[2030,760]],pt=[...a];h.forEach(q=>{if(q[0]&&q[1])pt.push([q[0][0],q[0][1]],[q[1][0],q[1][1]])});pt.push(...b);return sample(spline(pt,12),path())}
 function under(T){return wave(T,600,46,8.5)}
 const TRF=[65.8,67.0];
-function cPath(T){let p;if(T<TRF[1]){p=wave(T,820,58,6.2);return T<=TRF[0]?SC6.th(T-14):morph(SC6.th(T-14),p,L(T,...TRF),.35)}
+function cPath(T){let p;if(T<TRF[1]){p=wave(T,820,58,6.2);return T<=TRF[0]?bvPath(T+BVF):morph(bvPath(T+BVF),p,L(T,...TRF),.35)}
  const A=()=>wave(T,820,58,6.2),B=()=>wave(T,640,95,11);
  if(T<69.2)return A();if(T<70.0)return morph(A(),B(),L(T,69.2,70.0),.3);if(T<CT.s0)return B();
  if(T<CT.hit){const a=B(),b=stitchPath(T),bx=beamX(T),o=path();for(let i=0;i<N;i++){const x=lerp(-90,2010,i/(N-1)),e=T>CT.s1+.05?1:easeIO((bx-x+30)/230);o[i*2]=lerp(a[i*2],b[i*2],e);o[i*2+1]=lerp(a[i*2+1],b[i*2+1],e)}return o}
@@ -188,13 +188,13 @@ function coText(T){coRoom(T);if(T>66.4&&T<70){const e=69.34,q=(1-L(T,69.38,69.7)
 /* ---------- quadro ---------- */
 function frameCoops(T){CO={T,k:ss(T,67.5,77)};const v3=T-NSH,reset=()=>{base=[1,0,0];X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;setCam({})},own=()=>{base=[1,0,0];X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;setTable(T);cCam(T)};
  const kt=T<77.4?59.7+.7*(T-COA)/11.7:lerp(60.4+.0598*(T-77.4),v3-COSH,ss(T,77.4,79.4));bg(kt);reset();
- if(T<67.2){SC6.a(T-14);reset()}if(T>77.75){SC7.a(T-26);reset()}
+ if(T<67.2){bvBack(T+BVF);reset()}if(T>77.75){SC7.a(T-26);reset()}
  own();table(T);beam(T);own();coThread(T);own();rings(T);X.setTransform(1,0,0,1,0,0);bloom(1);
- /* nós que ainda não decolaram */if(T<CT.fly+.4){setCam({});const pl=map6(clk7(T-14));NODES.forEach((n,i)=>{if(T>=CT.fly+.045*i)return;const cx=n[0]+n[2]/2,cy=n[1]+n[3]/2,f=l=>(u,v)=>pl((cx+(u-.5)*n[2])/2306,(cy+(v-.5)*n[3])/1778,l),g=f(0);quad([g(0,0),g(1,0),g(1,1),g(0,1)],rgba([4,8,6],.5));surf(TX.nodes[i],f(-70),4,n[3]>300?5:2)})}
+ /* módulos que ainda não decolaram: em cada um, sai a frente e depois a placa */if(T<CT.fly+.5){bvFront(T+BVF,i=>T>=CT.fly+.045*i);reset()}
  /* a vinheta passa para trás das cartas, para não apagar as cores das pontas */const vk=ss(T,66.1,67.1)*(1-ss(T,77.8,78.8)),vg=a=>{if(a<.004)return;reset();X.globalAlpha=a;vignette(X);X.globalAlpha=1};vg(vk);
  own();button(T);for(const c of cards(T))drawCard(c);stitches(T);sparks(T);dissolve(T);reset();
  if(T>77.95){SC7.b(T-26);reset()}
- bloom(.9);vg(1-vk);reset();if(T<66.7){SC6.c(T-14+.18*L(T,COA,65.95));reset()}coText(T);if(T>78){reset();SC7.c(T-26)}reset();CO=null}
+ bloom(.9);vg(1-vk);reset();if(T<66.7){bvText(T+BVF);reset()}coText(T);if(T>78){reset();SC7.c(T-26)}reset();CO=null}
 
 /* miniatura na planta: os três decks da cena */
 function coMini(r,s,t){for(const[d,x,z]of[[0,-150,20],[2,150,20],[1,0,-20]]){const hh=205*s,ww=hh*KW/KH;if(hh<3)continue;const ya=-.05-(d-1)*.14;for(let l=2;l>=0;l--){const q=plane(r.x+x+l*7*s,hh/2+8+l*9*s,r.z+z+l*7,ww,hh,ya,.42,-l*.05);surf(l?CX.lay[d][l-1]:CX.dk[d],q,3,3)}}}
