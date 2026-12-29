@@ -2,6 +2,8 @@
 
 **Pedido do Gabriel:** "Sobre a biometria use uma tela padrão da flutter com overlay e o componente nativo de biometria."
 
+**Acréscimo do Gabriel, em 2026-12-29:** a nota do time da Flutter é 4,85, não 4,18.
+
 ## Problema e objetivo
 
 O M.04 (acesso ao aplicativo por biometria) entrou só com texto, por falta de captura. Com a tela, ele mostra a ação como os movimentos vizinhos.
@@ -9,6 +11,7 @@ O M.04 (acesso ao aplicativo por biometria) entrou só com texto, por falta de c
 ## Escopo
 
 - Inclui: uma imagem nova e o M.04 em `cases/flutter-cadastro-acesso.html`, com a ampliação.
+- Inclui também: trocar 4,18 por 4,85 (e 4.18 por 4.85 em inglês) em `cases/flutter.html` e `index.html`. Nenhuma imagem mostra a nota.
 - Não inclui: outros textos e números, a abertura da página, o vídeo (recebe a mesma imagem em outra iniciativa).
 
 ## Comportamento
@@ -32,7 +35,8 @@ O M.04 (acesso ao aplicativo por biometria) entrou só com texto, por falta de c
 - [ ] CA3: a ampliação abre a tela certa em todas as chamadas, conta até 5 e funciona por mouse, teclado e toque.
 - [ ] CA4: textos novos, `alt` e rótulos em português e inglês; os demais textos e números iguais aos da `main`.
 - [ ] CA5: sem corte, sobreposição ou rolagem horizontal em 1440, 768, 390 e 360px.
-- [ ] CA6: `index.html` e as outras páginas não mudam; sem erro novo no console.
+- [ ] CA6: sem erro novo no console; `index.html` e `cases/flutter.html` só mudam na nota.
+- [ ] CA7: a nota aparece como 4,85 em português e 4.85 em inglês nos resultados de `cases/flutter.html`, na experiência e nas perguntas da `index.html`; não resta 4,18 nem 4.18 nas páginas.
 
 ## Quem participa
 
