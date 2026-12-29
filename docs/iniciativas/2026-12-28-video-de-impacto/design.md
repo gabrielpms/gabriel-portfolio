@@ -220,3 +220,5 @@ A terceira versão reaproveitou os quadros da segunda: até o 1340 com o mesmo n
 A quarta versão reaproveitou os quadros da terceira: até o 1970 com o mesmo número, e do 2388 ao 2630 com 360 a mais. Foram renderizados a Coops (`node exportar.js <pasta> pt 16 4 65.7 79.6`) e a planta até o fim (`node exportar.js <pasta> pt 8 4 87.7 101`).
 
 A quinta versão renderizou de novo tudo que não tinha quadro guardado: do começo a 44,7 s, de 53 s a 55,7 s, de 70,4 a 72,7 s, e de 86,6 s ao fim, com 8 subquadros, e a Volkswagen com 16 (`node exportar.js <pasta> pt 16 4 55.7 70.4`). Vieram da quarta versão a negociação, com o mesmo número, e a Coops, com 210 quadros a mais.
+
+**Som nos arquivos do site:** usar `-c:a aac -aac_coder fast -aac_pns 0 -b:a 160k`. Com o padrão do ffmpeg a 112k, a codificação criava um estalo em 91,2 s que não existe na trilha.

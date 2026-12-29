@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** rodada 3, cena da Flutter
+**Etapa atual:** aguardando o ok do Gabriel para publicar
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -18,3 +18,4 @@
 - 2026-12-29: QA aprovou com ressalvas; seis ajustes corrigidos na seção e no vídeo; reteste aprovado.
 - 2026-12-29: Gabriel viu a prévia e pediu o vídeo mais integrado ao plano de fundo. Rodada 2 aberta (CA12 a CA15).
 - 2026-12-29: rodada 2 aprovada no QA. Gabriel pediu a cena da Flutter com as quatro ações e os números novos. Rodada 3 aberta (CA16 a CA19).
+- 2026-12-29: rodada 3 aprovada no QA (cena da Flutter, Face ID, nota 4,85, texto curto); estalo no som corrigido.

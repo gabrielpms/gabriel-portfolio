@@ -1,5 +1,45 @@
 # QA
 
+## Rodada 3: cena da Flutter e texto curto, 2026-12-29: aprovado com ressalvas
+
+Testado em Chromium (Playwright) no commit `fd019ef`, contra a `origin/main`. Os critérios CA16 a CA22 passaram. Resta uma falha média no som, que vale corrigir antes de publicar, porque os arquivos ficam em cache por um ano.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA16 | passou | Os quatro momentos aparecem em pt e en com −83%, 17%, 2min45s, 1min35s, +24%, +13% e 7 dias, iguais aos da página da história. +46% e +37% não aparecem no vídeo. |
+| CA17 | passou | Tempo completo na tela: −83%, 2,2 s; 17%, 3,6 s; "Antes, eram 2min45s", 3,1 s; +24%, 2,3 s; +13%, 2,1 s; 7 dias, 2,3 s; 4,85, 2,5 s. Legível em 390, sem corte nem erro de texto. |
+| CA18 | passou | Marca ausente em todos os quadros dos cartões de passos e da tela da biometria, inclusive na entrada, no trecho claro e na saída. Topo e rodapé também foram vistos com o contraste ampliado. O rosto da validação é uma malha abstrata. |
+| CA19 | passou | 540p com 11,1 MB; 720p com 21,1 e 21,2 MB; 118 s, 3540 quadros, faststart. Rótulo com 1 minuto e 58 segundos em pt e en. O trecho fixo da máscara liga e desliga nos instantes certos e o rótulo da Volkswagen fica legível. |
+| CA20 | passou | Mesma tela da página da história, com escurecimento e Face ID. O componente aparece, lê e confirma sem salto. |
+| CA21 | passou | 4,85 em pt e 4.85 em en; 4,18 não aparece. |
+| CA22 | passou | Texto igual ao da spec, em duas linhas (três até 390). O vídeo começa 6px abaixo do texto, ou 12px no celular, sem faixa vazia entre os dois. |
+| Emendas do vídeo | passou | Cena nova, biometria e times quadro a quadro ou em folhas, sem quadro preto nem salto. Depois de 36 s, só amostragem. |
+| Som | com ressalva | Presente do começo ao fim, -16,4 LUFS. Ver a falha 1. |
+| Página | passou | Em 360, 390, 768, 844x390, 1440 e 1920, pt e en: arquivo certo, pular, título parado, sem rolagem horizontal e sem erro no console. Em 1440: fim, rever, idioma com som e em tela cheia, `#impacto`, movimento reduzido, economia de dados, erro de arquivo e volta de história. |
+| "Perguntas" | passou | Nenhuma sobreposição descendo a página em 360 e 390. Ver a falha 3. |
+| Cartões | passou | Mesmo HTML, tamanho e conteúdo das categorias que a `origin/main` nas seis telas, pt e en. As outras seções têm a mesma altura. |
+| Merge do dicionário `EN` | passou | As 309 entradas da `origin/main` continuam iguais, menos o texto trocado da seção. São 11 novas e nenhuma repetida. Na página em inglês, só mudam o texto da seção e o botão do vídeo. |
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| média | 1. Estalo no som, aos 91,245 s, no canal direito, nos quatro arquivos. O sinal salta por cerca de quatro amostras até 1,06, acima do máximo (pico real de +1,8 dBFS), com a música em volta perto de 0,3. No Chromium o valor é o mesmo. A trilha original e a exportação anterior não têm o salto: ele nasceu na codificação em AAC. Há um desvio parecido, menor, perto de 83,6 e 89,2 s. Refazer só o áudio e conferir o pico no arquivo final; o vídeo não precisa ser recodificado. | frontend |
+| baixa | 2. Em inglês, de 27,3 a 28 s, a legenda "in the sign-up flow," fica sozinha, terminada em vírgula, até a segunda linha entrar. | designer, opcional |
+| baixa | 3. Em 360 e 390, rolando para cima e saindo do vídeo, pausa e tela cheia encostam até 20px em "Perguntas" enquanto somem. É a observação 2 da rodada anterior. | frontend, opcional |
+| baixa | 4. Em 844x390, quem chega por `#impacto` ainda precisa rolar um pouco para o vídeo começar. Já registrado antes. | frontend, opcional |
+
+### Problemas que já existiam
+
+- A página da história da Flutter, já na `main`, ainda mostra "+37% na taxa de recuperação de senha" e a marca da casa de apostas na tela da biometria. O vídeo não usa nenhum dos dois. O PM decide se é intencional.
+
+### Não testado e por quê
+
+- Safari, iPhone e Firefox: não instalados.
+- O estalo não foi ouvido por uma pessoa, só medido.
+- Cenas depois de 36 s: amostragem de cerca de um quadro por segundo em pt e um a cada 1,8 s em en.
+- Fluidez em aparelho real: não medida.
+
 ## Reteste da rodada 2 da spec: vídeo integrado ao fundo, 2026-12-29: aprovado
 
 Testado em Chromium (Playwright), na cópia de trabalho sem commit, contra a `origin/main`. As duas falhas médias foram resolvidas. No CA12 vale a decisão do PM: desenho que chega à borda e se dissolve aos poucos é aceito; corte reto ou diferença de tom, não. Restam duas observações baixas.
@@ -167,3 +207,7 @@ Nenhum encontrado nas partes testadas.
 - Cache de voltar real do navegador: só simulado por evento.
 - Chegada dos eventos ao painel do Clarity: a rede de teste bloqueia o serviço. Foi conferida a chamada.
 - Som ouvido por uma pessoa: a análise foi por medição.
+
+## Nota do PM sobre a rodada 3
+
+2026-12-29: o estalo de 91,2 s foi corrigido só no áudio, com a imagem copiada sem recodificar (conferido por md5). O pico voltou ao da trilha original nos quatro arquivos. Medido, não ouvido por uma pessoa.
