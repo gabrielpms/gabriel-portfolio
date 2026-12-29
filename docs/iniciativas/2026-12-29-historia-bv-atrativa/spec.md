@@ -90,3 +90,6 @@ No Clarity: profundidade de rolagem e cliques nos controles da abertura e do map
 - "Mais atrativo" foi lido como mais visual e interativo, sem mudar a história nem os fatos. A referência de gosto são as interfaces animadas que ele aprovou no vídeo.
 - Os produtos aparecem como mapa e módulos, não como telas: não há telas do BV no material, e desenhá-las seria inventar o que foi entregue.
 - As capturas ficam, porque comprovam o trabalho, mas deixam de conduzir a página.
+- Com movimento reduzido, a abertura já começa em Depois; o controle continua disponível.
+- O mapa interativo não traz o parágrafo da Área do cliente nem as três ideias abaixo de "Dados relacionais"; ficam no mapa original, na ampliação.
+- "Relação direta e produtos integrados." é frase nova e resume o capítulo 02. Aprovada pelo PM, sujeita ao olhar do Gabriel.
