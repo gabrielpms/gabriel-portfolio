@@ -44,7 +44,7 @@ Textos exatos. Onde a tabela não fala, o texto atual fica.
 
 ## Critérios de aceite
 
-- [ ] CA1: todos os textos da tabela aparecem exatamente assim, em português e em inglês, na página e no cartão.
+- [ ] CA1: todos os textos da tabela aparecem exatamente assim, em português e em inglês, na página. O `kl` do cartão está gravado nos dois idiomas; hoje o site não exibe esse campo em nenhum cartão.
 - [ ] CA2: não resta nenhum dos números antigos (+46%, +37% em cadastros, −1min20s) nem "chamados de atendimento" sem o complemento sobre senha, na página e no cartão, nos dois idiomas.
 - [ ] CA3: cinco movimentos numerados de M.01 a M.05, todos visíveis; as telas e a ampliação seguem como antes.
 - [ ] CA4: em inglês, nenhum texto de interface fica em português.
@@ -71,3 +71,4 @@ No Clarity: profundidade de rolagem na página e cliques no cartão, antes e dep
 - Os números novos substituem os antigos do mesmo indicador: +37% em cadastros vira +24%, +46% em depósitos vira +13% e −1min20s vira 2min45s para 1min35s, que dá 1min10s.
 - "+37% na taxa de recuperação de senha" não foi citado nem contrariado. Fica até o Gabriel confirmar.
 - O texto não diz que o one way login zerou as contas duplicadas: não há número para isso.
+- O cartão da página inicial mostra só "−83%", sem o complemento, como todos os outros. Exibir o complemento mudaria os 15 cartões e fica como sugestão.
