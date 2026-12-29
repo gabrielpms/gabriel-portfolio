@@ -29,13 +29,13 @@ As frases e as traduções já existem em `CZ` e `EN`, com duas correções:
 
 ## Critérios de aceite
 
-- [ ] CA1: os 15 cartões mostram, abaixo do número, a frase `kl` da própria história.
-- [ ] CA2: em inglês, as 15 frases aparecem em inglês, inclusive ao trocar o idioma com a página já aberta.
-- [ ] CA3: nenhuma frase termina com ponto final.
-- [ ] CA4: em 1440, 768, 390 e 360px, nenhum texto de cartão é cortado ou passa da borda, e todo botão "Ler a história" é alcançável.
-- [ ] CA5: os cartões de uma mesma categoria têm a mesma altura e os botões ficam alinhados.
-- [ ] CA6: contraste da frase de pelo menos 4,5:1.
-- [ ] CA7: carrossel (setas, pontos, contador), abrir, fechar e links seguem funcionando, sem erro novo no console.
+- [x] CA1: os 15 cartões mostram, abaixo do número, a frase `kl` da própria história.
+- [x] CA2: em inglês, as 15 frases aparecem em inglês, inclusive ao trocar o idioma com a página já aberta.
+- [x] CA3: nenhuma frase termina com ponto final.
+- [x] CA4: em 1440, 768, 390 e 360px, nenhum texto de cartão é cortado ou passa da borda, e todo botão "Ler a história" é alcançável.
+- [x] CA5: os cartões de uma mesma categoria têm a mesma altura e os botões ficam alinhados.
+- [x] CA6: contraste da frase de pelo menos 4,5:1.
+- [x] CA7: carrossel (setas, pontos, contador), abrir, fechar e links seguem funcionando, sem erro novo no console.
 
 ## Quem participa
 
