@@ -1219,10 +1219,10 @@ function apply(l,anim){lang=l;walk(document.body);mo.takeRecords();
  try{localStorage.setItem("gp-lang",l)}catch(e){}
  dispatchEvent(new Event("dial:refresh"))}
 mo.observe(document.body,{subtree:true,childList:true,characterData:true});
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.l!==lang)apply(b.dataset.l,true)}));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.l!==lang)apply(b.dataset.l,true);if(location.hash==="#pt"||location.hash==="#en")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}));
 let init="en";try{const s=localStorage.getItem("gp-lang");if(s==="pt"||s==="en")init=s}catch(e){}
 if(location.hash==="#en")init="en";if(location.hash==="#pt")init="pt";
-if(init==="en")apply("en",false);
+if(init==="en")apply("en",false);else{document.documentElement.lang="pt-BR";try{localStorage.setItem("gp-lang","pt")}catch(e){}}
 })();
 
 /* ===== vídeo da seção de histórias ===== */
