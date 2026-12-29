@@ -533,7 +533,7 @@ mo.observe(document.body,{subtree:true,childList:true,characterData:true});
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang,true)}));
 let init="en";try{const s=localStorage.getItem("gp-lang");if(s==="pt"||s==="en")init=s}catch(e){}
 if(location.hash==="#en")init="en";if(location.hash==="#pt")init="pt";
-if(init==="en")apply("en",false);
+if(init==="en")apply("en",false);else try{localStorage.setItem("gp-lang","pt")}catch(e){}
 })();
 </script>
 
