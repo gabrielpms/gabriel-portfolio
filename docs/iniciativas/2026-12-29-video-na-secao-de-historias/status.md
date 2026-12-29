@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** publicada
+**Etapa atual:** rodada 5, teste
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -22,3 +22,4 @@
 - 2026-12-29: Gabriel pediu a cena do BV mais atrativa. Rodada 4 aberta (CA23 a CA26).
 - 2026-12-29: rodada 4 aprovada no QA (cena do BV, filme com 126,5 s).
 - 2026-12-29: publicada com o ok do Gabriel (PR 56). No site: página e vídeos iguais aos do repositório, vídeo toca e pula em 412 e 1440 px, sem erro.
+- 2026-12-29: Gabriel pediu que o vídeo volte a tocar ao atualizar a página. Rodada 5 aberta (CA27 a CA29).

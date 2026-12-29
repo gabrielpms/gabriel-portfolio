@@ -721,7 +721,10 @@ body.qlock{overflow:hidden}
     const hvPode=!!document.createElement("video").canPlayType("video/mp4")&&"IntersectionObserver" in window;
     const hvVoltou=()=>[document.referrer,window.navigation?.activation?.from?.url].some(u=>{try{const x=new URL(u);return x.origin===location.origin&&x.pathname.startsWith("/cases/")}catch(e){return false}});
     const hvVisto=()=>{try{return sessionStorage.getItem("gp-video")==="1"}catch(e){return false}};
-    if(hvPode&&!hvVisto()&&!hvVoltou()&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true;document.getElementById("impacto").classList.add("cena");document.getElementById("hvamb").classList.add("on")}
+    /* atualizar a página é pedir para começar de novo: vale mais que "já viu" e que a origem, que o navegador mantém */
+    const hvAtualizou=performance.getEntriesByType?.("navigation")[0]?.type==="reload";
+    if(hvAtualizou)try{sessionStorage.removeItem("gp-video")}catch(e){}
+    if(hvPode&&!hvVisto()&&(hvAtualizou||!hvVoltou())&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true;document.getElementById("impacto").classList.add("cena");document.getElementById("hvamb").classList.add("on")}
     document.getElementById("hvmore").hidden=!hvPode;
     </script>
   </div>
