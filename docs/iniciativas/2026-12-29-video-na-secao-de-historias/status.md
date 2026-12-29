@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** rodada 5, aguardando o ok do Gabriel para publicar
+**Etapa atual:** publicada
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -24,3 +24,4 @@
 - 2026-12-29: publicada com o ok do Gabriel (PR 56). No site: página e vídeos iguais aos do repositório, vídeo toca e pula em 412 e 1440 px, sem erro.
 - 2026-12-29: Gabriel pediu que o vídeo volte a tocar ao atualizar a página. Rodada 5 aberta (CA27 a CA29).
 - 2026-12-29: rodada 5 aprovada no QA, depois de corrigir a posição da página ao atualizar no celular.
+- 2026-12-29: rodada 5 publicada com o ok do Gabriel (PR 65) e conferida no site em celular e computador.
