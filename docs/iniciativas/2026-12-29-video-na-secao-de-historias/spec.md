@@ -119,3 +119,9 @@ A cena passa a ter quatro momentos, com os mesmos termos da página:
 - [ ] CA17: cada frase ou número fica completo e legível por pelo menos 1,8 s, também no celular.
 - [ ] CA18: a marca da casa de apostas segue coberta e nenhum rosto real aparece na validação facial.
 - [ ] CA19: rótulo com a duração, trecho fixo da máscara e nome dos arquivos (`impacto-v6-*`) atualizados; 540p até 12 MB e 720p até 24 MB.
+
+Pedidos do Gabriel no mesmo dia, somados à rodada 3:
+
+- [ ] CA20: a parte da biometria mostra uma tela da Flutter com escurecimento e o componente nativo do Face ID, a mesma da página do case.
+- [ ] CA21: a nota do time da Flutter no vídeo é 4,85 (4.85 em inglês), e não 4,18.
+- [ ] CA22: texto da seção mais curto e vídeo com mais espaço. Português: "O contexto de cada projeto, sem os mínimos detalhes. A história completa, a gente conversa num café." Inglês: "The context behind each project, without every detail. For the full story, let's grab a coffee."
