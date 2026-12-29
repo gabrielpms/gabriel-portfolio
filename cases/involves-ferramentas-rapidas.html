@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/js/medicao-v1.js"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -533,10 +534,10 @@ function apply(l,anim){lang=l;walk(document.body);mo.takeRecords();
  if(anim&&!reduce){document.body.classList.remove("i18n-fade");void document.body.offsetWidth;document.body.classList.add("i18n-fade")}
  try{localStorage.setItem("gp-lang",l)}catch(e){}}
 mo.observe(document.body,{subtree:true,childList:true,characterData:true});
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang,true)}));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang,true);if(location.hash==="#pt"||location.hash==="#en")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}));
 let init="en";try{const s=localStorage.getItem("gp-lang");if(s==="pt"||s==="en")init=s}catch(e){}
 if(location.hash==="#en")init="en";if(location.hash==="#pt")init="pt";
-if(init==="en")apply("en",false);
+if(init==="en")apply("en",false);else try{localStorage.setItem("gp-lang","pt")}catch(e){}
 })();
 </script>
 
