@@ -69,6 +69,6 @@ No Clarity: profundidade de rolagem na página e cliques no cartão, antes e dep
 
 - "Validação facila" foi lida como "validação facial", o que a tela publicada confirma.
 - Os números novos substituem os antigos do mesmo indicador: +37% em cadastros vira +24%, +46% em depósitos vira +13% e −1min20s vira 2min45s para 1min35s, que dá 1min10s.
-- "+37% na taxa de recuperação de senha" não foi citado nem contrariado. Fica até o Gabriel confirmar.
+- "+37% na taxa de recuperação de senha" foi mantido: o Gabriel confirmou ao aprovar a publicação.
 - O texto não diz que o one way login zerou as contas duplicadas: não há número para isso.
 - O cartão da página inicial mostra só "−83%", sem o complemento, como todos os outros. Exibir o complemento mudaria os 15 cartões e fica como sugestão.
