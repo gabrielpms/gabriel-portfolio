@@ -1,5 +1,11 @@
 # QA
 
+## Verificação em produção, 2026-12-29: publicado
+
+Um único acesso a `https://gabriel-portfolio-indol.vercel.app/cases/flutter-cadastro-acesso`: resposta 200 e HTML idêntico, byte a byte, ao da `origin/main` (a010681, PR 57). Os números novos (17%, 24%, 13%, 2min45s para 1min35s, 83% e +37%) estão no ar.
+
+Não testado em produção: a página no navegador, as imagens e as outras páginas, para evitar o bloqueio 403 da proteção da Vercel. A biometria com tela e a nota 4,85 são de outra iniciativa e ainda não foram publicadas.
+
 ## Rodada 1, 2026-12-29: aprovado com ressalvas
 
 Commit d16bcd8 comparado com `origin/main`. Testado no Chromium em 1440, 768, 390 e 360px, em português e inglês.
