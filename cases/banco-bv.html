@@ -373,7 +373,7 @@ html:not(.js) .vc{display:none}
 .mapa>*{position:absolute}
 .no,.et{left:calc(var(--x)/var(--W)*100%);top:calc(var(--y)/var(--H)*100%);width:calc(var(--w)/var(--W)*100%);height:calc(var(--h)/var(--H)*100%)}
 .et{--h:58;--y:0;display:flex;flex-direction:column;justify-content:center;gap:3px;background:rgba(236,244,238,.07);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);padding-left:30px;color:var(--on2)}
-.et:first-of-type{border-radius:12px 0 0 12px}
+.et1{border-radius:12px 0 0 12px}
 .et b{font-weight:700;font-size:1.06em;color:var(--on)}
 .et.on{background:rgba(236,244,238,.2)}
 .lig{inset:0;width:100%;height:100%;overflow:visible}
@@ -415,7 +415,8 @@ button.no:focus-visible{border-radius:999px}
 .mi dl,.mi dd,.mi ul{margin:0;padding:0;list-style:none}
 .mi dl{display:contents}
 .mi dt{font-size:12px;line-height:1.3;color:var(--on2)}.mi dd{font-size:14px;font-weight:600;line-height:1.35;margin-top:3px}
-.mi ul{display:flex;flex-wrap:wrap}.mi li:not(:last-child)::after{content:"·";margin-inline:.5em;color:var(--c)}
+/* o "·" fica antes de cada item; o do começo de cada linha cai na margem negativa e é cortado */
+.mi dd{overflow:hidden}.mi ul{display:flex;flex-wrap:wrap;margin-left:-1.2em}.mi li{position:relative;padding-left:1.2em}.mi li::before{content:"·";position:absolute;left:0;width:1.2em;text-align:center;color:var(--c)}
 .dica{display:block}html:not(.js) .dica{display:none}
 @container (max-width:599px){
   .mapa{--W:320;--H:812;max-width:440px;margin-inline:auto;font-size:clamp(12px,3.9cqw,15px)}
@@ -440,7 +441,7 @@ button.no:focus-visible{border-radius:999px}
 }
 @media (max-width:700px){
   .mi>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px}.mi h4{font-size:18px}
-  .mi dt{display:inline;font-size:13px}.mi dd{display:inline;font-size:13px;margin:0 0 0 .35em}.mi ul{display:inline}.mi li{display:inline-block}.mi dl>div{line-height:1.45}
+  .mi dl>div{display:flex;flex-wrap:wrap;column-gap:.5em}.mi dt,.mi dd{font-size:13px;line-height:1.45;margin:0}
 }
 /* ===== roadmap por horizontes ===== */
 .road{border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--pline);padding:clamp(18px,3.4vw,40px)}
