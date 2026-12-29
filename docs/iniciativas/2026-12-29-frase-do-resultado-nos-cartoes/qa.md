@@ -1,5 +1,23 @@
 # QA
 
+## Rodada 2, 2026-12-29: aprovado
+
+Escopo: CA8, texto do cartão da Plots. Cópia de trabalho comparada com a `main` já com o PR 59 (91660e1), no Chromium, em 1440, 768, 390 e 360px, em português e inglês.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA8 | passou | "Até 4h" em português e "Up to 4h" em inglês, em uma linha e sem corte, com a frase atual logo abaixo. A troca de idioma funciona nos dois sentidos com o painel aberto, e também com ele fechado e ao reabrir |
+| Regressão | passou | Os outros 14 cartões têm o mesmo conteúdo e as mesmas medidas da versão anterior, nas 8 combinações. O cartão da Plots manteve altura e botão alinhado. Nenhum erro novo no console |
+
+### Falhas
+
+Nenhuma.
+
+### Não testado e por quê
+
+- Safari, Firefox e aparelho físico: só o Chromium foi usado.
+- Setas, fechamento e links não foram repetidos: passaram na rodada 1 e o código deles não mudou.
+
 ## Rodada 1, 2026-12-29: aprovado
 
 Testado no Chromium com as fontes reais do site, em 1440, 768, 390 e 360px, português e inglês, nas três categorias (24 combinações), comparando com a versão anterior de `index.html`.
