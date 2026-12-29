@@ -36,7 +36,7 @@ O M.04 (acesso ao aplicativo por biometria) entrou só com texto, por falta de c
 - [ ] CA4: textos novos, `alt` e rótulos em português e inglês; os demais textos e números iguais aos da `main`.
 - [ ] CA5: sem corte, sobreposição ou rolagem horizontal em 1440, 768, 390 e 360px.
 - [ ] CA6: sem erro novo no console; `index.html` e `cases/flutter.html` só mudam na nota.
-- [ ] CA7: a nota aparece como 4,85 em português e 4.85 em inglês nos resultados de `cases/flutter.html`, na experiência e nas perguntas da `index.html`; não resta 4,18 nem 4.18 nas páginas.
+- [ ] CA7: a nota aparece como 4,85 em português e 4.85 em inglês nos resultados de `cases/flutter.html` e nas perguntas da `index.html`; não resta 4,18 nem 4.18 nas páginas.
 
 ## Quem participa
 
