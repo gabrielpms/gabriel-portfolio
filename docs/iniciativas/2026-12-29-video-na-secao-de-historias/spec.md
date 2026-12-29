@@ -82,3 +82,40 @@ No Clarity: quantas pessoas pulam e em que ponto, quantas chegam ao fim e se o c
 - Em janelas baixas, o vídeo fica mais estreito que o conteúdo, para caber inteiro com os controles.
 - "Pular vídeo" fica sobre o canto superior direito do vídeo, e não na barra, para aparecer assim que o vídeo começa. Os outros controles ficam na barra abaixo.
 - Ao pular, o Clarity recebe também a etiqueta `video_pulou_em`, com a faixa do vídeo (`0-25`, `25-50`, `50-75` ou `75-100`).
+
+## Rodada 2: vídeo integrado ao fundo
+
+**Retorno do Gabriel (2026-12-29):** "Eu queria o vídeo mais integrado ao plano de fundo."
+
+Leitura adotada: o vídeo não deve parecer um player encaixado na página, e sim parte da própria seção.
+
+- [x] CA12: sem moldura, borda, canto arredondado ou barra de controles separada; não se percebe onde o vídeo acaba e o fundo começa, em nenhuma cena.
+- [x] CA13: o fundo da seção acompanha as cores da cena durante o vídeo e volta ao verde de hoje quando os cartões abrem, com transição suave.
+- [x] CA14: título, texto da seção, textos do vídeo e controles continuam legíveis em todas as cenas; nada importante do vídeo some na fusão das bordas.
+- [x] CA15: sem queda perceptível de fluidez no celular; o efeito para com o vídeo pausado ou fora da tela.
+- [ ] CA1 a CA11 continuam valendo.
+
+
+Desvios aceitos na rodada 2 (valem no lugar do que está acima):
+
+- "Pular vídeo" e os outros controles ficam num grupo solto logo abaixo do vídeo. Enquanto o vídeo entra na tela, o grupo acompanha a borda de baixo da janela, para estar sempre à vista.
+- O vídeo ocupa a largura do painel, então também começa quando ocupa 38% da altura da janela, mesmo sem chegar a 60% visível.
+- O rótulo "04 · Impacto" fica mais claro durante o vídeo, por contraste.
+
+## Rodada 3: cena da Flutter
+
+**Pedido do Gabriel (2026-12-29):** contar a história da Flutter como uma série de ações no cadastro e no acesso, com números novos, no case e no vídeo. O case é outra iniciativa; aqui entra só o vídeo.
+
+A cena passa a ter quatro momentos, com os mesmos termos da página:
+
+| Momento | Português | Inglês |
+| --- | --- | --- |
+| Recuperação de senha: do e-mail para a validação facial | −83% nos chamados sobre recuperação de senha | −83% in password recovery tickets |
+| Entrada única: verificação central leva cada pessoa ao fluxo certo | 17% de quem começava o cadastro já tinha conta | 17% of people starting sign-up already had an account |
+| Cadastro e depósito em sequência previsível | 2min45s para 1min35s no fluxo; +24% na taxa de conclusão de novos cadastros; +13% na taxa de depósitos | 2m45s to 1m35s in the flow; +24% in new sign-up completion rate; +13% in deposit rate |
+| Biometria no aplicativo | Login estendido por 7 dias | Login extended for 7 days |
+
+- [ ] CA16: os quatro momentos aparecem, com esses números; os antigos (+37% e +46%) somem de todo o vídeo.
+- [ ] CA17: cada frase ou número fica completo e legível por pelo menos 1,8 s, também no celular.
+- [ ] CA18: a marca da casa de apostas segue coberta e nenhum rosto real aparece na validação facial.
+- [ ] CA19: rótulo com a duração, trecho fixo da máscara e nome dos arquivos (`impacto-v6-*`) atualizados; 540p até 12 MB e 720p até 24 MB.

@@ -1,5 +1,83 @@
 # QA
 
+## Reteste da rodada 2 da spec: vídeo integrado ao fundo, 2026-12-29: aprovado
+
+Testado em Chromium (Playwright), na cópia de trabalho sem commit, contra a `origin/main`. As duas falhas médias foram resolvidas. No CA12 vale a decisão do PM: desenho que chega à borda e se dissolve aos poucos é aceito; corte reto ou diferença de tom, não. Restam duas observações baixas.
+
+| Item | Resultado | O que foi observado |
+| --- | --- | --- |
+| Falha 1a: abertura, 0 a 2 s | passou | Em 1440 e 390, tocando e quadro a quadro, sem retângulo. Dentro e fora da borda de cima, em 0 a 1,5 s, o tom difere no máximo 2 níveis de 255. |
+| Falha 1b: emendas a 3, 33, 45, 66 e 81 s | passou | Em 390, 768, 1440 e 1920, as linhas e objetos se dissolvem, sem corte reto nem mudança de tom. Ver a observação 1. |
+| Textos do vídeo com a fusão longa | passou | Filme inteiro, um quadro a cada 1,5 s, capturado da página em 1440 e 390, pt e en (288 quadros). Rótulos, números e legendas legíveis, inclusive Volkswagen, Avanade, Involves e os números finais. |
+| Rótulo da Volkswagen, 56,2 a 69,1 s | passou | O efeito entra em 0,5 s, antes de o rótulo aparecer, e sai em 0,5 s, junto com a saída da cena. Sem salto visível. |
+| Falha 2: "Perguntas" sobre os controles | passou | Em 360 e 390, pt e en, descendo de 6 em 6px: nenhuma sobreposição, com distância mínima de 10px. Ver a observação 2. |
+| "Pular vídeo" visível com o vídeo tocando | passou | Em 360, 390, 768 e 1440, nas 364 posições de rolagem testadas com o vídeo tocando, o botão está inteiro na tela e livre. |
+| Foco | passou | Com os outros controles ocultos, o foco em "Pular vídeo" os revela; o Tab segue por som, pausa e tela cheia, com foco visível. |
+| Regressão | passou | Em 390 e 1440: pular, fim, rever, som, pausa, idioma no mesmo instante, tela cheia, movimento reduzido, economia de dados, volta de história e queda da conexão. Título parado ao pular e ao terminar. Sem rolagem horizontal e sem erro no console. |
+| Painel depois dos cartões | passou | Igual ao da `main` até o fim dos cartões em 390, 768 e 1440, pt e en. Só muda a base, com "Rever vídeo". Experiência igual; Conteúdo e Contato com até 26 pixels isolados de suavização. |
+
+### Observações
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | 1. Em 390, a 66 s, a base do celular azul se dissolve em cerca de 25px. É gradual, mas ainda é o ponto em que o fim do vídeo mais se nota. | designer, opcional |
+| baixa | 2. Em 360 e 390, rolando para cima e saindo do vídeo, pausa e tela cheia encostam até 18px em "Perguntas" enquanto somem, por cerca de 0,25 s. Parado, não acontece. | frontend, opcional |
+
+As falhas baixas 3 e 4 da rodada anterior (chegada por `#impacto` em 844x390 e em 1440x900) seguem abertas e opcionais.
+
+### Não testado e por quê
+
+- Safari, iPhone e Firefox: não instalados. A fusão usa `mask-composite` e `@property`; vale ver num iPhone antes de publicar.
+- Fluidez em aparelho real e custo da máscara nova com CPU lenta: não medidos nesta rodada.
+- Atuação e Liderança: sem comparação de pixels com a `main`; o diff não altera essas seções.
+- CA10: não repetido, porque os arquivos de vídeo não mudaram.
+
+## Rodada 2 da spec: vídeo integrado ao fundo, 2026-12-29: reprovado
+
+Testado em Chromium (Playwright), na cópia de trabalho ainda sem commit, contra a `origin/main`. O comportamento está sólido e sem regressão. O parecer é reprovado só pelo CA12, que pede "em nenhuma cena": em parte das cenas ainda se percebe onde o vídeo acaba. O conteúdo dos mp4 não foi retestado, porque os arquivos não mudaram.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA12 | **falhou em parte** | Não há mais moldura, borda, canto nem barra. A cor do fundo segue a da cena, mas o limite do vídeo aparece em algumas cenas: ver a falha 1. |
+| CA13 | passou | O fundo acompanhou o vídeo inteiro em 1440 e 390. As mudanças fortes coincidem com trocas de cena, sem piscar. A troca de idioma também não pisca. Ao abrir os cartões, o efeito some e o verde volta. |
+| CA14 | passou | Pior contraste do texto da seção nas 36 cenas medidas por tela: 7,2:1. Rótulos, números e legendas do vídeo continuam legíveis dentro da fusão. |
+| CA15 | passou, com simulação | Cerca de 10 pinturas por segundo com o vídeo tocando; nenhuma com ele pausado ou fora da tela. Em 390 com CPU 4 vezes mais lenta: 58,8 quadros por segundo com o efeito e 60,1 sem, nenhum quadro do vídeo perdido. |
+| CA1 | passou | Nenhum pedido no topo; perto da seção, só o arquivo e o pôster certos, nas sete telas, pt e en. |
+| CA2 | passou | Começa mudo pela regra nova, pausa fora da tela e com a aba oculta, retoma e respeita a pausa da pessoa. |
+| CA3 | passou | Painel igual ao da `main` pixel a pixel até o fim dos cartões, em 1440, 768 e 390, pt e en. Só muda a base, com "Rever vídeo". A página não salta ao pular na chegada, no meio ou no fim. |
+| CA4 | passou | Já visto, volta de história, movimento reduzido, economia de dados, 404, início bloqueado e 8 s sem tocar. "Ver o vídeo" toca com movimento reduzido, e a troca é imediata. |
+| CA5 | passou | "Pular vídeo" é o primeiro foco; cartões ocultos fora da ordem; foco visível; ao pular, vai ao primeiro cartão. |
+| CA6 | passou | Instante, som e pausa mantidos, inclusive em tela cheia e ao trocar durante a saída. |
+| CA7 | passou, com ressalva | Sem rolagem horizontal nem controle cortado em 360, 390, 768, 1440, 1920, 844x390 e 1024x600; 44px no mínimo. Ver a falha 2. |
+| CA8 | passou | Som, pausa e tela cheia certos. Em tela cheia o vídeo fica sem fusão. Sair dela e terminar nela deixam o estado coerente. |
+| CA9 | passou | Experiência, Conteúdo e Contato iguais aos da `main`, salvo até 26 pixels isolados de suavização. Categorias abrem. Sem erro no console. |
+| CA11 | passou | Eventos corretos e sem repetição em toques seguidos. |
+
+Também passaram: três toques seguidos em "Pular vídeo" (nenhuma categoria abre), rever e pular três vezes, girar e redimensionar com o vídeo tocando, canvas do fundo indisponível ou falhando no meio (fica o escuro fixo e o vídeo segue), rede de 400 kbps e conexão interrompida no meio (abre os cartões). Os controles somem ao sair da seção.
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| média, reprova por ser critério de aceite | 1. O limite do vídeo ainda se percebe. **a)** Abertura, 0 a 2 s, em 1440x900 por `#impacto`: aparece um retângulo mais escuro, porque o fundo é um pouco mais claro que o vídeo (15, 20, 19 contra 11, 18, 16, na borda de cima). É a primeira imagem de quem chega. **b)** Cenas com linhas ou objetos até a borda: em 390x844, corte reto em cima e embaixo a 3, 33, 45 e 66 s; em 1920x1080, também nos lados a 33, 45, 66 e 81 s. A cor continua, mas o desenho para numa linha reta. | designer e frontend |
+| média | 2. No celular, "Perguntas" cobre os botões de pausa e tela cheia enquanto o vídeo entra na tela. Em 390x844, role até o topo da seção ficar entre 364 e 444px abaixo do topo da janela; em 360x740, entre 240 e 320px. "Pular vídeo" fica livre, e o vídeo ainda não toca nesse trecho. Causa: os controles não sobem acima do início do vídeo. Com o vídeo mais visível, não há sobreposição (mínimo de 6px). Em 768, 844 e no computador não acontece. | frontend |
+| baixa | 3. Em 844x390, quem chega por `#impacto` vê os controles e só uma faixa do vídeo, que não começa até a pessoa rolar um pouco. Segue a regra da spec. | frontend, opcional |
+| baixa | 4. Em 1440x900, quem chega por `#impacto` e não rola vê os controles sobre a segunda linha da frase de abertura ("gets complex.", a 3 s). Rolar até o vídeo caber inteiro resolve. Decorre do desvio aceito. | designer, opcional |
+
+Para a falha 1b, o PM pode aceitar o limite como desvio na spec, já que o vídeo não tem imagem além da borda. A 1a deve ser corrigida.
+
+### Problemas que já existiam
+
+- Sem canvas em toda a página (caso raro), o script do topo do site falha e a seção perde os cartões, também na `main`.
+
+### Não testado e por quê
+
+- Safari, iPhone e Firefox: não instalados. A fusão usa `mask-composite`; vale ver num iPhone antes de publicar.
+- Fluidez em aparelho real: só simulação de CPU lenta.
+- Girar já em tela cheia: o navegador de teste não permite.
+- Atuação e Liderança: sem comparação de pixels com a `main`; o diff não altera essas seções.
+- CA10: não repetido, porque os arquivos não mudaram.
+
 ## Reteste (rodada 2), 2026-12-29: aprovado
 
 Testado em Chromium (Playwright) na cópia de trabalho sobre `7fbf56a`, ainda sem commit. As seis ressalvas da rodada 1 foram resolvidas, sem falha nova. Fica uma observação baixa, que não impede publicar.

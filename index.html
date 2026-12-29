@@ -456,41 +456,60 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .catfoot b{color:var(--on);font-weight:600}
 .catcta{color:var(--mint);font-weight:600}
 @media (prefers-reduced-motion:reduce){.catcard{transition:none}}
-/* vídeo antes dos cartões: o JS mostra .hv e oculta .hvcards */
-.hv{max-width:max(320px,calc((100svh - 104px)*16/9));margin-inline:auto;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:var(--ink);display:flex;flex-direction:column}
+/* vídeo antes dos cartões: o JS mostra .hv e oculta .hvcards. Com .cena, a seção inteira vira a cena: o canvas .hvamb continua as cores do vídeo pelo painel */
+.hvamb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(#0b120e,#0c1d15 60%,#0a110d);transition:opacity 1.1s ease-in-out,visibility 0s 1.1s}
+.hvamb.on{opacity:1;visibility:visible;transition-delay:0s}
+/* o grão clareia o painel, mas não o vídeo, que fica por cima dele: na cena ele baixa até os dois tons se igualarem */
+#impacto::before{transition:opacity 1.1s ease-in-out}
+#impacto.cena::before{opacity:.35}
+#impacto .eyebrow{transition:color .6s}
+#impacto.cena .eyebrow{color:var(--on2)}
+#impacto.cena .in{max-width:none;padding-inline:0;padding-bottom:clamp(36px,4vw,56px)}
+#impacto.cena .ttl{padding-inline:var(--pad);margin-bottom:clamp(40px,4.4vw,60px)}
+.hv{position:relative;width:100%;max-width:max(320px,calc((100svh - 104px)*16/9));margin-inline:auto;display:flex;flex-direction:column}
 .hv[hidden],.hvmore[hidden]{display:none}
-.hvq{position:relative;aspect-ratio:16/9;min-height:0;background:var(--g0);cursor:pointer}
-.hvq video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
-.hvp{height:3px;background:var(--line2);flex:none}
-.hvp i{display:block;height:100%;background:var(--mint2);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s linear}
-.hvc{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none}
-.hv{position:relative;overflow:clip}
-/* pular fica no canto do vídeo e acompanha a rolagem, abaixo do menu fixo */
-.hvs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);transition:top .45s var(--ease);z-index:2;height:0;flex:none;display:flex;justify-content:flex-end;align-items:flex-start}
-.hvs .btn{margin:12px 12px 0 0;min-height:44px;padding:0 18px;line-height:1;white-space:nowrap;box-shadow:0 0 0 1px rgba(9,13,11,.45),0 4px 18px rgba(9,13,11,.35)}
-.hvs .btn:focus-visible{border-radius:999px;box-shadow:0 0 0 6px var(--page)}
-.hvcards.espera .catcard{pointer-events:none}
-/* menu recolhido na rolagem: o botão volta para o canto do vídeo */
-@media (max-width:999px){.fnav.hide~* .hvs{top:env(safe-area-inset-top,0px)}}
-@media (prefers-reduced-motion:reduce){.hvs{transition:none}}
-.hv.cheia .hvs{top:0;transition:none}.hv.cheia .hvs .btn{margin:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 0}
-/* tela estreita: pílula menor para não cobrir as cenas, com a mesma área de toque de 44px */
-@media (max-width:760px){.hv:not(.cheia) .hvs .btn{margin:0;padding:6px;background:none;border:0;box-shadow:none}
-.hv:not(.cheia) .hvs .btn span{display:flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;background:var(--on);font-size:12.5px;box-shadow:0 0 0 1px rgba(9,13,11,.45)}
-.hv:not(.cheia) .hvs .btn:focus-visible{outline:0}.hv:not(.cheia) .hvs .btn:focus-visible span{outline:2px solid var(--mint);outline-offset:2px;box-shadow:0 0 0 5px var(--page)}}
+.hvq{position:relative;aspect-ratio:16/9;min-height:0;cursor:pointer;--mx:10.5%}
+/* fusão longa e em curva, para o desenho se dissolver em vez de parar numa reta: 17% em cima, 12% embaixo e --mx nos lados. O rótulo da Volkswagen é o único que cai na faixa de cima: enquanto ele está na tela (.rot, posta pelo JS), uma elipse no canto esquerdo o mantém legível */
+@property --rot{syntax:"<number>";inherits:true;initial-value:0}
+.hvq{--rot:0;--fv:linear-gradient(transparent,rgba(0,0,0,.2) .7%,rgba(0,0,0,.7) 1.6%,#000 2.4%,#000 88%,rgba(0,0,0,.98) 89.68%,rgba(0,0,0,.92) 91.36%,rgba(0,0,0,.8) 93.04%,rgba(0,0,0,.64) 94.48%,rgba(0,0,0,.46) 95.68%,rgba(0,0,0,.27) 96.88%,rgba(0,0,0,.11) 98.08%,rgba(0,0,0,.03) 99.04%,transparent 100%);
+--fl:linear-gradient(90deg,transparent 0,rgba(0,0,0,.03) calc(var(--mx)*.08),rgba(0,0,0,.11) calc(var(--mx)*.16),rgba(0,0,0,.27) calc(var(--mx)*.26),rgba(0,0,0,.46) calc(var(--mx)*.36),rgba(0,0,0,.64) calc(var(--mx)*.46),rgba(0,0,0,.8) calc(var(--mx)*.58),rgba(0,0,0,.92) calc(var(--mx)*.72),rgba(0,0,0,.98) calc(var(--mx)*.86),#000 var(--mx),#000 calc(100% - var(--mx)),rgba(0,0,0,.98) calc(100% - var(--mx)*.86),rgba(0,0,0,.92) calc(100% - var(--mx)*.72),rgba(0,0,0,.8) calc(100% - var(--mx)*.58),rgba(0,0,0,.64) calc(100% - var(--mx)*.46),rgba(0,0,0,.46) calc(100% - var(--mx)*.36),rgba(0,0,0,.27) calc(100% - var(--mx)*.26),rgba(0,0,0,.11) calc(100% - var(--mx)*.16),rgba(0,0,0,.03) calc(100% - var(--mx)*.08),transparent 100%);
+--ft:linear-gradient(transparent 0%,rgba(0,0,0,.03) 1.36%,rgba(0,0,0,.11) 2.72%,rgba(0,0,0,.27) 4.42%,rgba(0,0,0,.46) 6.12%,rgba(0,0,0,.64) 7.82%,rgba(0,0,0,.8) 9.86%,rgba(0,0,0,.92) 12.24%,rgba(0,0,0,.98) 14.62%,#000 17%);
+--fr:radial-gradient(18% 6% at 17% 3.6%,rgba(0,0,0,var(--rot)) 62%,rgba(0,0,0,calc(var(--rot)*.85)) 72%,rgba(0,0,0,calc(var(--rot)*.5)) 82%,rgba(0,0,0,calc(var(--rot)*.18)) 91%,transparent);transition:--rot .5s}
+.hvq.rot{--rot:1}
+.hvq video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;
+-webkit-mask-image:var(--fv),var(--fl),var(--ft),var(--fr);-webkit-mask-composite:source-in,source-in,source-over,source-over;
+mask-image:var(--fv),var(--fl),var(--ft),var(--fr);mask-composite:intersect,intersect,add,add}
+/* controles soltos na cena: descansam logo abaixo do vídeo e, enquanto ele ainda está entrando na tela, acompanham a borda de baixo da janela */
+.hvc{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:2;align-self:center;display:flex;align-items:center;gap:8px;flex:none;padding-top:8px}
 .hvc .btn{min-height:44px;min-width:44px;padding:0 18px;justify-content:center;white-space:nowrap;line-height:1}
+.hvc .btn.o{background:rgba(9,13,11,.62);border-color:transparent;backdrop-filter:none}
+.hvc .btn.o:hover{background:rgba(9,13,11,.85)}
 .hvc .btn:focus-visible,.hvmore .btn:focus-visible{border-radius:999px}
+.hvc .btn:focus-visible{box-shadow:0 0 0 6px var(--page)}
 .hvc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hvc .hvi{padding:0}.hvc .hvpl{margin-left:auto}
+.hvc .hvi{padding:0}
 .hvc .hvi span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hvc [data-on="0"] .s1,.hvc [data-on="1"] .s0{display:none}
+/* progresso: um fio de luz sem trilho, que nasce do escuro e acende na ponta */
+.hvp{position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none}
+.hvp i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--mint2) 70%,#fff);box-shadow:0 0 8px rgba(134,217,168,.45);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s linear}
+.hvcards.espera .catcard{pointer-events:none}
 .hvmore{display:flex;justify-content:center;margin-top:28px}
 .hvmore .btn{min-height:44px;padding:0 20px;font-size:13px}
-.hv.cheia{max-width:none;width:100%;height:100%;border:0;border-radius:0;background:#000}
-.hv.cheia .hvq{flex:1;aspect-ratio:auto;background:#000}
-.hv.cheia .hvc{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
-@media (max-width:760px) and (orientation:portrait){.hv:not(.cheia){max-width:none;margin-inline:calc(var(--pad)*-1);border-inline:0;border-radius:0}}
-@media (max-width:560px) and (orientation:portrait){.hv:not(.cheia){margin-inline:-18px}}
+/* tela cheia: o vídeo puro, sem fusão */
+.hv.cheia{max-width:none;height:100%;background:#000}
+.hv.cheia .hvq{flex:1;aspect-ratio:auto}
+.hv.cheia .hvq video{-webkit-mask-image:none;mask-image:none}
+.hv.cheia .hvc .btn.o{background:rgba(255,255,255,.1)}
+.hv.cheia .hvc{padding-bottom:max(8px,env(safe-area-inset-bottom));bottom:0}
+/* celular em pé: o vídeo encosta nas bordas do painel e só se funde em cima e embaixo */
+@media (max-width:760px) and (orientation:portrait){.hvq{--mx:0px}.hv{max-width:none}}
+/* sobe para não ficar sob o botão flutuante de perguntas */
+@media (max-width:760px){.hv:not(.cheia) .hvc{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+/* enquanto só a ponta do vídeo entrou, o grupo ainda não tem como subir: fica só "Pular vídeo", que não cruza com "Perguntas" */
+.hvc .btn.o{transition:opacity .25s,visibility .25s}
+.hv.entra:not(.cheia) .hvc:not(:has(:focus-visible)) .btn.o{opacity:0;visibility:hidden}}
+@media (max-width:560px){#impacto.cena .ttl{padding-inline:18px}}
 @media (max-width:479px){.hvc .hvsm{padding:0}.hvc .hvsm span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .cs-desc{font-size:14px;color:var(--on2);max-width:620px;margin:10px auto 22px;text-align:center}
 #czsNav{margin-bottom:24px}
@@ -678,15 +697,16 @@ body.qlock{overflow:hidden}
 </section>
 
 <section class="panel green" id="impacto">
+  <canvas class="hvamb" id="hvamb" width="40" height="34" aria-hidden="true"></canvas>
   <div class="in">
     <div class="ttl rv"><span class="eyebrow">04 · Impacto</span><span class="s">complexidade real,</span><h2>histórias reais.</h2><p>Cada projeto teve sua complexidade, e minha ideia aqui no site não é te contar os mínimos detalhes de como eles correram, mas sim, te contextualizar da história. História completa, vamos marcar um café.</p></div>
     <div class="hv" id="hv" hidden>
-      <div class="hvs"><button class="btn" type="button" id="hvskip"><span>Pular vídeo</span></button></div>
       <div class="hvq" id="hvq"><video id="hvv" muted playsinline preload="none" aria-label="Vídeo: resultados dos projetos em 1 minuto e 48 segundos"></video></div>
-      <div class="hvp" aria-hidden="true"><i id="hvbar"></i></div>
       <div class="hvc">
+        <div class="hvp" aria-hidden="true"><i id="hvbar"></i></div>
+        <button class="btn" type="button" id="hvskip"><span>Pular vídeo</span></button>
         <button class="btn o hvsm" type="button" id="hvsom" data-on="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="s0" d="m16 9.5 5 5m0-5-5 5"/><path class="s1" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Ativar som</span></button>
-        <button class="btn o hvi hvpl" type="button" id="hvplay" data-on="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s0" d="M8 5.5v13l10.5-6.5z"/><path class="s1" d="M9 6v12M15 6v12"/></svg><span>Reproduzir</span></button>
+        <button class="btn o hvi" type="button" id="hvplay" data-on="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s0" d="M8 5.5v13l10.5-6.5z"/><path class="s1" d="M9 6v12M15 6v12"/></svg><span>Reproduzir</span></button>
         <button class="btn o hvi" type="button" id="hvfull" data-on="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="s1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Tela cheia</span></button>
       </div>
     </div>
@@ -699,7 +719,7 @@ body.qlock{overflow:hidden}
     const hvPode=!!document.createElement("video").canPlayType("video/mp4")&&"IntersectionObserver" in window;
     const hvVoltou=()=>[document.referrer,window.navigation?.activation?.from?.url].some(u=>{try{const x=new URL(u);return x.origin===location.origin&&x.pathname.startsWith("/cases/")}catch(e){return false}});
     const hvVisto=()=>{try{return sessionStorage.getItem("gp-video")==="1"}catch(e){return false}};
-    if(hvPode&&!hvVisto()&&!hvVoltou()&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true}
+    if(hvPode&&!hvVisto()&&!hvVoltou()&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true;document.getElementById("impacto").classList.add("cena");document.getElementById("hvamb").classList.add("on")}
     document.getElementById("hvmore").hidden=!hvPode;
     </script>
   </div>
@@ -1217,7 +1237,7 @@ const lembra=()=>{try{sessionStorage.setItem("gp-video","1")}catch(e){}};
 
 /* arquivo: só entra perto da seção */
 function fonte(){idioma=lingua();v.src=`/assets/video/impacto-v5-${idioma}-${tam}.mp4`}
-function carrega(){if(!ativo||v.hasAttribute("src"))return;tam=matchMedia("(max-width:760px)").matches?"540":"720";v.preload="metadata";v.poster=`/assets/img/impacto-v5-poster-${lingua()}.webp`;fonte()}
+function carrega(){if(!ativo||v.hasAttribute("src"))return;tam=matchMedia("(max-width:760px)").matches?"540":"720";v.preload="metadata";v.poster=`/assets/img/impacto-v5-poster-${lingua()}.webp`;luz.cartaz(v.poster);fonte()}
 function solta(){v.removeAttribute("src");v.removeAttribute("poster");v.preload="none";v.load()}
 addEventListener("dial:refresh",()=>{if(!ativo||!v.hasAttribute("src")||lingua()===idioma)return;
  pend=pend||v.currentTime;if(pend){v.removeAttribute("poster");v.preload="auto"}else v.poster=`/assets/img/impacto-v5-poster-${lingua()}.webp`;fonte();sinc()});
@@ -1234,16 +1254,59 @@ v.addEventListener("pause",()=>{clearTimeout(espera);ultPausa=performance.now();
 v.addEventListener("waiting",()=>{if(ativo&&!v.paused)vigia()});
 v.addEventListener("playing",()=>{clearTimeout(espera);if(ativo&&!iniciou){iniciou=true;ctrack("video_inicio")}});
 v.addEventListener("timeupdate",()=>{if(v.duration)barra.style.transform=`scaleX(${v.currentTime/v.duration})`});
+/* trecho do vídeo com o rótulo da Volkswagen, rente à borda de cima */
+["timeupdate","seeked"].forEach(e=>v.addEventListener(e,()=>quadro.classList.toggle("rot",v.currentTime>56.2&&v.currentTime<69.1)));
 v.addEventListener("ended",()=>abre("fim"));
 v.addEventListener("error",()=>{if(v.hasAttribute("src"))abre("erro")});
 v.addEventListener("volumechange",()=>rotulo(bSom,!v.muted,v.muted?"Ativar som":"Desativar som"));
 
-/* perto carrega; 60% visível toca; menos de 25% pausa. Carregar e tocar esperam a rolagem perder velocidade (duas medidas seguidas, a cada 120 ms), para não disparar em quem só passa pela seção pelo menu */
+/* a cena continua pelo painel: um quadro minúsculo do vídeo, espelhado para fora das bordas e desfocado, pinta o fundo da seção. Só trabalha com o vídeo tocando, na tela e fora da tela cheia, até 14 vezes por segundo */
+const secao=$("impacto"),amb=$("hvamb"),luz=(()=>{
+ const tela=(c=document.createElement("canvas"))=>c.getContext("2d");
+ const fim=tela(amb),red=tela(),cru=tela(),pas=tela();if(!fim||!red||!cru||!pas)return{mede(){},liga(){},recomeca(){},cartaz(){}};
+ const L=40;let W=0,H=0,r=null,topo=0,novo=true,ult=0,marca=0,falhou=false,cartaz=null,antes=null;
+ red.canvas.width=160;red.canvas.height=90;
+ /* posição do vídeo dentro do painel, na escala do canvas: o vídeo mede sempre 40 pontos de largura */
+ function mede(){if(!ativo||cheia())return;const p=secao.getBoundingClientRect(),q=quadro.getBoundingClientRect(),h=secao.querySelector(".ttl").getBoundingClientRect();if(!q.width||!p.width)return;
+  const e=L/q.width,w=Math.max(8,Math.round(p.width*e)),a=Math.max(8,Math.round(p.height*e));r={x:(q.left-p.left)*e,y:(q.top-p.top)*e,w:L,h:q.height*e};topo=(h.bottom-p.top)*e;
+  if(w!==W||a!==H){W=w;H=a;for(const c of[fim,cru,pas]){c.canvas.width=W;c.canvas.height=H}novo=true}
+  pinta()}
+ /* desfoque por carimbos (1-4-6-4-1): não depende de filter, que o Safari não tem no canvas */
+ const carimba=(de,para,dx,dy)=>{let s=0;for(const[d,p]of[[0,6],[-1,4],[1,4],[-2,1],[2,1]]){s+=p;para.globalAlpha=p/s;para.drawImage(de.canvas,d*dx,d*dy)}para.globalAlpha=1};
+ function pinta(){if(!r||falhou||!ativo)return;const f=v.readyState>1&&!v.seeking?v:cartaz;if(!f)return;
+  /* do pôster para o primeiro quadro o vídeo troca de uma vez: o fundo acompanha, sem misturar os dois */
+  if(f===v&&antes!==v&&v.currentTime<1)novo=true;antes=f;
+  try{red.drawImage(f,0,0,160,90)}catch(e){falhou=true;fim.clearRect(0,0,W,H);return}
+  const ix=r.w*.08,iy=r.h*.12,X=[[0,r.x+ix,1],[r.x+ix,r.w-2*ix,0],[r.x+r.w-ix,W-r.x-r.w+ix,1]],Y=[[0,r.y+iy,1],[r.y+iy,r.h-2*iy,0],[r.y+r.h-iy,H-r.y-r.h+iy,1]];
+  cru.globalAlpha=novo?1:.5;novo=false;cru.imageSmoothingQuality="medium";
+  /* fora do vídeo entra o reflexo da borda mais próxima, esticado: só a faixa dos últimos 5% da cena, para a cor seguir a da emenda e não clarear de novo depois dela. A faixa avança um pouco para dentro (ix, iy), escondida pelo vídeo, para o desfoque não vazar o miolo da cena */
+  X.forEach(([x,w,ex],i)=>Y.forEach(([y,h,ey],j)=>{if(w<=.01||h<=.01)return;
+   const sw=ex?8:134.4,sh=ey?4:68.4;
+   cru.save();cru.translate(ex?(i?x+w:x+w):x,ey?y+h:y);cru.scale(ex?-1:1,ey?-1:1);
+   cru.drawImage(red.canvas,ex?i&&160-sw:12.8,ey?j&&90-sh:10.8,sw,sh,0,0,w,h);cru.restore()}));
+  carimba(cru,pas,1,0);carimba(pas,fim,0,1);carimba(fim,pas,2,0);carimba(pas,fim,0,2);
+  /* teto de brilho atrás do título: só segura os claros (telas brancas), sem apagar a cor da cena */
+  const vao=r.y-topo,g=fim.createLinearGradient(0,0,0,r.y);g.addColorStop(0,"#26302b");g.addColorStop(Math.max(0,(topo+vao*.1)/r.y),"#343f39");g.addColorStop(1,"#fff");
+  fim.globalCompositeOperation="darken";fim.fillStyle=g;fim.fillRect(0,0,W,r.y);fim.globalCompositeOperation="source-over";
+  const b=fim.createLinearGradient(0,0,0,H),n=y=>Math.min(1,Math.max(0,y/H));b.addColorStop(0,"rgba(9,13,11,.55)");b.addColorStop(n(topo),"rgba(9,13,11,.3)");b.addColorStop(n(r.y),"rgba(9,13,11,0)");b.addColorStop(n(r.y+r.h),"rgba(9,13,11,0)");b.addColorStop(1,"rgba(9,13,11,.55)");
+  fim.fillStyle=b;fim.fillRect(0,0,W,H)}
+ const pede=v.requestVideoFrameCallback?f=>v.requestVideoFrameCallback(f):requestAnimationFrame,solta=v.cancelVideoFrameCallback?n=>v.cancelVideoFrameCallback(n):cancelAnimationFrame;
+ function passo(){marca=0;if(v.paused||!ativo||falhou||cheia())return;const t=performance.now();if(t-ult>=68){ult=t;pinta()}marca=pede(passo)}
+ function liga(){if(marca)solta(marca);marca=0;passo()}
+ v.addEventListener("playing",liga);["loadeddata","seeked"].forEach(e=>v.addEventListener(e,()=>{if(!cheia())pinta()}));
+ new ResizeObserver(mede).observe(secao);
+ return{mede,liga,recomeca(){novo=true},cartaz(u){const i=new Image;i.onload=()=>{cartaz=i;pinta()};i.src=u}}})();
+
+/* perto carrega; 60% visível toca (menos em tela larga, ver limiar); menos de 25% pausa. Carregar e tocar esperam a rolagem perder velocidade (duas medidas seguidas, a cada 120 ms), para não disparar em quem só passa pela seção pelo menu */
 const assenta=(lim,f)=>{let t=0,y=0,n=0;const mede=()=>{y=scrollY;t=setTimeout(olha,120)},olha=()=>{n=Math.abs(scrollY-y)>innerHeight*lim?0:n+1;if(n<2)mede();else f()};return()=>{clearTimeout(t);n=0;mede()}};
 let razao=0,tv=0;
-const chegou=assenta(.3,()=>{if(perto)carrega()}),parouNele=assenta(.06,()=>{if(razao>=.59){vis=true;sinc()}});
+/* em tela larga o vídeo é quase da altura da janela: ali basta ele ocupar 38% dela, para começar também em quem chega pelo menu, com o título ainda à vista */
+const limiar=()=>Math.min(.59,innerHeight*.38/(quadro.offsetHeight||1));
+const chegou=assenta(.3,()=>{if(perto)carrega()}),parouNele=assenta(.06,()=>{if(razao>=limiar()){vis=true;sinc()}});
 new IntersectionObserver(es=>{perto=es[es.length-1].isIntersecting;chegou()},{rootMargin:"100% 0px"}).observe(hv);
-new IntersectionObserver(es=>{razao=es[es.length-1].intersectionRatio;clearTimeout(tv);if(razao<.25)tv=setTimeout(()=>{vis=false;sinc()},150);parouNele()},{threshold:[0,.25,.6]}).observe(quadro);
+new IntersectionObserver(es=>{razao=es[es.length-1].intersectionRatio;clearTimeout(tv);if(razao<.25)tv=setTimeout(()=>{vis=false;sinc()},150);parouNele()},{threshold:[0,.25,.35,.4,.45,.5,.55,.6]}).observe(quadro);
+/* no celular, som, pausa e tela cheia só aparecem quando já cabem acima de "Perguntas": 72px do CSS mais 52px do grupo */
+new IntersectionObserver(es=>{const e=es[es.length-1];hv.classList.toggle("entra",!e.isIntersecting&&e.boundingClientRect.top>0)},{rootMargin:"0px 0px -124px 0px"}).observe(quadro);
 document.addEventListener("visibilitychange",sinc);
 
 /* em que quarto do vídeo a pessoa pulou */
@@ -1261,12 +1324,13 @@ async function abre(motivo){
  if(cheia()){await sai();await quadros()}
  const foco=motivo==="pulou"||hv.contains(document.activeElement);
  let c=hv.getBoundingClientRect();const anima=!reduce&&motivo!=="volta"&&!document.hidden&&c.bottom>0&&c.top<innerHeight;
+ amb.classList.remove("on");
  if(anima)await hv.animate([{opacity:1},{opacity:0}],{duration:260,easing:"ease-out",fill:"forwards"}).finished;
  c=hv.getBoundingClientRect();
  /* quem já passou da seção mantém a leitura de baixo parada; os demais, o título */
  const passou=motivo!=="pulou"&&c.bottom<innerHeight*.35,ref=passou?$("conteudo"):$("impacto"),y0=ref.getBoundingClientRect().top,h0=palco.offsetHeight;
  raiz.style.overflowAnchor="none";
- ativo=false;hv.hidden=true;cards.hidden=false;if(motivo!=="volta")segura(1060);
+ ativo=false;hv.hidden=true;cards.hidden=false;secao.classList.remove("cena");if(motivo!=="volta")segura(1060);
  const d=ref.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy({top:d,behavior:"instant"});
  hv.getAnimations().forEach(a=>a.cancel());solta();barra.style.transform="";
  const um=grade.firstElementChild;
@@ -1277,7 +1341,7 @@ async function abre(motivo){
  saindo=false;setTimeout(()=>{raiz.style.overflowAnchor=""},anima?1000:100)}
 function reve(){
  if(ativo)return;ctrack("video_rever");ativo=true;vis=true;parou=iniciou=false;pend=0;
- raiz.style.overflowAnchor="none";cards.hidden=true;hv.hidden=false;hv.scrollIntoView({block:"center",behavior:"instant"});
+ raiz.style.overflowAnchor="none";cards.hidden=true;hv.hidden=false;secao.classList.add("cena");amb.classList.add("on");luz.recomeca();luz.mede();hv.scrollIntoView({block:"center",behavior:"instant"});
  toca();bSkip.focus({preventScroll:true});
  if(!reduce)hv.animate([{opacity:0},{opacity:1}],{duration:700,easing:EASE});
  setTimeout(()=>{raiz.style.overflowAnchor=""},100)}
@@ -1287,7 +1351,7 @@ const pede=hv.requestFullscreen||hv.webkitRequestFullscreen;
 async function sai(){try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();else await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
 async function telaCheia(){if(cheia())return sai();
  try{if(pede){await pede.call(hv);if(matchMedia("(pointer:coarse)").matches)await screen.orientation?.lock?.("landscape")}else v.webkitEnterFullscreen()}catch(e){}}
-const mudouTela=()=>{const f=cheia();hv.classList.toggle("cheia",f&&!v.webkitDisplayingFullscreen);rotulo(bFull,f,f?"Sair da tela cheia":"Tela cheia");if(!f)setTimeout(sinc,300)};
+const mudouTela=()=>{const f=cheia();hv.classList.toggle("cheia",f&&!v.webkitDisplayingFullscreen);rotulo(bFull,f,f?"Sair da tela cheia":"Tela cheia");if(!f){setTimeout(sinc,300);luz.mede();luz.liga()}};
 ["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,mudouTela));
 v.addEventListener("webkitbeginfullscreen",mudouTela);
 /* o iPhone pausa sozinho ao fechar a tela cheia: essa pausa não é da pessoa */
