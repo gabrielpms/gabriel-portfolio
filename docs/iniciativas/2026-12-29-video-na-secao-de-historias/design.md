@@ -9,9 +9,11 @@ Durante o vídeo, a seção inteira é a cena. O vídeo não tem moldura, e o qu
 - **Fundo (`.hvamb`):** canvas de cerca de 40 pontos de largura, ampliado para o painel todo. Recebe os últimos 5% de cada borda do vídeo, espelhados e esticados para fora, com desfoque. Usar só a borda evita que a cor clareie de novo depois da emenda.
 - **Título:** um teto de brilho segura os claros atrás do texto e não altera a cor das cenas escuras. O rótulo "04 · Impacto" passa de `--on3` para `--on2` enquanto há vídeo.
 - **Fusão (`mask-image`):** longa e em curva suave de dez pontos, para o desenho se dissolver em vez de parar numa reta: 17% em cima, 12% embaixo e 10,5% nos lados. No celular em pé não há fusão lateral: o vídeo encosta nas bordas do painel.
-- **Rótulo da Volkswagen:** é o único texto dentro da faixa de cima. De 56,2 a 69,1 s (classe `.rot`), uma elipse no canto esquerdo suspende a fusão longa ali e o mantém legível. Se o vídeo for reeditado, esse trecho precisa ser revisto.
+- **Rótulo da Volkswagen:** é o único texto dentro da faixa de cima. De 66,2 a 79,1 s (classe `.rot`), uma elipse no canto esquerdo suspende a fusão longa ali e o mantém legível. Se o vídeo for reeditado, esse trecho precisa ser revisto.
 - **Tom na abertura:** o grão do painel clareava só o fundo, porque o vídeo fica por cima dele. Na cena, o grão baixa para 35% e os tons se igualam. O fundo também troca do pôster para o primeiro quadro de uma vez, junto com o vídeo.
 - **Tela cheia:** vídeo puro, sem fusão nem efeito.
+
+- **Rodada 3:** o filme passou a 118 s, com a cena nova da Flutter de 13 a 35 s (`impacto-v6-*`). Todo o texto dela, inclusive o rótulo, está fora das faixas de fusão, então não precisa de suspensão.
 
 ## Controles
 

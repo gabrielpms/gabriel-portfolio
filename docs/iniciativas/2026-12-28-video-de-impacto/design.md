@@ -1,6 +1,6 @@
 # Design: vídeo de impacto
 
-Filme de 108 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
+Filme de 118 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
 
 ## Conceito
 
@@ -12,7 +12,7 @@ Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, 
 | --- | --- | --- |
 | 1. O emaranhado | 66 fios em 3D crescem, a câmera gira e recua. Em 6 s tudo congela e só a câmera avança | As pontas puxam o nó até virar linha |
 | 2. A tese | A luz corre pela linha e as letras nascem dela: a frase para cima, "valor." para baixo | A câmera corre para a direita e a linha dobra em corredor |
-| 3. Flutter | 620 pontos se acumulam na porta. Cada celular que sobe libera mais pontos | A câmera atravessa os celulares e a porta. O número ocupa a tela |
+| 3. Flutter | 620 pontos se acumulam na porta, que vira celular. Quatro ações: e-mail que vira rosto, verificação que separa os caminhos, passos que se encaixam, digital que acende sete dias | O anel sai pela esquerda e o fio vira uma das cinco linhas |
 | 4. Santander Way | Cinco linhas e cinco telas, vista explodida, um aparelho. Recuo até um campo de milhares | Mergulho no campo. O fio sobe e vira garrafa |
 | 5. Wine | A página abre como janela a partir da garrafa. Etiquetas se ligam ao perfil | A página sai pela direita e o fio se parte em 46 linhas soltas |
 | 6. GetNinjas | Linhas corais entram, viram e saem sem se encontrar. A vitrine sobe, a câmera chega perto e a negociação acontece mensagem a mensagem. Na aprovação os fios se ligam em menta, a câmera recua, quatro peças se encaixam no aparelho, e as linhas viram um feixe menta que liga clientes e profissionais | O aparelho recua até o ponto de fuga e o feixe se abre nas pistas da estrada |
@@ -150,6 +150,27 @@ Pedido do Gabriel: animar a interface da Volkswagen. A cena 7 ganhou 7 segundos 
 
 **Ajustes do QA (2026-12-29):** "Um só produto." entra em 28,0 s e sai a partir de 30,4 s, completa por cerca de 1,8 s, com o +30% nos mesmos tempos. O rótulo da Volkswagen subiu de y 82 para 46, para não encostar no retrato. Foram renderizados de novo os quadros 838 a 930 e 1700 a 2081 nos dois idiomas e 2887 a 3031 em português; a trilha não mudou.
 
+## Sexta versão
+
+Pedido do Gabriel: contar a Flutter como uma série de ações, com os números novos. A cena vale de 13 a 35 s e o resto andou 10.
+
+| Instante | O que aparece |
+| --- | --- |
+| 13,7 a 16,7 s | Corredor cheio e a frase da abertura. A porta cresce e vira o celular |
+| 17,0 a 21,8 s | O envelope se desfaz em pontos, que formam a malha de um rosto. A leitura desce, o escudo confirma e entra −83% |
+| 21,8 a 26,5 s | Em cada cem pontos, 17 já têm conta e batem em "Criar conta". Em 23,7 s o nó central acende e leva cada um ao seu cartão |
+| 26,5 a 31,5 s | Quatro passos soltos se encaixam no trilho. A cada encaixe o relógio cai, de 2min45s a 1min35s. Entram +24% e +13% |
+| 31,5 a 35,0 s | Toque, leitura da digital e cadeado aberto. Sete arcos se acendem em volta do aparelho |
+| 35,0 a 36,3 s | Passagem para o Santander |
+
+- **Uma câmera só:** corre para a direita de um momento ao outro. O fio vira anel do rosto, caminho, trilho e anel dos sete dias. Cada momento começa coral e termina menta.
+- **Rosto:** superfície calculada por fórmula, só linhas e pontos. Nenhuma foto.
+- **Interface:** aparelhos, cartões e ícones são desenhados em código e fictícios. Os quatro passos levam recortes das capturas do site, escolhidos longe da marca.
+- **Letra:** números de 210 a 252 px (138 px na linha dos três), legendas de 47 a 58 px. Texto dentro da área livre das fusões da página, inclusive o rótulo, que nesta cena fica em y 214.
+- **Tempo de leitura:** o menor é o do +13%, 2,1 s.
+- **Tempo no código:** a cena está em `acesso.js` e vale de 13 a 36,3 s. Depois dela, `frame()` desconta 10 segundos (`FLSH`); na trilha, `B`. Os instantes das seções anteriores são os de cada versão.
+- **Quadros:** até o 389, os da quinta versão; do 1089 em diante, os mesmos com 300 a mais. Só o meio foi renderizado: `node exportar.js <pasta> pt 16 4 13 36.3`.
+
 ## Leitura e acessibilidade
 
 - Cada resultado fica parado por 2 segundos ou mais.
@@ -165,6 +186,7 @@ Pedido do Gabriel: animar a interface da Volkswagen. A cena 7 ganhou 7 segundos 
 | `prototipo/index.html` | Página, `window.seek(segundos)`, `window.DURATION` e reprodução |
 | `prototipo/engine.js` | Câmera, telas em perspectiva, luz, texto e números |
 | `prototipo/cenas.js` | As cenas e as passagens do fio |
+| `prototipo/acesso.js` | Flutter: rosto, fluxo, passos, biometria, textos e relógio |
 | `prototipo/negociacao.js` | Negociação simulada: aparelho, balões, cartão, fios e relógio |
 | `prototipo/coops.js` | Coops: mesa, cartas, leitura da IA, decks e relógio |
 | `prototipo/central.js` | Volkswagen: painel curvo, camadas, carro, celular, placas e relógio |
@@ -185,12 +207,12 @@ NODE_PATH=$(npm root -g) node exportar.js /tmp/video/frames pt   # ou en
 python3 trilha.py /tmp/video/t.wav
 cd /tmp/video
 VF="scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"
-CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 5000k -maxrate 18M -bufsize 24M"
+CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 4500k -maxrate 18M -bufsize 24M"
 ffmpeg -y -framerate 30 -i frames/f%05d.jpg -vf "$VF" $CO -pass 1 -an -f null /dev/null
-ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 108 -movflags +faststart video.mp4
+ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 118 -movflags +faststart video.mp4
 ```
 
-A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 44,7 a 53 s, de 55,7 a 70,4 s e de 72,7 a 86,6 s foram 16, porque há texto ou cartas em movimento rápido.
+A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 13 a 36,3 s, de 54,7 a 63 s, de 65,7 a 80,4 s e de 82,7 a 96,6 s foram 16, porque há texto ou cartas em movimento rápido.
 
 A terceira versão reaproveitou os quadros da segunda: até o 1340 com o mesmo número, e do 1590 em diante com 180 a mais. Só o trecho da negociação foi renderizado: `node exportar.js <pasta> pt 16 4 44.7 53`.
 

@@ -3,11 +3,11 @@
 Uso: python3 trilha.py saida.wav   (depois: ffmpeg ajusta para -16 LUFS, ver design.md)"""
 import sys, wave
 import numpy as np
-SR=48000; DUR=108.0; S=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
+SR=48000; DUR=118.0; S=0.0; B=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
 dry=np.zeros((N,2)); wet=np.zeros((N,2)); duck=np.ones(N)
 f=lambda m:440*2**((m-69)/12)
 def put(sig,t,g=1.,pan=0.,rev=.25):
-    i=int((t+S)*SR)  # S desloca o relógio das cenas que vieram depois da GetNinjas, da negociação e da Coops
+    i=int((t+S+B)*SR)  # B é a cena da Flutter, que cresceu 10 s: vale do Santander em diante. S desloca o relógio das cenas que vieram depois da GetNinjas, da negociação e da Coops
     if i>=N: return
     sig=sig[:N-i]; a=(pan+1)*np.pi/4; st=np.stack([sig*np.cos(a),sig*np.sin(a)],1)*g
     dry[i:i+len(sig)]+=st*(1-rev*.5); wet[i:i+len(sig)]+=st*rev
@@ -42,7 +42,7 @@ def hit(t,ms,g=1.,low=26):
 def kicks(a,b,step=.5,g=.62):
     t=a
     while t<b-1e-6:
-        put(kick(),t,g,0,.05); i=int((t+S)*SR); n=int(.3*SR); e=min(N,i+n); duck[i:e]=np.minimum(duck[i:e],(.45+.55*np.linspace(0,1,n)**.7)[:e-i]); t+=step
+        put(kick(),t,g,0,.05); i=int((t+S+B)*SR); n=int(.3*SR); e=min(N,i+n); duck[i:e]=np.minimum(duck[i:e],(.45+.55*np.linspace(0,1,n)**.7)[:e-i]); t+=step
 # ---- 1: camadas fora de compasso, cada uma no próprio relógio
 for k,(m,per,st,pn) in enumerate([(50,.47,.3,-.5),(57,.61,1.2,.5),(53,.383,2.0,-.8),(62,.53,2.7,.8),(64,.29,3.3,0),(69,.347,3.9,-.4),(75,.233,4.5,.5),(61,.417,4.9,.2)]):
     t=st
@@ -71,12 +71,42 @@ def bed(a,seq,arp=.055,bass=.24,pg=.42,fc=1500,oct=12,step=.125,dl=2.):
 def hats(a,b,g=.05):
     t=a
     while t<b: put(hat(),t+.25,g,.25,.1); put(hat(.03),t+.125,g*.4,-.3,.1); put(hat(.03),t+.375,g*.4,-.3,.1); t+=.5
-# ---- 3: Flutter
-hit(13.0,[62,69],.6); bed(13,['Dm','Bb','F'],.045,.20,.38,1100); kicks(13,19); hats(15,19,.04)
-for k,(t0,m) in enumerate(zip([15.5,16.5,17.5,18.5],[69,72,76,81])): put(whoosh(.5,True,500,4000),t0-.35,.09,-.3+k*.2,.3); put(bell(m,2),t0+.05,.16,-.3+k*.2,.55); put(bell(m-12,1.5),t0+.05,.08,0,.4)
-put(whoosh(1.5,True,250,7000),19.0,.26,0,.4); put(pad(CH['C'],1.7,.2,.2,2200),19,.4,0,.4)
-hit(20.5,[62,69,74,81],1.0); bed(20.5,['Dm','Bb'],.05,.22,.42,1900,dl=2.); kicks(20.5,24.5); hats(20.5,24.5)
-hit(23.0,[65,72,77],.55); put(pad(CH['C'],.8,.05,.3,1900),24.4,.4); put(whoosh(1.1,True),24.3,.15,.3,.4)
+# ---- 3: Flutter. abertura no corredor e quatro ações, cada uma do coral para a menta
+def tick(t,pan,g=.035): put(bp(rg.normal(size=int(.02*SR)),1800,5200)*np.exp(-T(.02)*260),t,g*3,pan,.12)
+hit(13.0,[62,69],.6); bed(13,['Dm','Bb'],.045,.20,.38,1100); kicks(13,16.5); hats(14.5,16.5,.035)
+for i in range(9): put(pluck([57,62,65][i%3],.2,.7),14.6+i*.23+.05*np.sin(i*7),.05,.5-.1*i,.35)      # gente batendo na porta
+put(whoosh(1.1,True,250,7000),16.6,.22,.1,.4)
+# 1. e-mail que se desfaz, leitura do rosto, escudo
+hit(17.5,[57,65],.5); bed(17.5,['Gm'],.0,.16,.40,1100,dl=2.); kicks(17.5,19,1.,.45)
+for i in range(4): tick(17.7+i*.13,.4,.05)
+put(whoosh(.8,False,500,6500),18.2,.13,.4,.45)
+for i in range(18): put(pluck(86-[0,3,5,7,10,12][i%6]-i//6*2,.14,.5),18.26+i*.036,.036,.1+.5*np.sin(i*2.1),.5)
+t=T(.62); put(np.sin(2*np.pi*np.cumsum(480+900*(t/.62)**1.5)/SR)*(.55+.45*np.sin(2*np.pi*16*t))*np.minimum(1,t/.05)*np.minimum(1,(.62-t)/.06),19.0,.055,.35,.55)
+hit(19.65,[65,69,74,77],.8,29); put(bell(86,2.2),19.78,.10,.4,.6); bed(19.5,['F'],.05,.22,.42,1900,dl=2.2); kicks(19.5,21.5); hats(19.5,21.5,.045)
+def pan_(t,g=.14): put(whoosh(.9,True,300,6500),t-.12,g,-.3,.35); put(whoosh(.6,False,300,5200),t+.42,g*.6,.3,.35)
+pan_(21.78)
+# 2. gente que já tinha conta bate na tela errada; a verificação abre o caminho certo
+put(boom(26,1.6),22.4,.25,0,.3); bed(22.0,['Dm'],.0,.18,.40,1200,dl=1.7); kicks(22.5,23.5,.5,.45)
+for i,t0 in enumerate([22.35,22.52,22.74,22.98,23.12,23.34,23.5]): put(pluck([50,51][i%2]+12,.16,2.2),t0,.10,.5,.2)
+hit(23.72,[62,69,74,77,81],.85,26); bed(24.0,['Bb'],.055,.22,.42,1900,dl=2.4); kicks(24,26.5); hats(24,26.5,.05)
+for i in range(12): put(pluck([69,74,77,81][i%4],.24,.7),24.0+i*.1875,.06,.2+.4*(i%2),.4)              # cada um no seu caminho
+pan_(26.5)
+# 3. quatro passos: soltos, depois um encaixe por vez, com o relógio caindo
+put(pad(CH['Gm'],1.2,.2,.4,1200),26.9,.42,0,.45)
+for i in range(9): tick(27.0+i*.0833,.3*(-1)**i,.045)
+for k,(t0,m) in enumerate(zip([27.72,28.06,28.40,28.74],[65,69,72,77])):
+    put(kick(),t0+.05,.40,0,.05); put(pluck(m+12,.3,2.),t0+.05,.16,-.5+k*.33,.3); put(bell(m,1.6),t0+.05,.11,-.5+k*.33,.5)
+    for j in range(5): put(pluck(84-j*2,.09,.4),t0+.06+j*.05,.035,-.4,.2)                                # segundos que voltam
+hit(29.3,[69,72,77,81],.85,29); bed(29.5,['F'],.055,.24,.44,2000,dl=2.); kicks(29.5,31.5); hats(29.5,31.5,.05)
+for i in range(4): put(pluck([77,81,84,89][i],.3,.7),29.85+i*.36,.06,-.5+i*.33,.45)
+pan_(31.46)
+# 4. toque, leitura da digital, cadeado e sete dias
+put(pad(CH['Bb'],1.5,.3,.4,1200),31.7,.42,0,.45); kicks(32,32.5,.5,.45); tick(32.55,.3,.10); put(boom(29,1.2),32.57,.18,0,.3)
+t=T(.33); put(np.sin(2*np.pi*np.cumsum(600+800*(t/.33))/SR)*np.minimum(1,t/.03)*np.minimum(1,(.33-t)/.04),32.57,.045,.3,.5)
+hit(32.92,[62,69,74],.6); bed(33.0,['C'],.045,.22,.42,2000,dl=2.); kicks(33,35); hats(33,35,.05)
+for i,m in enumerate([67,69,72,74,76,79,84]): put(bell(m,1.5),32.97+i*.13,.095,-.5+i*.16,.5); put(pluck(m+12,.2,.6),32.97+i*.13,.05,-.5+i*.16,.4)
+pan_(34.95,.12)
+B=10.0  # daqui em diante, tudo como na quinta versão, 10 s depois
 # ---- 4: Santander. cinco vozes soltas que se alinham em 29
 for k,(m,per) in enumerate([(62,.41),(65,.55),(69,.47),(72,.37),(57,.63)]):
     t=25.3+k*.2
@@ -101,7 +131,6 @@ put(whoosh(.9,True,400,4500),42.75,.10,.4,.4); put(bell(74,1.8),43.5,.11,.4,.55)
 put(whoosh(.9,True,300,5200),45.05,.14,0,.4)
 # negociação simulada: digitação em estalos baixos, cliente à direita e mais agudo, profissional à esquerda
 kicks(46,51.5,1.,.36)
-def tick(t,pan,g=.035): put(bp(rg.normal(size=int(.02*SR)),1800,5200)*np.exp(-T(.02)*260),t,g*3,pan,.12)
 for a,b,pn in [(45.3,45.55,.45),(46.14,46.62,-.45),(47.34,47.72,.45)]:
     t=a
     while t<b: tick(t,pn); t+=.085
@@ -117,7 +146,7 @@ for k,m in enumerate([65,69,72,77]):  # encaixes
     put(kick(),46.0+k*.25,.34,0,.05); put(pluck(m+12,.3,2.),46.0+k*.25,.15,[-.5,-.5,.5,.5][k],.3); put(bell(m,1.6),46.0+k*.25,.10,[-.5,-.5,.5,.5][k],.5)
 hit(46.5,[65,69,77],.8); hit(47.0,[69,72,77,81],.95,29); bed(46,['F','C'],.05,.23,.44,1900); kicks(46,49.5); hats(46.5,49.5,.045)
 put(whoosh(1.0,True,250,7000),49.1,.19,0,.4)
-# ---- 7: Futuro, estrada e central da Volkswagen. tempo do filme
+# ---- 7: Futuro, estrada e central da Volkswagen
 S=0.0
 hit(56.0,[57,64],.6); put(whoosh(1.3,True,200,3000),56.3,.10,0,.4)
 bed(56,['Dm'],.045,.24,.34,1300); kicks(56,58.5,.5,.62); hats(56,58.5,.05)

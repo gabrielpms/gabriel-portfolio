@@ -43,9 +43,9 @@ Arquivos, com nomes definitivos por causa do cache de um ano:
 
 | Arquivo | Uso |
 | --- | --- |
-| `assets/video/impacto-v5-pt-720.mp4`, `assets/video/impacto-v5-en-720.mp4` | tablet e computador |
-| `assets/video/impacto-v5-pt-540.mp4`, `assets/video/impacto-v5-en-540.mp4` | telas de até 760px |
-| `assets/img/impacto-v5-poster-pt.webp`, `assets/img/impacto-v5-poster-en.webp` | pôster |
+| `assets/video/impacto-v6-pt-720.mp4`, `assets/video/impacto-v6-en-720.mp4` | tablet e computador |
+| `assets/video/impacto-v6-pt-540.mp4`, `assets/video/impacto-v6-en-540.mp4` | telas de até 760px |
+| `assets/img/impacto-v6-poster-pt.webp`, `assets/img/impacto-v6-poster-en.webp` | pôster |
 
 ## Critérios de aceite
 
