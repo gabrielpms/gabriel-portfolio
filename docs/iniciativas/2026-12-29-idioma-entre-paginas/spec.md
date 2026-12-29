@@ -40,3 +40,4 @@ O idioma com que a página abre em português também é salvo em `gp-lang`, com
 - O link com `#pt` ou `#en` passa a valer como escolha de idioma até a pessoa trocar.
 - Rodada 2, depois do QA: salvar o português piorava a recarga de quem abriu com `#pt` e trocou no botão. O botão passa a tirar `#pt` ou `#en` da URL (CA7). O `lang` errado da página inicial já existia e entra junto (CA8).
 - Voltar pelo navegador até uma página aberta com `#pt`, depois de trocar o idioma em outra página, segue a URL e abre em português. Aceito: tirar o idioma da URL já na abertura impediria copiar o link com o idioma. O CA7 vale para a troca feita na própria página.
+- Mesmo caso com a troca na própria página, quando a entrada anterior do histórico ainda tem `#pt` e a pessoa recarrega: também aceito.
