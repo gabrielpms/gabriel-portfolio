@@ -22,7 +22,9 @@ O idioma com que a página abre em português também é salvo em `gp-lang`, com
 - [ ] CA3: primeira visita sem `#` continua em inglês, e `#en` continua levando ao inglês nas páginas seguintes, mesmo com português salvo.
 - [ ] CA4: o botão PT/EN continua mandando na escolha das páginas seguintes.
 - [ ] CA5: com `localStorage` bloqueado, a página abre no idioma da URL, sem erro no console.
-- [ ] CA6: a mudança é a mesma nas 16 páginas e nada mais muda nelas.
+- [ ] CA6: a mudança é a mesma nas 16 páginas, fora o CA8, que é só da página inicial, e nada mais muda nelas.
+- [ ] CA7: abrir com `#pt` ou `#en`, trocar no botão PT/EN e recarregar (ou voltar pelo navegador) mantém a escolha do botão, nesta página e nas seguintes.
+- [ ] CA8: a página inicial em português tem `lang="pt-BR"` já na abertura.
 
 ## Quem participa
 
@@ -36,3 +38,4 @@ O idioma com que a página abre em português também é salvo em `gp-lang`, com
 ## Decisões e suposições
 
 - O link com `#pt` ou `#en` passa a valer como escolha de idioma até a pessoa trocar.
+- Rodada 2, depois do QA: salvar o português piorava a recarga de quem abriu com `#pt` e trocou no botão. O botão passa a tirar `#pt` ou `#en` da URL (CA7). O `lang` errado da página inicial já existia e entra junto (CA8).
