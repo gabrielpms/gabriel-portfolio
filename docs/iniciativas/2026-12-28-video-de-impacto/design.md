@@ -12,7 +12,7 @@ Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, 
 | --- | --- | --- |
 | 1. O emaranhado | 66 fios em 3D crescem, a câmera gira e recua. Em 6 s tudo congela e só a câmera avança | As pontas puxam o nó até virar linha |
 | 2. A tese | A luz corre pela linha e as letras nascem dela: a frase para cima, "valor." para baixo | A câmera corre para a direita e a linha dobra em corredor |
-| 3. Flutter | 620 pontos se acumulam na porta, que vira celular. Quatro ações: e-mail que vira rosto, verificação que separa os caminhos, passos que se encaixam, digital que acende sete dias | O anel sai pela esquerda e o fio vira uma das cinco linhas |
+| 3. Flutter | 620 pontos se acumulam na porta, que vira celular. Quatro ações: e-mail que vira rosto, verificação que separa os caminhos, passos que se encaixam, Face ID que acende sete dias | O anel sai pela esquerda e o fio vira uma das cinco linhas |
 | 4. Santander Way | Cinco linhas e cinco telas, vista explodida, um aparelho. Recuo até um campo de milhares | Mergulho no campo. O fio sobe e vira garrafa |
 | 5. Wine | A página abre como janela a partir da garrafa. Etiquetas se ligam ao perfil | A página sai pela direita e o fio se parte em 46 linhas soltas |
 | 6. GetNinjas | Linhas corais entram, viram e saem sem se encontrar. A vitrine sobe, a câmera chega perto e a negociação acontece mensagem a mensagem. Na aprovação os fios se ligam em menta, a câmera recua, quatro peças se encaixam no aparelho, e as linhas viram um feixe menta que liga clientes e profissionais | O aparelho recua até o ponto de fuga e o feixe se abre nas pistas da estrada |
@@ -160,16 +160,17 @@ Pedido do Gabriel: contar a Flutter como uma série de ações, com os números 
 | 17,0 a 21,8 s | O envelope se desfaz em pontos, que formam a malha de um rosto. A leitura desce, o escudo confirma e entra −83% |
 | 21,8 a 26,5 s | Em cada cem pontos, 17 já têm conta e batem em "Criar conta". Em 23,7 s o nó central acende e leva cada um ao seu cartão |
 | 26,5 a 31,5 s | Quatro passos soltos se encaixam no trilho. A cada encaixe o relógio cai, de 2min45s a 1min35s. Entram +24% e +13% |
-| 31,5 a 35,0 s | Toque, leitura da digital e cadeado aberto. Sete arcos se acendem em volta do aparelho |
+| 31,5 a 35,0 s | A tela "Encontramos sua conta" chega e cresce. Em 32,3 s ela escurece e o Face ID surge. Leitura de 32,7 a 33,1 s, confirmação em 33,25 s. A câmera recua e sete arcos se acendem em volta, até 34,4 s |
 | 35,0 a 36,3 s | Passagem para o Santander |
 
 - **Uma câmera só:** corre para a direita de um momento ao outro. O fio vira anel do rosto, caminho, trilho e anel dos sete dias. Cada momento começa coral e termina menta.
 - **Rosto:** superfície calculada por fórmula, só linhas e pontos. Nenhuma foto.
-- **Interface:** aparelhos, cartões e ícones são desenhados em código e fictícios. Os quatro passos levam recortes das capturas do site, escolhidos longe da marca.
+- **Biometria:** tela do site (`flutter-acesso-conta-encontrada.webp`) com a marca coberta em cima e embaixo, preto a 50% e o componente do Face ID redesenhado em código nas medidas da captura (468 px, no centro, sobre a tela desfocada), para poder se mexer. Nenhuma imagem nova no protótipo. O componente mede 245 px na leitura e 135 px depois do recuo. A tela continua em português na versão em inglês.
+- **Interface:** os outros aparelhos, cartões e ícones são desenhados em código e fictícios. Os quatro passos levam recortes das capturas do site, escolhidos longe da marca.
 - **Letra:** números de 210 a 252 px (138 px na linha dos três), legendas de 47 a 58 px. Texto dentro da área livre das fusões da página, inclusive o rótulo, que nesta cena fica em y 214.
 - **Tempo de leitura:** o menor é o do +13%, 2,1 s.
 - **Tempo no código:** a cena está em `acesso.js` e vale de 13 a 36,3 s. Depois dela, `frame()` desconta 10 segundos (`FLSH`); na trilha, `B`. Os instantes das seções anteriores são os de cada versão.
-- **Quadros:** até o 389, os da quinta versão; do 1089 em diante, os mesmos com 300 a mais. Só o meio foi renderizado: `node exportar.js <pasta> pt 16 4 13 36.3`.
+- **Quadros:** até o 389, os da quinta versão; do 1089 em diante, os mesmos com 300 a mais. Só o meio foi renderizado: `node exportar.js <pasta> pt 16 4 13 36.3`. Com o Face ID e a nota 4,85, foram refeitos os quadros 950 a 1082 (16 subquadros) e 3044 a 3158 (8), nos dois idiomas, e a trilha de 32 a 34,5 s.
 
 ## Leitura e acessibilidade
 

@@ -49,7 +49,7 @@ Um fio de luz conduz tudo. Coral `#E8743B` é complexidade, menta `#BFF0D2` é v
 | 7 | Volkswagen: 91 jobs to be done mapeados, 55 funcionalidades para o carro de 2027 | Volkswagen: 91 jobs to be done mapped, 55 features for the 2027 car |
 | 7 | Banco BV: 5 anos de visão aprovada, com orçamento acima do previsto | Banco BV: 5-year vision approved, with a higher budget than planned |
 | 9 | Nada disso se faz sozinho. *Eu construo junto com os times.* | None of this happens alone. *I build together with the teams.* |
-| 9 | Avanade: 12 designers com PDI, ~0% de turnover / Involves: área de design do 0 ao 1 / Flutter: 4,18 de 5 em satisfação do time | Avanade: 12 designers with development plans, ~0% turnover / Involves: design function from 0 to 1 / Flutter: 4.18 out of 5 in team satisfaction |
+| 9 | Avanade: 12 designers com PDI, ~0% de turnover / Involves: área de design do 0 ao 1 / Flutter: 4,85 de 5 em satisfação do time | Avanade: 12 designers with development plans, ~0% turnover / Involves: design function from 0 to 1 / Flutter: 4.85 out of 5 in team satisfaction |
 | 10 | 40+ iniciativas / 10+ setores / 50+ pessoas mentoradas | 40+ initiatives / 10+ industries / 50+ people mentored |
 | 11 | Complexidade real. *Agora, as histórias.* | Real complexity. *Now, the stories.* |
 | 11, cartões | Liderança estratégica e hands-on. / Estratégia e fundação de time. / Comunidade e experimentação. | os títulos em inglês do dicionário `EN` de `index.html` |

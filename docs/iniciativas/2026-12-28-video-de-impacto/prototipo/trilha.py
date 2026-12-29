@@ -101,10 +101,10 @@ hit(29.3,[69,72,77,81],.85,29); bed(29.5,['F'],.055,.24,.44,2000,dl=2.); kicks(2
 for i in range(4): put(pluck([77,81,84,89][i],.3,.7),29.85+i*.36,.06,-.5+i*.33,.45)
 pan_(31.46)
 # 4. toque, leitura da digital, cadeado e sete dias
-put(pad(CH['Bb'],1.5,.3,.4,1200),31.7,.42,0,.45); kicks(32,32.5,.5,.45); tick(32.55,.3,.10); put(boom(29,1.2),32.57,.18,0,.3)
-t=T(.33); put(np.sin(2*np.pi*np.cumsum(600+800*(t/.33))/SR)*np.minimum(1,t/.03)*np.minimum(1,(.33-t)/.04),32.57,.045,.3,.5)
-hit(32.92,[62,69,74],.6); bed(33.0,['C'],.045,.22,.42,2000,dl=2.); kicks(33,35); hats(33,35,.05)
-for i,m in enumerate([67,69,72,74,76,79,84]): put(bell(m,1.5),32.97+i*.13,.095,-.5+i*.16,.5); put(pluck(m+12,.2,.6),32.97+i*.13,.05,-.5+i*.16,.4)
+put(pad(CH['Bb'],1.5,.3,.4,1200),31.7,.42,0,.45); kicks(32,32.5,.5,.45); tick(32.43,.3,.10); put(boom(29,1.2),32.46,.18,0,.3)
+t=T(.5); put(np.sin(2*np.pi*np.cumsum(600+800*(t/.5))/SR)*np.minimum(1,t/.03)*np.minimum(1,(.5-t)/.04),32.66,.045,.3,.5)
+hit(33.25,[62,69,74],.6); bed(33.0,['C'],.045,.22,.42,2000,dl=2.); kicks(33,35); hats(33,35,.05)
+for i,m in enumerate([67,69,72,74,76,79,84]): put(bell(m,1.5),33.52+i*.1,.095,-.5+i*.16,.5); put(pluck(m+12,.2,.6),33.52+i*.1,.05,-.5+i*.16,.4)
 pan_(34.95,.12)
 B=10.0  # daqui em diante, tudo como na quinta versão, 10 s depois
 # ---- 4: Santander. cinco vozes soltas que se alinham em 29

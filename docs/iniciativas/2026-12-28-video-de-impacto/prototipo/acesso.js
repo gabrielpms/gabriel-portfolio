@@ -1,6 +1,6 @@
 /* Flutter: a abertura no corredor e as quatro ações no cadastro e no acesso.
    frameFl() vale de FLA a FLB no tempo do filme. Antes, o relógio das cenas é o do filme; depois, é o do filme menos FLSH (o da quinta versão).
-   Toda a interface é desenhada aqui e é fictícia. As capturas reais entram só como recorte, sem a marca. */
+   A interface é desenhada aqui e é fictícia, menos a tela da biometria, que é a captura do site com a marca coberta. Nos passos, as capturas entram só como recorte, sem a marca. */
 "use strict";
 const FLA=13,FLB=36.3,FLSH=10;
 /* instantes */
@@ -8,7 +8,7 @@ const FT={open:16.72,pan:[[21.78,22.62],[26.5,27.34],[31.46,32.3],[34.98,35.95]]
  mail:18.22,face:18.95,scan:[19.0,19.62],m1:21.7,
  sw:23.72,m2:26.42,
  snap:[27.72,28.06,28.40,28.74],m3:31.38,
- press:32.55,ok:32.9,day:.13,m4:34.92};
+ dark:[32.33,32.55],press:32.66,read:33.11,ok:33.25,out:[33.3,33.9],d0:33.5,day:.1,m4:34.92};
 const FC={navy:"#0A1624",navy2:"#13263C",line:"#27405C",blue:"#1F7BFF"};
 let FQ=null; /* {T,k}: como NG, para os pulsos do fio passarem de um relógio ao outro sem salto */
 const fph=v=>FQ.T*v-FQ.k*(FLSH*v-Math.round(FLSH*v));
@@ -126,20 +126,31 @@ function clockNum(T,x,y,s,a,b){if(T<a||T>b+.6)return;const p=ease((T-a)/.7),q=T>
  let w=0;for(const r of parts){setFont("sans",r[1]);r[3]=r[2]?dw:X.measureText(r[0]).width+s*.07;w+=r[3]}const k=L(T,FT.snap[3]+.1,FT.snap[3]+.5),g=X.createLinearGradient(x,0,x+w,0);g.addColorStop(0,rgba(mixc(C.hot,C.white,k)));g.addColorStop(1,rgba(mixc(C.coral,C.mint,k)));X.fillStyle=g;let cx=x;for(const r of parts){setFont("sans",r[1]);const cw=X.measureText(r[0]).width;X.fillText(r[0],cx+(r[2]?(dw-cw)/2:s*.02),y+(1-p)*s*1.1-q*s*1.1);cx+=r[3]}X.restore()}
 
 /* ================= 4 · biometria e 7 dias ================= */
-const M4=[1306,556,340,704],RD=398;
-const FPR=(()=>{/* digital: arcos com falhas, em volta de um núcleo */const r=rng(404),o=[];for(let i=0;i<8;i++){const R=11+i*13.5,l=[],a0=Math.PI*(1.0+.02*i)+(i<2?-.5:-.22-.05*Math.sin(i*2)),a1=Math.PI*2+(i<2?.3:.24+.08*Math.cos(i*3)),n=40;for(let j=0;j<=n;j++){const g=lerp(a0,a1,j/n);l.push([Math.cos(g)*R,Math.sin(g)*R*1.12-10])}const tl=26+i*9-(i%3)*10,e=l[l.length-1],s=l[0];const T1=[];for(let j=1;j<=10;j++)T1.push([s[0]+(i%2?5:-1)*(j/10),s[1]+tl*(j/10)*(i%3===1?.55:1)]);const T2=[];for(let j=1;j<=10;j++)T2.push([e[0]-7*Math.pow(j/10,2),e[1]+tl*1.15*(j/10)*(i%3===2?.6:1)]);o.push([...T1.reverse(),...l,...T2])}return o})();
-function finger(x,cx,cy,s,k,c0,c1,sy){x.save();x.translate(cx,cy);x.scale(s,s);x.lineCap=x.lineJoin="round";x.lineWidth=6.2;FPR.forEach((l,i)=>{for(let j=0;j<l.length-1;j+=3){const e=Math.min(l.length-1,j+3),y=l[j][1],on=cl((sy-y)/16);if(((i*7+j)%23)<2&&i>2)continue;x.strokeStyle=rgba(mixc(c0,c1,on),k*lerp(.55,1,on));x.beginPath();x.moveTo(l[j][0],l[j][1]);for(let q=j+1;q<=e;q++)x.lineTo(l[q][0],l[q][1]);x.stroke()}});x.restore()}
-const pose4=(T,o)=>fpl(M4[0]+o,M4[1]+5*drift(T,4),M4[2],M4[3],.16*Math.cos((T-31.6)*.9)*(1-.0),.02*drift(T,3),0);
-function m4Phone(T,o){if(Math.abs(o)>2000)return;const ok=E(T,FT.ok,FT.ok+.4),dn=Math.exp(-Math.pow((T-FT.press-.08)/.12,2)),pl=pose4(T,o);
- device(fScreen("p4",M4[2],M4[3],(x,w,h)=>{const cx=w/2;
-  /* cadeado que abre */x.save();x.translate(cx,168);x.lineWidth=9;x.lineCap="round";x.strokeStyle=rgba(mixc(C.hot,C.mint,ok));x.save();x.translate(24,-12);x.rotate(.5*ok);x.translate(-24,12-12*ok);x.beginPath();x.moveTo(-24,4);x.lineTo(-24,-22);x.arc(0,-22,24,Math.PI,0);x.lineTo(24,4);x.stroke();x.restore();fbox(x,-40,0,80,62,16,rgba(mixc(C.hot,C.mint,ok)));x.fillStyle=FC.navy;x.beginPath();x.arc(0,26,8,0,TAU);x.fill();fbox(x,-3.5,28,7,18,3,FC.navy);x.restore();
-  const sy=lerp(-125,150,ss(T,FT.press,FT.ok+.02));if(ok>0){x.fillStyle=rgba(C.mint,.10*ok);x.beginPath();x.arc(cx,410,160*ok,0,TAU);x.fill()}finger(x,cx,412,1.16*(1-.05*dn),1,mixc(C.coral,C.hot,.4),C.mint,sy);
-  /* toque */const f=L(T,FT.press-.35,FT.press)*(1-L(T,FT.ok-.02,FT.ok+.15));if(f>0){const q=ease(L(T,FT.press-.35,FT.press));x.globalAlpha=f;x.fillStyle="rgba(191,240,210,.26)";x.strokeStyle="#fff";x.lineWidth=4;x.beginPath();x.arc(cx+70*(1-q),412+110*(1-q),78-14*dn,0,TAU);x.fill();x.stroke();x.globalAlpha=1}
-  bar(x,cx,h-104,lerp(150,200,ok),16,.4)}),pl,{th:13});
- if(T>FT.press&&T<FT.ok+.03){const s=ss(T,FT.press,FT.ok+.02),a=P(...pl(.12,lerp(.36,.77,s),-8)),b=P(...pl(.88,lerp(.36,.77,s),-8));seg(a[0],a[1],b[0],b[1],C.white,4,fade(T,FT.press,FT.press+.06,FT.ok-.03,FT.ok+.03),6)}}
+/* tela "Encontramos sua conta" do site, com o escurecimento e o componente do Face ID do iPhone por cima, nas medidas da captura (1125 x 2504, componente de 468 no centro) */
+const M4=[1306,556,330,710],RD=398,FBZ=1125*.032;
+/* a câmera chega perto na leitura e recua quando os sete dias se acendem */
+const fz4=T=>1+.9*ss(T,31.8,32.4)*(1-IO(T,...FT.out));
+const pose4=(T,o)=>{const z=fz4(T),k=(z-1)/.9;return fpl(M4[0]+o,lerp(M4[1],540,k)+5*drift(T,4)*(1-.6*k),M4[2]*z,M4[3]*z,.16*Math.cos((T-31.6)*.9)*(1-.75*k),.02*drift(T,3),0)};
+/* vidro do componente: a própria tela, desfocada */
+let FGL=null;function faceGlass(b){if(FGL)return FGL;const q=.25,a=off(708*q,708*q);a.x.filter=`blur(${60*q}px)`;a.x.drawImage(b,328+FBZ-120,1018+FBZ-120,708,708,0,0,a.width,a.height);return FGL=a}
+/* cantos do Face ID: m fecha os quatro cantos num anel */
+function faceCorners(x,s,m){const r=lerp(23,s,m),l=s-r,A=Math.PI*r/2,len=2*l+A,g=lerp(43.3,0,m);x.beginPath();for(let k=0;k<4;k++){const c=Math.cos(k*Math.PI/2),d=Math.sin(k*Math.PI/2),n=26;for(let i=0;i<=n;i++){const u=lerp(g,len-g,i/n);let a,b;if(u<l){a=u;b=-s}else if(u<l+A){const h=(u-l)/r;a=l+r*Math.sin(h);b=-l-r*Math.cos(h)}else{a=s;b=-l+(u-l-A)}const X1=a*c-b*d,Y1=a*d+b*c;i?x.lineTo(X1,Y1):x.moveTo(X1,Y1)}}x.stroke()}
+function faceId(x,T){const u=L(T,FT.press,FT.read),m=ss(T,FT.read-.02,FT.ok+.02),ok=E(T,FT.ok-.02,FT.ok+.3),w="#EDECF1",mc=rgba(mixc([237,236,241],C.mint,ss(T,FT.ok,FT.ok+.25)));
+ x.save();x.lineCap=x.lineJoin="round";x.lineWidth=10;x.translate(234,185.5);
+ /* leitura: os cantos apertam e soltam, e o rosto vira de um lado ao outro */const pu=Math.sin(Math.PI*2*u)*Math.sin(Math.PI*u),tn=Math.sin(Math.PI*2*u);
+ x.save();x.rotate(Math.PI/2*easeIO(m));const q=1-.085*Math.sin(Math.PI*u)+.05*Math.sin(Math.PI*L(T,FT.ok-.06,FT.ok+.3));x.scale(q,q);x.strokeStyle=mc;faceCorners(x,89,m);x.restore();
+ const f=1-ss(T,FT.read-.04,FT.read+.1);if(f>0){x.save();x.globalAlpha*=f;x.scale(lerp(.8,1,f)*(1-.05*Math.abs(tn)),lerp(.8,1,f));x.translate(11*tn,2*pu);x.strokeStyle=w;x.beginPath();for(const e of[-1,1]){x.moveTo(e*39.6-3*tn,-27.5);x.lineTo(e*39.6-3*tn,-14)}const n=3.5+7*tn;x.moveTo(n,-27.5);x.lineTo(n,5.7);x.quadraticCurveTo(n,13.7,n-8,13.7);x.lineTo(n-11.8,13.7);x.moveTo(-33.5,35.2);x.quadraticCurveTo(3*tn,59.8,33.5,35.2);x.stroke();x.restore()}
+ if(ok>0)checkMark(x,0,2,68,ok,mc,11.5);
+ x.restore();
+ x.font=F.sans(51,600);x.letterSpacing="-.4px";x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle=w;x.fillText("Face ID",234.5,387)}
+function m4Phone(T,o){if(Math.abs(o)>2000)return;const b=TX.conta.m[0],q=2,c=fcv("p4",M4[2],M4[3],q),x=c.x,k=c.width/b.width;x.setTransform(k,0,0,c.height/b.height,0,0);x.imageSmoothingQuality="high";x.drawImage(b,0,0);
+ const dk=.5*ss(T,...FT.dark);x.save();x.beginPath();x.roundRect(FBZ,FBZ,1125,2504,135);x.clip();if(dk>0){x.fillStyle=`rgba(0,0,0,${dk})`;x.fillRect(0,0,b.width,b.height)}
+ /* o componente surge maior e assenta, como no iPhone */const p=E(T,FT.dark[0]+.08,FT.dark[0]+.42);if(p>0){x.globalAlpha=cl(p*1.4);x.translate(FBZ+328+234,FBZ+1018+234);const z=lerp(1.22,1,p);x.scale(z,z);x.translate(-234,-234);x.save();x.beginPath();x.roundRect(0,0,468,468,42);x.clip();x.drawImage(faceGlass(b),-120,-120,708,708);x.fillStyle=`rgba(0,0,0,${dk})`;x.fillRect(0,0,468,468);x.fillStyle="rgba(58,58,61,.84)";x.fillRect(0,0,468,468);x.restore();faceId(x,T)}
+ x.restore();
+ device(one(c),pose4(T,o),{th:13});
+ /* a confirmação sai do componente uma vez só */const z=L(T,FT.ok,FT.ok+.7);if(z>0&&z<1){const v=P(...pose4(T,o)(.5,.5));ringXG(v[0],v[1],70+430*ease(z),C.mint,(1-z)*.75,4,4)}}
 /* sete dias: sete arcos que se acendem em volta do aparelho */
-function m4Ring(T,o){if(Math.abs(o)>2060)return;const ap=L(T,31.7,32.3),cx=M4[0]+o,cy=M4[1],gap=.105;for(let i=0;i<7;i++){const t0=FT.ok+.05+i*FT.day,k=ease(L(T,t0,t0+.34)),a0=-Math.PI/2+i*TAU/7+gap/2,a1=a0+TAU/7-gap,pop=Math.sin(Math.PI*L(T,t0,t0+.4)),R=RD+9*pop;X.lineCap="round";X.strokeStyle=rgba([150,185,170],.24*ap);X.lineWidth=15;X.beginPath();X.arc(cx,cy,RD,a0,a1);X.stroke();if(k>0){const wv=.5+.5*Math.sin((T-34)*4-i*.9),br=T>34?.25*wv:0;for(const x of[X,G]){x.lineCap="round";x.strokeStyle=rgba(mixc(C.mint,C.white,Math.max(pop*.8,br)),1);x.lineWidth=x===G?20:16;x.beginPath();x.arc(cx,cy,R,a0,lerp(a0,a1,k));x.stroke()}if(k<1){const e=lerp(a0,a1,k);dot(cx+Math.cos(e)*R,cy+Math.sin(e)*R,12,C.white,1-k*.6,4)}}}
- const z=L(T,FT.ok,FT.ok+.8);ringXG(cx,cy,130+420*ease(z),C.mint,z>0?(1-z)*.7:0,4,4)}
+function m4Ring(T,o){if(Math.abs(o)>2060)return;const ap=L(T,31.7,32.3),cx=M4[0]+o,cy=M4[1],gap=.105;for(let i=0;i<7;i++){const t0=FT.d0+i*FT.day,k=ease(L(T,t0,t0+.34)),a0=-Math.PI/2+i*TAU/7+gap/2,a1=a0+TAU/7-gap,pop=Math.sin(Math.PI*L(T,t0,t0+.4)),R=RD+9*pop;X.lineCap="round";X.strokeStyle=rgba([150,185,170],.24*ap);X.lineWidth=15;X.beginPath();X.arc(cx,cy,RD,a0,a1);X.stroke();if(k>0){const wv=.5+.5*Math.sin((T-34.4)*4-i*.9),br=.25*wv*ss(T,34.4,34.6);for(const x of[X,G]){x.lineCap="round";x.strokeStyle=rgba(mixc(C.mint,C.white,Math.max(pop*.8,br)),1);x.lineWidth=x===G?20:16;x.beginPath();x.arc(cx,cy,R,a0,lerp(a0,a1,k));x.stroke()}if(k<1){const e=lerp(a0,a1,k);dot(cx+Math.cos(e)*R,cy+Math.sin(e)*R,12,C.white,1-k*.6,4)}}}}
 
 /* ================= fio ================= */
 const LP=(cx,cy,rx,ry,a0,a1,n=40)=>Array.from({length:n+1},(_,i)=>{const g=lerp(a0,a1,i/n);return[cx+Math.cos(g)*rx,cy+Math.sin(g)*ry]});
@@ -150,7 +161,7 @@ function fth2(T,o){const q=[];for(let i=0;i<=26;i++){const p=PIN_(i/26);q.push([
 function fth3(T,o){const c=[3,0,2,1].map(i=>{const s=sPose(i,T,o);return[s.x,s.y]}),y=RY,a=fpath([[-160,780],[c[0][0],c[0][1]+30],[c[1][0]-60,c[1][1]-210],[c[2][0]+60,c[2][1]+190],[c[1][0]+260,c[1][1]+150],[c[3][0]-120,c[3][1]-190],[c[3][0]+120,c[3][1]+170],[2090,460]].map(p=>[p[0],Math.max(p[1],lerp(330,400,L(T,27.2,27.8)))])),b=path();for(let i=0;i<N;i++){b[i*2]=lerp(-160,2090,i/(N-1));b[i*2+1]=y}return morph(a,b,L(T,27.75,29.15),.4)}
 function fth4(T,o){const cx=M4[0]+o,cy=M4[1],R=RD+32;return sample([...spline([[-160,905+wav(T,0)],[240,925+wav(T,1)],[Math.min(700,700+o*.5),962],[cx-150,cy+R+2]],8),...LP(cx,cy,R,R,Math.PI*.5,-Math.PI*1.5,90),...spline([[cx+80,cy+R-3],[cx+330,cy+R-70],[cx+600,cy+230],[Math.max(2090,cx+900),700]],8)],path())}
 const FTH=[null,fth1,fth2,fth3,fth4];
-const FCOL=[null,(T,u)=>cl(L(T,FT.scan[0]+.2,FT.scan[1]+.35)*1.6-(1-u)*.6),(T,u)=>cl(L(T,FT.sw,FT.sw+.6)*1.6-Math.abs(u-.5)*1.2),(T,u)=>cl((L(T,27.75,29.15)*1.15-u)/.14),(T,u)=>cl(L(T,FT.press,FT.ok+.7)*1.7-(1-u)*.7)];
+const FCOL=[null,(T,u)=>cl(L(T,FT.scan[0]+.2,FT.scan[1]+.35)*1.6-(1-u)*.6),(T,u)=>cl(L(T,FT.sw,FT.sw+.6)*1.6-Math.abs(u-.5)*1.2),(T,u)=>cl((L(T,27.75,29.15)*1.15-u)/.14),(T,u)=>cl(L(T,FT.ok-.1,FT.d0+.9)*1.7-(1-u)*.7)];
 function fThread(T){setCam({});const pn=[[17.0,17.95],...FT.pan];let i=0;while(i<5&&T>=pn[i][1])i++;/* i: cena de onde o fio sai */
  const at=j=>{if(j===0){const p=SC3.th(T);setCam({});return p}if(j===5){const p=SC4.th(T-FLSH);setCam({});return p}return FTH[j](T,fox(j-1,T))},co=j=>j===0?u=>SC3.col(T,u):j===5?u=>SC4.col(T-FLSH,u):u=>FCOL[j](T,u);
  let p,col,w=5;if(i>=5){p=at(5);col=co(5);w=4}else{const e=L(T,...pn[i]);const a=co(i),b=co(i+1);p=at(i);col=a;if(e>0){p=morph(p,at(i+1),e,.3);col=u=>lerp(a(u),b(u),easeIO(cl(e*1.3-u*.3)))}w=i===0?lerp(4.5,5,e):i===4?lerp(5,4,e):5}

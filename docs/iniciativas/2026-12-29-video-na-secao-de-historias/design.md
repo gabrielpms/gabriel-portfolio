@@ -14,6 +14,7 @@ Durante o vídeo, a seção inteira é a cena. O vídeo não tem moldura, e o qu
 - **Tela cheia:** vídeo puro, sem fusão nem efeito.
 
 - **Rodada 3:** o filme passou a 118 s, com a cena nova da Flutter de 13 a 35 s (`impacto-v6-*`). Todo o texto dela, inclusive o rótulo, está fora das faixas de fusão, então não precisa de suspensão.
+- **Mais espaço para o vídeo:** só com `.cena`, o respiro de cima cai de 128 para 88 px em 1440 e o vão entre texto e vídeo, de 60 para 6 px (12 px no celular), porque a fusão de cima já separa os dois. Os cartões mantêm os espaços de antes. Na troca, o título fica parado na tela: a rolagem compensa a diferença.
 
 ## Controles
 
