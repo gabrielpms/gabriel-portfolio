@@ -96,7 +96,7 @@ const LIVE={
   icon(x,"skipp",74,130,54,C.white,.85);icon(x,"skipn",326,130,54,C.white,.85);const p=1+.05*Math.exp(-beat*5);circ(x,200,130,62*p,VC.vw);x.fillStyle="#fff";for(const s of[-1,1]){x.beginPath();x.roundRect(200+s*14-7,104,14,52,4);x.fill()}
   x.fillStyle="rgba(255,255,255,.28)";x.beginPath();x.roundRect(46,258,w-92,12,6);x.fill();x.fillStyle="#fff";const q=(w-92)*(.40+.012*(T-61));x.beginPath();x.roundRect(46,258,q,12,6);x.fill();circ(x,46+q,264,13,"#fff")},
  bar(x,T,w,h){x.drawImage(VS.bar0,0,0);const cold=ss(T,VT.ok+.2,VT.ok+.9);VS.ico.forEach(([cx,cy,im],i)=>{const e=ease((T-VT.bar-.1-i*.045)/.5);if(e<=0)return;const fan=i===5;x.save();x.globalAlpha=cl(e*1.6);x.translate(cx,cy+(1-e)*50);if(fan&&T>VT.ok){x.rotate(7*Math.max(0,T-VT.ok-.1));icon(x,"fan",0,0,62,mixc(C.white,[120,200,255],cold),1)}else x.drawImage(im,-im.width/2,-im.height/2);x.restore()});
-  x.fillStyle=VC.vw;const e=ease((T-VT.bar-.3)/.6);x.beginPath();x.roundRect(943-62*e,112,124*e,8,4);x.fill();for(const s of[118,w-118]){x.globalAlpha=e;txt(x,"21.5°",s,74,40,600,rgba(mixc([244,248,251],[150,215,255],cold)),"center");icon(x,"nx",s+92,60,30,C.white,.7);x.save();x.translate(s-92,60);x.scale(-1,1);icon(x,"nx",0,0,30,C.white,.7);x.restore();x.globalAlpha=1}}};
+  x.fillStyle=VC.vw;const e=ease((T-VT.bar-.3)/.6);x.beginPath();x.roundRect(943-62*e,112,124*e,8,4);x.fill();for(const s of[118,w-118]){x.globalAlpha=e;txt(x,D.vw.ac,s,74,40,600,rgba(mixc([244,248,251],[150,215,255],cold)),"center");icon(x,"nx",s+92,60,30,C.white,.7);x.save();x.translate(s-92,60);x.scale(-1,1);icon(x,"nx",0,0,30,C.white,.7);x.restore();x.globalAlpha=1}}};
 
 /* textura de uma camada no instante T */
 function layer(k,T){const p=PN[k],[,,w,h]=p.b,c=vcv(k,w,h,p.q);LIVE[k](c.x,T,w,h);return c}
@@ -133,7 +133,7 @@ function drawCar(T,A=1){const on=L(T,VT.car,VT.car+.62),ap=L(T,59.1,59.6)*A;if(a
  const cab=(y0,y1,col,a)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,rgba(col,a));g.addColorStop(1,rgba(col,0));return g};
  if(H0>0){x.globalCompositeOperation="source-atop";const g=x.createRadialGradient(340,540,40,340,540,520);const s=.42+.07*Math.sin(T*6);g.addColorStop(0,rgba([255,110,20],s*H0));g.addColorStop(1,rgba([255,148,51],.12*H0));x.fillStyle=g;x.fillRect(0,0,680,1090)}
  if(K>0){const y=lerp(180,1200,easeIO(K)*.4+K*.6),g=x.createLinearGradient(0,y-560,0,y);g.addColorStop(0,rgba([40,140,255],.26));g.addColorStop(.75,rgba([60,160,255],.34));g.addColorStop(1,rgba([150,220,255],0));x.globalCompositeOperation="source-atop";x.fillStyle=g;x.fillRect(0,0,680,Math.min(1090,y))}
- /* temperatura, sobre a tampa do porta-malas */x.globalCompositeOperation="source-over";const tp0=ss(T,63.35,63.7)*(1-ss(T,66.35,66.7));if(tp0>0){const e=ease((T-VT.ok-.22)/.6);x.save();x.beginPath();x.rect(130,742,420,124);x.clip();x.globalAlpha=tp0;txt(x,"29°C",340,840-124*e,108,800,"#FFB066","center");if(e>0)txt(x,"21.5°",340,840+124*(1-e),108,800,"#BFE6FF","center");x.restore()}
+ /* temperatura, sobre a tampa do porta-malas */x.globalCompositeOperation="source-over";const tp0=ss(T,63.35,63.7)*(1-ss(T,66.35,66.7));if(tp0>0){const e=ease((T-VT.ok-.22)/.6);x.save();x.beginPath();x.rect(130,742,420,132);x.clip();x.globalAlpha=tp0;txt(x,"29°C",340,840-124*e,108,800,"#FFB066","center");if(e>0)txt(x,D.vw.ac,340,840+152*(1-e),108,800,"#BFE6FF","center");x.restore()}
  surf(one(c),(u,v)=>f(u,v),8,12,{a:ap});
  /* luzes: faróis, lanternas, bancos e ar */
  const fw=680+2*MX,fh=1090+MT+MB,q=vcv("carfx",fw,fh,FXQ),z=q.x;z.translate(MX,MT);z.globalCompositeOperation="lighter";const bl=ease((T-VT.car-.02)/.35)*(1-.35*L(T,60.6,61.4));
@@ -230,7 +230,7 @@ function frameVW(T){VQ={T,k:ss(T,58,69)};const t=T-NSH,reset=()=>{base=[1,0,0];X
  if(T<57.2){SCG.b(t);reset()}vignette(X);
  if(T<57.2){SCG.c(t);reset()}
  /* textos */const o=VT.sayOut;if(T<59.3){scrim(960,240,1250,280,.62*L(T,VT.say,56.5)*(1-L(T,o,o+.35)));const z={dur:.62,st:.009,q:.32,al:"c"};line(D.s6[0],960,212,T,VT.say,o,{s:100,...z});line(D.s6[1],960,350,T,VT.say+.14,o+.03,{k:"serif",s:146,col:C.mint,...z})}
- room(D.r6a,T,56.7,68.9,120,82);D.n6.forEach((s,i)=>vSign(T,i,s));reset();bloom(.6);if(T>69.7)SC6.c(T-21);reset();VQ=null}
+ room(D.r6a,T,56.7,68.9,120,46);D.n6.forEach((s,i)=>vSign(T,i,s));reset();bloom(.6);if(T>69.7)SC6.c(T-21);reset();VQ=null}
 
 /* central completa, parada, para a miniatura da planta e para o fragmento da primeira cena */
 function vwStill(){const c=off(DWD,DHT),x=c.x,T=68;x.beginPath();x.roundRect(0,0,DWD,DHT,37);x.clip();const g=x.createLinearGradient(0,0,0,DHT);g.addColorStop(0,"#2A353E");g.addColorStop(1,"#07090A");x.fillStyle=g;x.fillRect(0,0,DWD,DHT);txt(x,"7:21   Sex 10 Fev",36,58,34,500);x.drawImage(VS.sig,2440,26);for(const k of PORD){const[a,b,w,h]=PN[k].b;x.drawImage(layer(k,T),a,b,w,h)}x.drawImage(TX.car,CARD0[0]-CARD0[2]/2,CARD0[1]-CARD0[2]*CAH/2,CARD0[2],CARD0[2]*CAH);

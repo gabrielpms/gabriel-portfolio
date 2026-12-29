@@ -139,7 +139,7 @@ Pedido do Gabriel: animar a interface da Volkswagen. A cena 7 ganhou 7 segundos 
 - **`nivus-recorte.webp`:** recorte do carro com fundo transparente. Junta a frente de `volkswagen-app-carro.webp` com a traseira de `volkswagen-central-multimidia.webp`, porque na primeira um aviso cobre a traseira.
 - **Luz da estrada:** riscos descem pelo vidro a partir do ponto de fuga, e faixas largas correm do centro para os lados, coral à esquerda e menta à direita. Não há piscada.
 - **Fio:** estrada, anel de leitura, rota do mapa, volta em torno do carro, rota de novo e mapa do BV, sem interrupção. A rota tem o mesmo desenho do caminho do BV em miniatura, por isso a passagem é só crescimento.
-- **21.5°:** é a temperatura que já aparece na barra da central.
+- **21,5°:** é a temperatura que já aparece na barra da central. Vírgula em português, ponto em inglês.
 - **Letra:** a pergunta mede 62 px no quadro de 1920x1080 em português e 58 px em inglês.
 - **Textos ajustados:** "as 7h" virou "às 7h" e "Levar crianças escola" virou "Levar crianças à escola". Subtítulos pequenos da viagem, "Enjoy the life", "Status do veículo", o relógio da música e o horário da agenda saíram, porque não daria para ler.
 - **Capa, música e artista:** no lugar há um equalizador abstrato, no tempo da trilha. A imagem original não é mais desenhada inteira em nenhum ponto. Isso corrigiu também a planta e um fragmento da cena 1, onde parte do nome da música aparecia desde a primeira versão.
@@ -147,6 +147,8 @@ Pedido do Gabriel: animar a interface da Volkswagen. A cena 7 ganhou 7 segundos 
 - **Inglês:** saudação, pergunta e botões mudam de idioma. O resto da central segue em português, como nas imagens.
 - **Tempo no código:** a cena está em `central.js` e vale de 55,7 a 70,4 s. Depois dela, `frame()` desconta 7 segundos (`VWSH`). Os instantes das seções anteriores deste documento são os de cada versão.
 - **Trilha:** a batida para na leitura, que tem um som agudo que sobe. Cada camada tem um toque grave curto. O ar-condicionado é um sopro com acorde. Da Coops em diante, só deslocamento.
+
+**Ajustes do QA (2026-12-29):** "Um só produto." entra em 28,0 s e sai a partir de 30,4 s, completa por cerca de 1,8 s, com o +30% nos mesmos tempos. O rótulo da Volkswagen subiu de y 82 para 46, para não encostar no retrato. Foram renderizados de novo os quadros 838 a 930 e 1700 a 2081 nos dois idiomas e 2887 a 3031 em português; a trilha não mudou.
 
 ## Leitura e acessibilidade
 

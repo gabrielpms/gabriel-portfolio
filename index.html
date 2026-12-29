@@ -466,10 +466,14 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .hvc{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none}
 .hv{position:relative;overflow:clip}
 /* pular fica no canto do vídeo e acompanha a rolagem, abaixo do menu fixo */
-.hvs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:2;height:0;flex:none;display:flex;justify-content:flex-end;align-items:flex-start}
+.hvs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);transition:top .45s var(--ease);z-index:2;height:0;flex:none;display:flex;justify-content:flex-end;align-items:flex-start}
 .hvs .btn{margin:12px 12px 0 0;min-height:44px;padding:0 18px;line-height:1;white-space:nowrap;box-shadow:0 0 0 1px rgba(9,13,11,.45),0 4px 18px rgba(9,13,11,.35)}
 .hvs .btn:focus-visible{border-radius:999px;box-shadow:0 0 0 6px var(--page)}
-.hv.cheia .hvs{top:0}.hv.cheia .hvs .btn{margin:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 0}
+.hvcards.espera .catcard{pointer-events:none}
+/* menu recolhido na rolagem: o botão volta para o canto do vídeo */
+@media (max-width:999px){.fnav.hide~* .hvs{top:env(safe-area-inset-top,0px)}}
+@media (prefers-reduced-motion:reduce){.hvs{transition:none}}
+.hv.cheia .hvs{top:0;transition:none}.hv.cheia .hvs .btn{margin:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 0}
 /* tela estreita: pílula menor para não cobrir as cenas, com a mesma área de toque de 44px */
 @media (max-width:760px){.hv:not(.cheia) .hvs .btn{margin:0;padding:6px;background:none;border:0;box-shadow:none}
 .hv:not(.cheia) .hvs .btn span{display:flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;background:var(--on);font-size:12.5px;box-shadow:0 0 0 1px rgba(9,13,11,.45)}
@@ -1234,14 +1238,20 @@ v.addEventListener("ended",()=>abre("fim"));
 v.addEventListener("error",()=>{if(v.hasAttribute("src"))abre("erro")});
 v.addEventListener("volumechange",()=>rotulo(bSom,!v.muted,v.muted?"Ativar som":"Desativar som"));
 
-/* perto carrega; 60% visível toca; menos de 25% pausa. O atraso evita carregar em quem só passa pela seção num salto do menu */
-let tp=0,tv=0;
-new IntersectionObserver(es=>{perto=es[es.length-1].isIntersecting;clearTimeout(tp);tp=setTimeout(()=>{if(perto)carrega()},150)},{rootMargin:"100% 0px"}).observe(hv);
-new IntersectionObserver(es=>{const r=es[es.length-1].intersectionRatio;clearTimeout(tv);tv=setTimeout(()=>{if(r>=.59)vis=true;else if(r<.25)vis=false;sinc()},150)},{threshold:[0,.25,.6]}).observe(quadro);
+/* perto carrega; 60% visível toca; menos de 25% pausa. Carregar e tocar esperam a rolagem perder velocidade (duas medidas seguidas, a cada 120 ms), para não disparar em quem só passa pela seção pelo menu */
+const assenta=(lim,f)=>{let t=0,y=0,n=0;const mede=()=>{y=scrollY;t=setTimeout(olha,120)},olha=()=>{n=Math.abs(scrollY-y)>innerHeight*lim?0:n+1;if(n<2)mede();else f()};return()=>{clearTimeout(t);n=0;mede()}};
+let razao=0,tv=0;
+const chegou=assenta(.3,()=>{if(perto)carrega()}),parouNele=assenta(.06,()=>{if(razao>=.59){vis=true;sinc()}});
+new IntersectionObserver(es=>{perto=es[es.length-1].isIntersecting;chegou()},{rootMargin:"100% 0px"}).observe(hv);
+new IntersectionObserver(es=>{razao=es[es.length-1].intersectionRatio;clearTimeout(tv);if(razao<.25)tv=setTimeout(()=>{vis=false;sinc()},150);parouNele()},{threshold:[0,.25,.6]}).observe(quadro);
 document.addEventListener("visibilitychange",sinc);
 
 /* em que quarto do vídeo a pessoa pulou */
 const faixa=()=>["0-25","25-50","50-75","75-100"][Math.min(3,Math.floor((pend||v.currentTime)/(v.duration||108)*4))];
+
+/* o segundo toque em "Pular vídeo" não pode cair num cartão que ainda está entrando. Só vale para ponteiro e sai por tempo, sem depender da animação */
+let te=0;
+const segura=ms=>{clearTimeout(te);cards.classList.add("espera");te=setTimeout(()=>cards.classList.remove("espera"),ms)};
 
 /* troca do vídeo pelos cartões */
 async function abre(motivo){
@@ -1256,7 +1266,7 @@ async function abre(motivo){
  /* quem já passou da seção mantém a leitura de baixo parada; os demais, o título */
  const passou=motivo!=="pulou"&&c.bottom<innerHeight*.35,ref=passou?$("conteudo"):$("impacto"),y0=ref.getBoundingClientRect().top,h0=palco.offsetHeight;
  raiz.style.overflowAnchor="none";
- ativo=false;hv.hidden=true;cards.hidden=false;
+ ativo=false;hv.hidden=true;cards.hidden=false;if(motivo!=="volta")segura(1060);
  const d=ref.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy({top:d,behavior:"instant"});
  hv.getAnimations().forEach(a=>a.cancel());solta();barra.style.transform="";
  const um=grade.firstElementChild;

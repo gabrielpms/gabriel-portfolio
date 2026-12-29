@@ -49,17 +49,17 @@ Arquivos, com nomes definitivos por causa do cache de um ano:
 
 ## Critérios de aceite
 
-- [ ] CA1: ao abrir a página no topo, nenhum arquivo do vídeo é pedido à rede; ao chegar perto da seção, só um arquivo, o do idioma e tamanho certos.
-- [ ] CA2: o vídeo começa sozinho e mudo com 60% visível, pausa fora da tela e respeita a pausa da pessoa.
-- [ ] CA3: ao terminar e ao pular, os cartões aparecem iguais aos de hoje (mesmo HTML, tamanho e abertura das categorias), sem salto da página.
-- [ ] CA4: cada situação do item 8 leva direto aos cartões, com "Ver o vídeo" funcionando.
-- [ ] CA5: teclado: "Pular vídeo" é o primeiro foco; os cartões ocultos não recebem foco; foco visível; estados com `aria-pressed` ou rótulo que muda.
-- [ ] CA6: troca de idioma durante o vídeo mantém o instante e o som; todos os textos têm par em `EN`.
-- [ ] CA7: sem rolagem horizontal e sem controle cortado em 360, 390, 768, 1440 e 1920px, e com o celular na horizontal.
-- [ ] CA8: som, pausa e tela cheia funcionam; ao sair da tela cheia, o estado é coerente.
-- [ ] CA9: nenhuma regressão nas outras seções, no menu, na abertura das categorias e nos cartões; sem erro no console.
-- [ ] CA10: arquivos de 720p até 22 MB e de 540p até 11 MB, com faststart, tocando com som nos dois idiomas; os textos do vídeo em inglês sem corte.
-- [ ] CA11: eventos no Clarity com `ctrack`: `video_inicio`, `video_pulou`, `video_fim`, `video_som`, `video_rever`.
+- [x] CA1: ao abrir a página no topo, nenhum arquivo do vídeo é pedido à rede; ao chegar perto da seção, só um arquivo, o do idioma e tamanho certos.
+- [x] CA2: o vídeo começa sozinho e mudo com 60% visível, pausa fora da tela e respeita a pausa da pessoa.
+- [x] CA3: ao terminar e ao pular, os cartões aparecem iguais aos de hoje (mesmo HTML, tamanho e abertura das categorias), sem salto da página.
+- [x] CA4: cada situação do item 8 leva direto aos cartões, com "Ver o vídeo" funcionando.
+- [x] CA5: teclado: "Pular vídeo" é o primeiro foco; os cartões ocultos não recebem foco; foco visível; estados com `aria-pressed` ou rótulo que muda.
+- [x] CA6: troca de idioma durante o vídeo mantém o instante e o som; todos os textos têm par em `EN`.
+- [x] CA7: sem rolagem horizontal e sem controle cortado em 360, 390, 768, 1440 e 1920px, e com o celular na horizontal.
+- [x] CA8: som, pausa e tela cheia funcionam; ao sair da tela cheia, o estado é coerente.
+- [x] CA9: nenhuma regressão nas outras seções, no menu, na abertura das categorias e nos cartões; sem erro no console.
+- [x] CA10: arquivos de 720p até 22 MB e de 540p até 11 MB, com faststart, tocando com som nos dois idiomas; os textos do vídeo em inglês sem corte.
+- [x] CA11: eventos no Clarity com `ctrack`: `video_inicio`, `video_pulou`, `video_fim`, `video_som`, `video_rever`.
 
 ## Quem participa
 
