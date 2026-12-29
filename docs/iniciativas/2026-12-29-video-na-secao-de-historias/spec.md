@@ -151,7 +151,7 @@ Desvio aceito: as palavras "Banco", "Concessionária" e "Cliente" ("Bank", "Deal
 
 Vale no lugar da regra do item 8 para quem já viu ou pulou.
 
-- [ ] CA27: ao atualizar a página, o vídeo volta a abrir a seção e toca do início, mesmo para quem já viu, pulou ou tinha vindo de uma história.
-- [ ] CA28: voltar de uma história continua abrindo direto nos cartões, também depois de uma atualização.
-- [ ] CA29: movimento reduzido e economia de dados continuam indo direto aos cartões ao atualizar.
-- [ ] CA30: ao atualizar, quem estava na seção vê o vídeo inteiro tocando, e quem já tinha passado dela fica no mesmo ponto da leitura, no celular e no computador.
+- [x] CA27: ao atualizar a página, o vídeo volta a abrir a seção e toca do início, mesmo para quem já viu, pulou ou tinha vindo de uma história.
+- [x] CA28: voltar de uma história continua abrindo direto nos cartões, também depois de uma atualização.
+- [x] CA29: movimento reduzido e economia de dados continuam indo direto aos cartões ao atualizar.
+- [x] CA30: ao atualizar, quem estava na seção vê o vídeo inteiro tocando, e quem já tinha passado dela fica no mesmo ponto da leitura, no celular e no computador.

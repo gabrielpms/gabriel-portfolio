@@ -1,5 +1,37 @@
 # QA
 
+## Rodada 5, reteste da posição ao atualizar, 2026-12-29: aprovado
+
+Testado em Chromium (Playwright) no commit `813b7b2`, contra a `origin/main`, com atualização real em 390x844, 768x1024, 844x390 e 1440x900. As falhas 1 e 2 da rodada abaixo estão resolvidas. Só restam observações baixas.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA27 | passou | Nos quatro tamanhos, o vídeo toca do início ao atualizar em cada cartão, em "Rever vídeo", no meio do vídeo (estava em 50 s) e depois de rever e pular. |
+| CA28 | passou | Voltar da história com e sem atualização antes: cartões, na mesma posição da `origin/main`, a partir do primeiro cartão, do terceiro e de "Conteúdo". Pelo link da história, também cartões. |
+| CA29 | passou | Movimento reduzido: cartões e mesma posição, igual à `origin/main`. Economia de dados não foi repetida; passou na rodada anterior e a condição não mudou. |
+| CA30 | passou | Na seção com os cartões abertos, o vídeo aparece inteiro e tocando. Em "Conteúdo" (dois pontos), "Contato" e fim da página, a mesma altura na janela, com até 2 px de diferença. Antes da seção, nada muda. Vale para duas atualizações seguidas, inclusive a segunda antes do fim da carga, e com `#contato`. Com `#impacto`, vai ao vídeo. |
+| Rolar durante a carga | passou | Com a roda e com o teclado, a página obedece e não volta sozinha. |
+| `sessionStorage` bloqueado | passou | O vídeo abre a seção e não há erro. Ver a observação 1. |
+| Pular, fim, rever e console | passou | Funcionam depois de atualizar, sem erro no console e sem rolagem horizontal. |
+| Tempo até o `load` em 1440 | sem piora | Primeira visita em `/#impacto`, vídeo tocando nas duas, 12 medições alternadas de cada: mediana de 1,65 s, contra 1,70 s na `origin/main`. As faixas se sobrepõem. DOM pronto em 87 ms nas duas. |
+
+### Observações
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | 1. Com `sessionStorage` bloqueado, a posição não é guardada: em 390, atualizar no segundo cartão ainda cai em "Conteúdo", com o vídeo acima da tela. Configuração rara. | frontend, opcional |
+
+Já existia na `origin/main`, com o mesmo resultado:
+
+- Em 1440, com o vídeo na seção e a pessoa 200 px dentro de "Conteúdo", cada atualização desce a página 32 px.
+- Em 844x390, abrir `/#impacto` mostra o título e só parte do vídeo, que não começa até a pessoa rolar. Atualizar ali dá no mesmo.
+
+### Não testado e por quê
+
+- Safari, iPhone e Firefox: não instalados. O Safari restaura a rolagem de outro jeito.
+- Cache de voltar do navegador: não ativou no Chromium de teste.
+- Barra de endereço que encolhe no celular: não simulada.
+
 ## Rodada 5: atualizar a página, 2026-12-29: reprovado
 
 Testado em Chromium (Playwright) no commit `6bde9ff`, contra a `origin/main`, com atualização real da página, em 390 e 1440, pt e en. A regra nova funciona em todos os caminhos. Falha a posição: no celular, quem atualiza mais abaixo nos cartões cai fora da seção e não vê o vídeo.
