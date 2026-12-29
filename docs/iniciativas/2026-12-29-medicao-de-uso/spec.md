@@ -40,13 +40,13 @@ Nenhum texto novo.
 
 ## Critérios de aceite
 
-- [ ] CA1: cada evento da tabela dispara uma vez por ação, com o nome exato, em 1440px e 390px.
-- [ ] CA2: `historia_fim` não dispara sem rolar e dispara só uma vez, nas 15 histórias.
-- [ ] CA3: os eventos anteriores continuam com os mesmos nomes e sem duplicar.
-- [ ] CA4: com `window.clarity` ausente, tudo funciona e não há erro no console; se ele lançar erro, o arquivo novo não o propaga.
-- [ ] CA5: nenhum dado pessoal, texto digitado ou endereço completo é enviado; só os nomes da tabela.
-- [ ] CA6: nenhuma diferença visual, e o arquivo não bloqueia a página.
-- [ ] CA7: teclado (Enter) dispara o mesmo que o clique.
+- [x] CA1: cada evento da tabela dispara uma vez por ação, com o nome exato, em 1440px e 390px.
+- [x] CA2: `historia_fim` não dispara sem rolar e dispara só uma vez, nas 15 histórias.
+- [x] CA3: os eventos anteriores continuam com os mesmos nomes e sem duplicar.
+- [x] CA4: com `window.clarity` ausente, tudo funciona e não há erro no console; se ele lançar erro, o arquivo novo não o propaga.
+- [x] CA5: nenhum dado pessoal, texto digitado ou endereço completo é enviado; só os nomes da tabela.
+- [x] CA6: nenhuma diferença visual, e o arquivo não bloqueia a página.
+- [x] CA7: teclado (Enter) dispara o mesmo que o clique.
 
 ## Quem participa
 
