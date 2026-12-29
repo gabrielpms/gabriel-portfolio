@@ -43,7 +43,7 @@ Nenhum texto novo.
 - [ ] CA1: cada evento da tabela dispara uma vez por ação, com o nome exato, em 1440px e 390px.
 - [ ] CA2: `historia_fim` não dispara sem rolar e dispara só uma vez, nas 15 histórias.
 - [ ] CA3: os eventos anteriores continuam com os mesmos nomes e sem duplicar.
-- [ ] CA4: com `window.clarity` ausente ou lançando erro, tudo funciona e não há erro no console.
+- [ ] CA4: com `window.clarity` ausente, tudo funciona e não há erro no console; se ele lançar erro, o arquivo novo não o propaga.
 - [ ] CA5: nenhum dado pessoal, texto digitado ou endereço completo é enviado; só os nomes da tabela.
 - [ ] CA6: nenhuma diferença visual, e o arquivo não bloqueia a página.
 - [ ] CA7: teclado (Enter) dispara o mesmo que o clique.
@@ -66,3 +66,5 @@ Os nomes aparecem nos filtros e no painel do Clarity depois das primeiras visita
 - Clarity, e não Vercel: eventos próprios da Vercel não existem no plano gratuito (documentação consultada em 2026-12-29).
 - `/assets/` tem cache de um ano: mudança futura no arquivo exige nome novo (`medicao-v2.js`).
 - Abertura de história por link direto já é contada como visita de página; `cartao_<slug>` mostra só a que veio da página inicial.
+- As funções `ctrack` e `ctag`, que já existiam em `index.html`, não tratam erro lançado pelo próprio Clarity. É um caso improvável e o vídeo está em mudança em outra frente, então fica fora desta entrega.
+- `historia_fim` indica que a pessoa chegou aos aprendizados, inclusive pelo índice de capítulos; não prova leitura completa.

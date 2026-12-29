@@ -1,14 +1,14 @@
 # Status
 
-**Etapa atual:** desenvolvimento
+**Etapa atual:** teste
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
 | Especificação | product-manager | pronta | |
 | Design | designer | não participa | sem mudança visual |
-| Back-end | backend | | |
+| Back-end | backend | pronto | 16 páginas |
 | Front-end | frontend | não participa | |
-| Teste | qa | | |
+| Teste | qa | em andamento | |
 | Publicação | product-manager | | |
 
 ## Histórico
