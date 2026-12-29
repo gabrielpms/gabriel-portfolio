@@ -1,5 +1,37 @@
 # QA
 
+## Rodada 4: cena do Banco BV, 2026-12-29: aprovado
+
+Testado em Chromium (Playwright) no commit `bcdc443`, contra a `origin/main` e o filme da rodada 3. Só restam duas observações baixas.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA23 | passou | Os três momentos aparecem animados em pt e en, com os textos da spec, sem erro de língua nem mistura de idiomas. Os fatos são os da página do BV: mais de 12 anos, só a taxa, 5 anos, orçamento acima do previsto e 2,5 meses. Visto de 78 a 93 s em folhas de 6 quadros por segundo, com as passagens da Volkswagen e para a Coops. Sem corte nem salto. |
+| CA24 | passou | Tempo completo na tela: frase do primeiro momento, 2,3 s; "Banco", "Concessionária" e "Cliente", 1,95 s; "Da taxa de juros ao ecossistema.", 2,2 s; 5 anos, orçamento e 2,5 meses, cerca de 2,9 s ou mais. Legível na página em 390 (vídeo com 374 px de largura) e fora das faixas de fusão. |
+| CA25 | passou | Pessoas em silhueta, sem rosto, e nenhum dado pessoal. Os nomes dos quatro módulos já são legíveis no mapa publicado na página do BV; o conteúdo deles é só desenho. |
+| CA26 | passou | 126,5 s e 3795 quadros nos quatro arquivos, com faststart. 540p com 12,5 MB; 720p com 23,0 e 23,1 MB. Rótulo com 2 minutos e 6 segundos em pt e en. O trecho fixo da máscara da Volkswagen (66,2 a 79,1 s) está ligado em 69 e 71 s e desligado em 62 e 82 s. |
+| Som | passou | Do começo ao fim, -16,7 LUFS. Pico do arquivo 0,608 contra 0,601 da trilha. Maior diferença amostra a amostra, 0,23 em 92,28 s, por três amostras e sem passar da amplitude da música em volta: não é um estalo como o da rodada 3. |
+| Planta "Conjunto" | passou | No lugar do mapa, o cliente e os quatro módulos, sem cobrir o rótulo "Banco BV". Os outros sete espaços e os números continuam iguais. |
+| Resto do filme | passou | Quadro a quadro em baixa resolução e em 18 pontos vistos a olho, igual ao anterior fora da cena do BV e da planta. Nenhum quadro preto nem congelado. |
+| Página | passou | Em 360, 390, 768, 844x390, 1440 e 1920, pt e en: arquivo certo, tocar, pular com o título parado, foco no primeiro cartão, sem rolagem horizontal e sem erro no console. Em 390 e 1440: som, tela cheia, fim e rever. Em 1440: teclado, movimento reduzido, economia de dados e erro de arquivo. |
+| Idioma no meio da cena | passou | Em 390 e 1440, trocando em 82, 85 e 89 s, nos dois sentidos: o vídeo segue do mesmo ponto, tocando, com o arquivo e o rótulo do novo idioma. |
+| Cartões | passou | Em 390 e 1440, pt e en: mesmo HTML, medidas e conteúdo das categorias que a `origin/main`. Só sobem 27 px em 1440 e 54 px em 390, por causa do texto curto aprovado na rodada 3. |
+
+### Observações
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| baixa | 1. Aos 86,5 s, na saída, o cartão "Fideliza BV" encosta no ponto final de "ecossistema." por cerca de 0,1 s. A frase já foi lida. | designer, opcional |
+| baixa | 2. Em 390, o rótulo pequeno do topo ("Banco BV · Financiamento de veículos") fica ilegível. É igual em todas as cenas do filme e já vinha de antes. | designer, opcional |
+
+As falhas baixas 2, 3 e 4 da rodada 3 seguem abertas e opcionais. A falha 1, do estalo, está resolvida.
+
+### Não testado e por quê
+
+- Safari, iPhone e Firefox: não instalados.
+- O som não foi ouvido por uma pessoa, só medido.
+- Fluidez em aparelho real: não medida.
+
 ## Rodada 3: cena da Flutter e texto curto, 2026-12-29: aprovado com ressalvas
 
 Testado em Chromium (Playwright) no commit `fd019ef`, contra a `origin/main`. Os critérios CA16 a CA22 passaram. Resta uma falha média no som, que vale corrigir antes de publicar, porque os arquivos ficam em cache por um ano.

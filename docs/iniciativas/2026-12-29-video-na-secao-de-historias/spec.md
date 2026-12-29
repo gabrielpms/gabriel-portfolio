@@ -138,9 +138,9 @@ A cena, que mostrava um mapa parado por 4 s, passa a contar a história em três
 | O "%" se abre em módulos que orbitam o cliente | Da taxa de juros *ao ecossistema.* | From interest rates *to an ecosystem.* |
 | Caminho de cinco marcos, um por ano | 5 anos de visão aprovada; orçamento aprovado acima do previsto; 2,5 meses da imersão à visão aprovada | 5-year vision approved; budget approved above plan; 2.5 months from immersion to approved vision |
 
-- [ ] CA23: os três momentos aparecem animados, com esses textos, iguais aos fatos da página do BV.
-- [ ] CA24: cada frase ou número fica completo e legível por pelo menos 1,8 s, também em 390 px, fora das faixas de fusão.
-- [ ] CA25: nenhum texto estratégico do cliente legível, nenhum rosto real, nenhum dado pessoal.
-- [ ] CA26: duração no rótulo, trecho fixo da máscara e tamanhos conferidos; 540p até 13 MB e 720p até 25 MB; som sem estalo.
+- [x] CA23: os três momentos aparecem animados, com esses textos, iguais aos fatos da página do BV.
+- [x] CA24: cada frase ou número fica completo e legível por pelo menos 1,8 s, também em 390 px, fora das faixas de fusão.
+- [x] CA25: nenhum texto estratégico do cliente legível, nenhum rosto real, nenhum dado pessoal.
+- [x] CA26: duração no rótulo, trecho fixo da máscara e tamanhos conferidos; 540p até 13 MB e 720p até 25 MB; som sem estalo.
 
 Desvio aceito: as palavras "Banco", "Concessionária" e "Cliente" ("Bank", "Dealership", "Customer") aparecem no primeiro momento, para a cena funcionar sem som. Os marcos 1 a 5 são os anos da visão, sem entregas ligadas a eles, porque o roadmap real tem três horizontes.

@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** rodada 4, cena do BV
+**Etapa atual:** aguardando o ok do Gabriel para publicar
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -20,3 +20,4 @@
 - 2026-12-29: rodada 2 aprovada no QA. Gabriel pediu a cena da Flutter com as quatro ações e os números novos. Rodada 3 aberta (CA16 a CA19).
 - 2026-12-29: rodada 3 aprovada no QA (cena da Flutter, Face ID, nota 4,85, texto curto); estalo no som corrigido.
 - 2026-12-29: Gabriel pediu a cena do BV mais atrativa. Rodada 4 aberta (CA23 a CA26).
+- 2026-12-29: rodada 4 aprovada no QA (cena do BV, filme com 126,5 s).
