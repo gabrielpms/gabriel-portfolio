@@ -144,3 +144,14 @@ A cena, que mostrava um mapa parado por 4 s, passa a contar a história em três
 - [x] CA26: duração no rótulo, trecho fixo da máscara e tamanhos conferidos; 540p até 13 MB e 720p até 25 MB; som sem estalo.
 
 Desvio aceito: as palavras "Banco", "Concessionária" e "Cliente" ("Bank", "Dealership", "Customer") aparecem no primeiro momento, para a cena funcionar sem som. Os marcos 1 a 5 são os anos da visão, sem entregas ligadas a eles, porque o roadmap real tem três horizontes.
+
+## Rodada 5: atualizar a página
+
+**Pedido do Gabriel (2026-12-29):** "quero quando atualize a página o vídeo volte a tocar".
+
+Vale no lugar da regra do item 8 para quem já viu ou pulou.
+
+- [x] CA27: ao atualizar a página, o vídeo volta a abrir a seção e toca do início, mesmo para quem já viu, pulou ou tinha vindo de uma história.
+- [x] CA28: voltar de uma história continua abrindo direto nos cartões, também depois de uma atualização.
+- [x] CA29: movimento reduzido e economia de dados continuam indo direto aos cartões ao atualizar.
+- [x] CA30: ao atualizar, quem estava na seção vê o vídeo inteiro tocando, e quem já tinha passado dela fica no mesmo ponto da leitura, no celular e no computador.
