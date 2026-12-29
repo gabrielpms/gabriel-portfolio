@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vídeo de impacto · protótipo</title>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;src:url(instrument-serif-latin-400-normal.woff2) format("woff2")}
+:root{--page:#090D0B;--on:#ECF4EE;--on2:rgba(236,244,238,.72);--mint:#BFF0D2;--line2:rgba(236,244,238,.16);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--page);color:var(--on);font-family:Inter,system-ui,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#film{display:block;width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9}
+#pp{position:fixed;left:16px;bottom:16px;min-width:44px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(15,21,18,.8);color:var(--on);font:500 14px var(--mono);cursor:pointer;opacity:.75;transition:opacity .3s}
+#pp:hover,#pp:focus-visible{opacity:1}#pp:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.still #txt{position:static;width:min(92vw,1160px);height:auto;clip-path:none;columns:2 320px;font-size:16px;line-height:1.5;padding:8px 24px 40px}.still #pp{display:none}
+body.rec #pp{display:none}
+@media (max-width:760px){#pp{opacity:.8}}
+</style>
+</head>
+<body>
+<main><canvas id="film" width="1920" height="1080" role="img" aria-describedby="txt"></canvas><ul id="txt"></ul></main>
+<button id="pp" type="button">Pausar</button>
+<script src="engine.js"></script><script src="textos.js"></script><script src="cenas.js"></script><script src="acesso.js"></script><script src="negociacao.js"></script><script src="coops.js"></script><script src="central.js"></script><script src="bv.js"></script>
+<script>
+const film=document.getElementById("film"),fx=film.getContext("2d",{willReadFrequently:true});
+const Q=new URLSearchParams(location.search),still=matchMedia("(prefers-reduced-motion: reduce)").matches&&!Q.has("rec");
+document.documentElement.lang=LANG==="en"?"en":"pt-BR";if(Q.has("rec"))document.body.classList.add("rec");
+/* resultados, negociação simulada, interface da Volkswagen e cartas da Coops em texto, para leitor de tela e para o quadro parado */
+{const j=s=>s.replace(/\n/g," "),g=D.neg,v=n=>g.cur+n,ng=["GETNINJAS · "+g.rot,`${g.who[0]}: ${g.m[0]} ${g.who[1]}: ${g.m[1]} ${g.who[0]}: ${g.m[2]} ${g.who[2]}: ${g.t}: ${g.r[0]} ${v(480)}, ${g.r[1]} ${v(120)}, ${g.r[2]} ${v(600)}. ${g.b[1]}.`],c=D.co,l=s=>s.join(" "),low=s=>s[0]+s.slice(1).toLowerCase(),coops=[c.room[0],`${low(c.room[1])}. ${l(c.s)} ${low(c.ini[0])}: ${l(c.ini[1])}. ${c.ctx.map(l).join(", ")}. ${c.btn}. ${low(c.rp)}: ${c.par.map(l).join(", ")}. ${c.dk.map(l).join(", ")}.`],r=[...D.n3.map(n=>n[0]===D.fl.time?[n[0],D.fl.sr]:n),D.n4,D.n5,ng,...D.ng,[D.r6a.split(" · ")[0],D.vw.sr(D.vw.hi+" "+D.vw.q.join(" "))],...D.n6,[D.r6b.split(" · ")[0],`${D.bv.m1.join(" ")} ${D.bv.m2.join(" ")} ${D.bv.mods.join(", ")}.`],...D.b6,coops,D.co.n,...D.g7.flatMap(g=>g.n.map(n=>[n[0],n[1]])),...D.n8];document.getElementById("txt").innerHTML=r.map(n=>`<li><strong>${n[0]}</strong> ${j(n[1])}</li>`).join("")}
+window.DURATION=DURATION;
+/* s em segundos; n subquadros dão o desfoque de movimento da exportação (obturador de 180 graus) */
+window.seek=(s,n=1)=>{for(let j=0;j<n;j++){frame(Math.max(0,Math.min(DURATION-.001,s+(j/n-.0)*(.5/30))));fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation="source-over";fx.globalAlpha=1/(j+1);fx.drawImage(main,0,0)}
+ /* última cena: a câmera segue avançando devagar. A ampliação vem depois da média dos subquadros, para não escurecer o fundo */
+ const z=1+.03*(s>120.9?1-Math.pow(1-(s-120.9)/5.6,1.6):0);if(z>1){const m=main.x;m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation="copy";m.drawImage(film,0,0);m.globalCompositeOperation="source-over";fx.globalAlpha=1;fx.drawImage(main,960-960*z,900-900*z,1920*z,1080*z)}finish(fx,s)};
+window.ready=loadAll().then(()=>{seek(still?117.9:0);
+ if(still){document.documentElement.classList.add("still");return}if(Q.has("rec"))return;
+ let t=+Q.get("t")||0,last=0,on=true;const pp=document.getElementById("pp"),W1=LANG==="en"?["Pause","Play"]:["Pausar","Tocar"];pp.textContent=W1[0];const tg=()=>{on=!on;last=0;pp.textContent=W1[on?0:1]};pp.onclick=tg;
+ const loop=n=>{if(on){if(last)t+=Math.min(.25,(n-last)/1000);last=n;if(t>=DURATION){t=DURATION;seek(t);on=false;t=0;pp.textContent=W1[1]}else seek(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)});
+</script>
+</body>
+</html>
