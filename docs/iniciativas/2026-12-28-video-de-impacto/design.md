@@ -1,6 +1,6 @@
 # Design: vídeo de impacto
 
-Filme de 101 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
+Filme de 108 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
 
 ## Conceito
 
@@ -16,7 +16,7 @@ Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, 
 | 4. Santander Way | Cinco linhas e cinco telas, vista explodida, um aparelho. Recuo até um campo de milhares | Mergulho no campo. O fio sobe e vira garrafa |
 | 5. Wine | A página abre como janela a partir da garrafa. Etiquetas se ligam ao perfil | A página sai pela direita e o fio se parte em 46 linhas soltas |
 | 6. GetNinjas | Linhas corais entram, viram e saem sem se encontrar. A vitrine sobe, a câmera chega perto e a negociação acontece mensagem a mensagem. Na aprovação os fios se ligam em menta, a câmera recua, quatro peças se encaixam no aparelho, e as linhas viram um feixe menta que liga clientes e profissionais | O aparelho recua até o ponto de fuga e o feixe se abre nas pistas da estrada |
-| 7. Futuro | Estrada em velocidade, central multimídia curva, placas que chegam e passam | A câmera sobe. A estrada vira mapa, e os nós do mapa saem da tela, giram e viram cartas |
+| 7. Futuro | Estrada em velocidade e a central curva apagada. O fio vira o anel que lê o rosto, as camadas da central chegam uma a uma, o celular pergunta e o carro esfria. As placas passam | A rota do mapa cresce até virar o caminho do mapa do BV, e os nós do mapa saem da tela, giram e viram cartas |
 | 8. Coops | As cartas embaralham, abrem em leque e são distribuídas na mesa. Uma luz lê as cinco, o fio as costura, elas se fundem e voltam como parecer. Três decks se formam | Os decks se desfazem em pontos, que viram as pessoas |
 | 9. Times | 21 pontos soltos se organizam em grupos de 12, 4 e 5 | Recuo de uma vez: a cena inteira vira a sala "Times" |
 | 10. O conjunto | Planta com oito salas em perspectiva: quatro ao fundo e quatro à frente, com o fio passando por elas na ordem do filme | Pisos se dobram em três cartões. Wine e GetNinjas dividem a capa do terceiro; Coops e Volkswagen, a base |
@@ -116,11 +116,43 @@ Pedido do Gabriel: a Coops no filme, falando de IA, com os componentes animados.
 - **Tempo no código:** a cena está em `coops.js` e vale de 65,7 a 79,6 s. Depois dela, `frame()` desconta mais 12 segundos (`COSH`).
 - **Trilha:** estalos secos nas cartas, crescendo na leitura, acorde na fusão e acento no resultado.
 
+## Quinta versão
+
+Pedido do Gabriel: animar a interface da Volkswagen. A cena 7 ganhou 7 segundos e o resto andou junto.
+
+| Instante | O que aparece |
+| --- | --- |
+| 55,8 a 58,6 s | Estrada e frase, completa de 56,7 a 58,6 s. A central sobe apagada, só com os contornos e o reflexo da estrada no vidro |
+| 58,4 a 59,2 s | A câmera chega perto do perfil. O fio sai da estrada e dá uma volta e meia no retrato |
+| 58,95 a 59,7 s | A leitura desce pelo rosto e devolve a cor à foto. O anel passa de coral a menta e "Ricardinho" aparece |
+| 59,8 a 60,4 s | O carro acende da frente para trás: faróis, bancos um a um e lanternas |
+| 60,4 a 62,3 s | Viagem, mapa, coins, convite, música e barra chegam de distâncias diferentes. A câmera corre da esquerda para a direita |
+| 62,7 a 63,5 s | O carro sai do painel e o celular da Camila sobe ao lado |
+| 64,0 a 65,56 s | A pergunta fica completa até o toque em "Sim" |
+| 65,66 a 66,3 s | O fio corre do celular ao carro, o ar atravessa a cabine e 29°C vira 21.5° |
+| 66,2 a 67,0 s | O celular desce, o carro volta para o painel, já frio, e as placas chegam |
+| 67,03 a 69,08 s | 91 e 55 completos, com a central viva embaixo |
+| 68,95 a 70,0 s | A câmera mergulha no mapa e a rota vira o caminho do BV |
+
+- **Central em camadas:** cada painel é uma textura própria num cilindro raso, com sombra no vidro que se afasta enquanto ele está solto. A central parada foi abandonada.
+- **O que é foto:** carro, dois retratos, moeda e ícones da barra vêm das imagens do site. O resto é desenhado em código, em Inter.
+- **`nivus-recorte.webp`:** recorte do carro com fundo transparente. Junta a frente de `volkswagen-app-carro.webp` com a traseira de `volkswagen-central-multimidia.webp`, porque na primeira um aviso cobre a traseira.
+- **Luz da estrada:** riscos descem pelo vidro a partir do ponto de fuga, e faixas largas correm do centro para os lados, coral à esquerda e menta à direita. Não há piscada.
+- **Fio:** estrada, anel de leitura, rota do mapa, volta em torno do carro, rota de novo e mapa do BV, sem interrupção. A rota tem o mesmo desenho do caminho do BV em miniatura, por isso a passagem é só crescimento.
+- **21.5°:** é a temperatura que já aparece na barra da central.
+- **Letra:** a pergunta mede 62 px no quadro de 1920x1080 em português e 58 px em inglês.
+- **Textos ajustados:** "as 7h" virou "às 7h" e "Levar crianças escola" virou "Levar crianças à escola". Subtítulos pequenos da viagem, "Enjoy the life", "Status do veículo", o relógio da música e o horário da agenda saíram, porque não daria para ler.
+- **Capa, música e artista:** no lugar há um equalizador abstrato, no tempo da trilha. A imagem original não é mais desenhada inteira em nenhum ponto. Isso corrigiu também a planta e um fragmento da cena 1, onde parte do nome da música aparecia desde a primeira versão.
+- **Cores do produto:** azul, roxo e laranja das telas da Volkswagen ficam só nesta cena e não entram no design system.
+- **Inglês:** saudação, pergunta e botões mudam de idioma. O resto da central segue em português, como nas imagens.
+- **Tempo no código:** a cena está em `central.js` e vale de 55,7 a 70,4 s. Depois dela, `frame()` desconta 7 segundos (`VWSH`). Os instantes das seções anteriores deste documento são os de cada versão.
+- **Trilha:** a batida para na leitura, que tem um som agudo que sobe. Cada camada tem um toque grave curto. O ar-condicionado é um sopro com acorde. Da Coops em diante, só deslocamento.
+
 ## Leitura e acessibilidade
 
 - Cada resultado fica parado por 2 segundos ou mais.
 - Contraste medido pixel a pixel contra o fundo de cada texto, em 21 instantes da primeira versão e 20 das cenas novas ou alteradas. No pior 1% dos pixels, a menor razão foi 3,5:1, em texto grande (o mínimo AA nesse caso é 3:1).
-- Com `prefers-reduced-motion`, a página mostra o quadro do conjunto e a lista de resultados em texto. A mesma lista atende leitores de tela e inclui a negociação, identificada como simulação e com o nome de quem fala, e o conteúdo das cartas da Coops, identificado como fictício.
+- Com `prefers-reduced-motion`, a página mostra o quadro do conjunto e a lista de resultados em texto. A mesma lista atende leitores de tela e inclui a negociação, identificada como simulação e com o nome de quem fala, e o conteúdo das cartas da Coops, identificado como fictício. A interface da Volkswagen entra como descrição do que acontece, com a pergunta e a resposta.
 - O protótipo tem botão de pausa com foco visível e alvo de 44px.
 - Desktop e celular: o quadro se ajusta à largura. Em 390px os rótulos pequenos ficam ilegíveis, o que reforça a versão vertical como próxima etapa.
 
@@ -133,6 +165,8 @@ Pedido do Gabriel: a Coops no filme, falando de IA, com os componentes animados.
 | `prototipo/cenas.js` | As cenas e as passagens do fio |
 | `prototipo/negociacao.js` | Negociação simulada: aparelho, balões, cartão, fios e relógio |
 | `prototipo/coops.js` | Coops: mesa, cartas, leitura da IA, decks e relógio |
+| `prototipo/central.js` | Volkswagen: painel curvo, camadas, carro, celular, placas e relógio |
+| `prototipo/nivus-recorte.webp` | Recorte do carro usado na central |
 | `prototipo/textos.js` | Textos em português e inglês |
 | `prototipo/trilha.py` | Trilha original, sintetizada com numpy |
 | `prototipo/exportar.js` | Exportação dos quadros |
@@ -151,11 +185,13 @@ cd /tmp/video
 VF="scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"
 CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 5000k -maxrate 18M -bufsize 24M"
 ffmpeg -y -framerate 30 -i frames/f%05d.jpg -vf "$VF" $CO -pass 1 -an -f null /dev/null
-ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 101 -movflags +faststart video.mp4
+ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 108 -movflags +faststart video.mp4
 ```
 
-A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 44,7 a 53 s e de 65,7 a 79,6 s foram 16, porque há texto ou cartas em movimento rápido.
+A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 44,7 a 53 s, de 55,7 a 70,4 s e de 72,7 a 86,6 s foram 16, porque há texto ou cartas em movimento rápido.
 
 A terceira versão reaproveitou os quadros da segunda: até o 1340 com o mesmo número, e do 1590 em diante com 180 a mais. Só o trecho da negociação foi renderizado: `node exportar.js <pasta> pt 16 4 44.7 53`.
 
 A quarta versão reaproveitou os quadros da terceira: até o 1970 com o mesmo número, e do 2388 ao 2630 com 360 a mais. Foram renderizados a Coops (`node exportar.js <pasta> pt 16 4 65.7 79.6`) e a planta até o fim (`node exportar.js <pasta> pt 8 4 87.7 101`).
+
+A quinta versão renderizou de novo tudo que não tinha quadro guardado: do começo a 44,7 s, de 53 s a 55,7 s, de 70,4 a 72,7 s, e de 86,6 s ao fim, com 8 subquadros, e a Volkswagen com 16 (`node exportar.js <pasta> pt 16 4 55.7 70.4`). Vieram da quarta versão a negociação, com o mesmo número, e a Coops, com 210 quadros a mais.

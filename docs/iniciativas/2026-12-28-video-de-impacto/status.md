@@ -16,3 +16,4 @@
 - 2026-12-28: segunda versão, com 83 s, cena da GetNinjas, nova frase dos times e mais tempo de leitura na frase da cena 7. Teste completo do QA continua pendente.
 - 2026-12-28: terceira versão, com 89 s e a negociação simulada na cena da GetNinjas. A aprovação fica legível por cerca de 1,15 s, aceito pelo PM (CA9 pede 1,2 s). Teste completo do QA continua pendente.
 - 2026-12-29: quarta versão, com 101 s e a cena da Coops. O vídeo só entra no site depois da história nova da Coops (PR 55). Teste completo do QA continua pendente.
+- 2026-12-29: quinta versão, com 108 s e a central da Volkswagen animada. Capa, música e artista saíram de todas as cenas. História da Coops (PR 55) já publicada. Teste completo do QA continua pendente.
