@@ -15,10 +15,11 @@ pt:{
  s6:["Às vezes, o valor","ainda não existe."],r6a:"VOLKSWAGEN · MOBILIDADE",r6b:"BANCO BV · FINANCIAMENTO DE VEÍCULOS",
  n6:[["91","jobs to be done\nmapeados"],["55","funcionalidades para\no carro de 2027"]],
  b6:["5 anos","de visão aprovada, com orçamento\nacima do previsto"],
+ co:{room:["COOPS · PRODUTO PRÓPRIO","CONTEÚDO DAS CARTAS FICTÍCIO"],s:["A IA amplia o trabalho.","Quem decide é o time."],ini:["INICIATIVA",["Abertura","de conta"]],ctx:[["Impacto para","o negócio"],["Objetivo"],["Usuários"],["Métricas"]],btn:"Analisar com o meu Claude",rp:"PARECER DO AGENTE",par:[["Resumo e","prioridades"],["Usabilidade"],["Tagueamento"],["Leitura","estratégica"]],dk:[["Gestão","de time"],["Iniciativas"],["Ecossistema"]],n:["3 áreas","em uma plataforma só,\nconstruída com agentes de IA"]},
  s7:["Nada disso se faz sozinho.","Eu construo junto com os times."],
  g7:[{r:"AVANADE",n:[["12","designers\ncom PDI"],["~0%","de turnover"]]},{r:"INVOLVES",n:[["0 → 1","área de design\ndo 0 ao 1"]]},{r:"FLUTTER",n:[["4,18","de 5 em satisfação\ndo time"]]}],
  n8:[["40+","iniciativas"],["10+","setores"],["50+","pessoas mentoradas"]],
- r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TIMES","BANCO BV","VOLKSWAGEN"],
+ r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TIMES","BANCO BV","VOLKSWAGEN","COOPS"],
  s9:["Complexidade real.","Agora, as histórias."],
  c9:[["Liderança estratégica","e hands-on."],["Estratégia e fundação","de time."],["Comunidade e","experimentação."]]
 },
@@ -37,10 +38,11 @@ en:{
  s6:["Sometimes the value","doesn't exist yet."],r6a:"VOLKSWAGEN · MOBILITY",r6b:"BANCO BV · VEHICLE FINANCING",
  n6:[["91","jobs to be done\nmapped"],["55","features for\nthe 2027 car"]],
  b6:["5-year","vision approved, with a higher\nbudget than planned"],
+ co:{room:["COOPS · OWN PRODUCT","FICTIONAL CARD CONTENT"],s:["AI amplifies the work.","The team decides."],ini:["INITIATIVE",["Account","opening"]],ctx:[["Business","impact"],["Goal"],["Users"],["Metrics"]],btn:"Analyze with my Claude",rp:"AGENT REVIEW",par:[["Summary and","priorities"],["Usability"],["Tagging"],["Strategic","reading"]],dk:[["Team","management"],["Initiatives"],["Ecosystem"]],n:["3 areas","in a single platform,\nbuilt with AI agents"]},
  s7:["None of this happens alone.","I build together with the teams."],
  g7:[{r:"AVANADE",n:[["12","designers with\ndevelopment plans"],["~0%","turnover"]]},{r:"INVOLVES",n:[["0 → 1","design function\nfrom 0 to 1"]]},{r:"FLUTTER",n:[["4.18","out of 5 in\nteam satisfaction"]]}],
  n8:[["40+","initiatives"],["10+","industries"],["50+","people mentored"]],
- r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TEAMS","BANCO BV","VOLKSWAGEN"],
+ r8:["FLUTTER","SANTANDER WAY","WINE","GETNINJAS","TEAMS","BANCO BV","VOLKSWAGEN","COOPS"],
  s9:["Real complexity.","Now, the stories."],
  c9:[["Strategic, hands-on","leadership."],["Strategy and team","foundation."],["Community and","experimentation."]]
 }};

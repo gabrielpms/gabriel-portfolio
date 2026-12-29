@@ -1,10 +1,10 @@
 # Design: vídeo de impacto
 
-Filme de 89 segundos, dez cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
+Filme de 101 segundos, onze cenas, 1920x1080, 30 quadros por segundo. O vídeo exportado não fica no repositório.
 
 ## Conceito
 
-Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, e cada sala repete essa passagem: começa coral e termina menta quando o resultado aparece. O fio é um único traço de 420 pontos. Nas trocas de cena ele se deforma de um desenho para o outro (linha, corredor, onda, garrafa, feixe, estrada, mapa, rede de pessoas, planta, seta), por isso não há corte.
+Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, e cada sala repete essa passagem: começa coral e termina menta quando o resultado aparece. O fio é um único traço de 420 pontos. Nas trocas de cena ele se deforma de um desenho para o outro (linha, corredor, onda, garrafa, feixe, estrada, mapa, ponto de costura, rede de pessoas, planta, seta), por isso não há corte.
 
 ## Cenas
 
@@ -16,10 +16,11 @@ Um fio de luz atravessa o filme inteiro. Coral é complexidade, menta é valor, 
 | 4. Santander Way | Cinco linhas e cinco telas, vista explodida, um aparelho. Recuo até um campo de milhares | Mergulho no campo. O fio sobe e vira garrafa |
 | 5. Wine | A página abre como janela a partir da garrafa. Etiquetas se ligam ao perfil | A página sai pela direita e o fio se parte em 46 linhas soltas |
 | 6. GetNinjas | Linhas corais entram, viram e saem sem se encontrar. A vitrine sobe, a câmera chega perto e a negociação acontece mensagem a mensagem. Na aprovação os fios se ligam em menta, a câmera recua, quatro peças se encaixam no aparelho, e as linhas viram um feixe menta que liga clientes e profissionais | O aparelho recua até o ponto de fuga e o feixe se abre nas pistas da estrada |
-| 7. Futuro | Estrada em velocidade, central multimídia curva, placas que chegam e passam | A câmera sobe. A estrada vira mapa, e os nós do mapa viram pessoas |
-| 8. Times | 21 pontos soltos se organizam em grupos de 12, 4 e 5 | Recuo de uma vez: a cena inteira vira a sala "Times" |
-| 9. O conjunto | Planta com sete salas em perspectiva: quatro ao fundo e três à frente, com o fio passando por elas na ordem do filme | Pisos se dobram em três cartões. Wine e GetNinjas dividem a capa do terceiro |
-| 10. O convite | Os três cartões do site, com avanço lento da câmera | O fio termina em seta para baixo |
+| 7. Futuro | Estrada em velocidade, central multimídia curva, placas que chegam e passam | A câmera sobe. A estrada vira mapa, e os nós do mapa saem da tela, giram e viram cartas |
+| 8. Coops | As cartas embaralham, abrem em leque e são distribuídas na mesa. Uma luz lê as cinco, o fio as costura, elas se fundem e voltam como parecer. Três decks se formam | Os decks se desfazem em pontos, que viram as pessoas |
+| 9. Times | 21 pontos soltos se organizam em grupos de 12, 4 e 5 | Recuo de uma vez: a cena inteira vira a sala "Times" |
+| 10. O conjunto | Planta com oito salas em perspectiva: quatro ao fundo e quatro à frente, com o fio passando por elas na ordem do filme | Pisos se dobram em três cartões. Wine e GetNinjas dividem a capa do terceiro; Coops e Volkswagen, a base |
+| 11. O convite | Os três cartões do site, com avanço lento da câmera | O fio termina em seta para baixo |
 
 ## O que veio do site
 
@@ -87,11 +88,39 @@ Pedido do Gabriel: simular a negociação da plataforma na cena da GetNinjas. A 
 - **Tempo no código:** a negociação está em `negociacao.js` e vale de 44,7 a 53 s. Depois dela, `frame()` desconta 6 segundos (`NSH`) e o resto roda como na segunda versão.
 - **Trilha:** estalos na digitação, uma nota dupla por mensagem, escala curta na rolagem e acorde na aprovação.
 
+## Quarta versão
+
+Pedido do Gabriel: a Coops no filme, falando de IA, com os componentes animados. A cena ocupa 66 a 78 s e o resto andou 12.
+
+| Instante | O que aparece |
+| --- | --- |
+| 65,7 a 66,6 s | Os oito nós do mapa do BV levantam, giram e pousam como cartas em dois montes |
+| 66,5 a 67,7 s | Embaralham e abrem em leque. A frase entra e fica completa de 67,45 a 69,34 s |
+| 69,2 a 69,9 s | A carta da iniciativa salta do leque, dá uma volta e cai na mesa |
+| 69,7 a 71,1 s | Quatro cartas de contexto são lançadas e viram uma a uma. Grupo completo de 71,10 a 72,30 s |
+| 72,2 s | Toque em "Analisar com o meu Claude". O botão se fecha num fio de luz |
+| 72,3 a 73,45 s | A luz varre a mesa, o fio costura as cinco cartas, elas convergem e se fundem |
+| 73,5 a 74,6 s | Saem quatro cartas novas, que viram em sequência. Grupo completo de 74,60 a 75,62 s |
+| 75,6 a 76,5 s | As cartas formam três decks. O resultado fica completo de 76,53 a 78,56 s |
+| 77,9 a 78,9 s | Os decks se quebram em peças pequenas, que se juntam nos 21 pontos da cena dos times |
+
+- **Cartas em código:** cor, cantos, ícone de linha no alto, rótulo em mono, título, régua e camadas atrás do deck vêm das telas da Coops. As cores ficam só nas cartas e no botão, e não entram no design system do portfólio.
+- **Verso:** as telas não mostram o verso das cartas. Ele foi criado com o fundo quase preto da Coops, contorno lilás e os quadradinhos coloridos que já aparecem nas cartas de time e de produto.
+- **Letra:** Inter nos títulos, para ficar no sistema do portfólio. No quadro de 1920x1080, os títulos em leitura medem de 44 a 62 px nas cartas da mesa, de 53 a 58 px no parecer e de 43 a 48 px nos decks.
+- **Barras no lugar do texto pequeno:** o corpo das cartas é só um desenho. Nenhum texto, número ou nota foi acrescentado.
+- **Física:** cada carta tem espessura, sombra que se afasta com a altura, reflexo durante o giro e assentamento no pouso. Os pousos sacodem as vizinhas e acendem a malha de pontos da mesa, e a carta que passa por cima levanta as que já pousaram.
+- **Leitura da IA:** o ponto passa por furos nas cartas e continua preso a elas quando convergem. O fio passa de coral a menta na frente da luz. A fusão tem um clarão só.
+- **Resultado:** "3 áreas" em destaque e o resto em legenda, como nas outras salas.
+- **Planta:** a frente passou a Volkswagen, Banco BV, Coops e Times, da direita para a esquerda. Na dobra, a Coops cruza na frente do BV, porque a história dela está em "Comunidade e experimentação".
+- **Correções na passagem para a planta e no fim:** havia um salto de 20 px em 87,7 s e um escurecimento leve do fundo em 95,4 s, herdados das versões anteriores.
+- **Tempo no código:** a cena está em `coops.js` e vale de 65,7 a 79,6 s. Depois dela, `frame()` desconta mais 12 segundos (`COSH`).
+- **Trilha:** estalos secos nas cartas, crescendo na leitura, acorde na fusão e acento no resultado.
+
 ## Leitura e acessibilidade
 
 - Cada resultado fica parado por 2 segundos ou mais.
 - Contraste medido pixel a pixel contra o fundo de cada texto, em 21 instantes da primeira versão e 20 das cenas novas ou alteradas. No pior 1% dos pixels, a menor razão foi 3,5:1, em texto grande (o mínimo AA nesse caso é 3:1).
-- Com `prefers-reduced-motion`, a página mostra o quadro do conjunto e a lista de resultados em texto. A mesma lista atende leitores de tela e inclui a negociação, identificada como simulação e com o nome de quem fala.
+- Com `prefers-reduced-motion`, a página mostra o quadro do conjunto e a lista de resultados em texto. A mesma lista atende leitores de tela e inclui a negociação, identificada como simulação e com o nome de quem fala, e o conteúdo das cartas da Coops, identificado como fictício.
 - O protótipo tem botão de pausa com foco visível e alvo de 44px.
 - Desktop e celular: o quadro se ajusta à largura. Em 390px os rótulos pequenos ficam ilegíveis, o que reforça a versão vertical como próxima etapa.
 
@@ -101,8 +130,9 @@ Pedido do Gabriel: simular a negociação da plataforma na cena da GetNinjas. A 
 | --- | --- |
 | `prototipo/index.html` | Página, `window.seek(segundos)`, `window.DURATION` e reprodução |
 | `prototipo/engine.js` | Câmera, telas em perspectiva, luz, texto e números |
-| `prototipo/cenas.js` | As dez cenas e as passagens do fio |
+| `prototipo/cenas.js` | As cenas e as passagens do fio |
 | `prototipo/negociacao.js` | Negociação simulada: aparelho, balões, cartão, fios e relógio |
+| `prototipo/coops.js` | Coops: mesa, cartas, leitura da IA, decks e relógio |
 | `prototipo/textos.js` | Textos em português e inglês |
 | `prototipo/trilha.py` | Trilha original, sintetizada com numpy |
 | `prototipo/exportar.js` | Exportação dos quadros |
@@ -111,7 +141,7 @@ Para assistir: abra `prototipo/index.html`. `?lang=en` troca o idioma e `?t=20` 
 
 ## Como exportar
 
-Leva cerca de 12 minutos de quadros e 4 de montagem em quatro núcleos. Se a exportação for interrompida, rode de novo: quadros prontos são pulados. Depois de mudar o código, apague a pasta de quadros.
+Leva cerca de 14 minutos de quadros e 4 de montagem em quatro núcleos. Se a exportação for interrompida, rode de novo: quadros prontos são pulados. Depois de mudar o código, apague a pasta de quadros.
 
 ```bash
 cd docs/iniciativas/2026-12-28-video-de-impacto/prototipo
@@ -121,9 +151,11 @@ cd /tmp/video
 VF="scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"
 CO="-c:v libx264 -preset slow -profile:v high -aq-mode 3 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -b:v 5000k -maxrate 18M -bufsize 24M"
 ffmpeg -y -framerate 30 -i frames/f%05d.jpg -vf "$VF" $CO -pass 1 -an -f null /dev/null
-ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 89 -movflags +faststart video.mp4
+ffmpeg -y -framerate 30 -i frames/f%05d.jpg -i t.wav -vf "$VF" -af "volume=-2.1dB,alimiter=limit=0.84:level=false" $CO -pass 2 -c:a aac -b:a 192k -ar 48000 -t 101 -movflags +faststart video.mp4
 ```
 
-A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 60 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 44,7 a 53 s foram 16, porque o texto se move mais rápido.
+A montagem usa duas passagens com taxa fixa porque a qualidade constante (crf 16) passaria do limite de 70 MB. O desfoque de movimento vem da média de 8 subquadros por quadro; de 44,7 a 53 s e de 65,7 a 79,6 s foram 16, porque há texto ou cartas em movimento rápido.
 
 A terceira versão reaproveitou os quadros da segunda: até o 1340 com o mesmo número, e do 1590 em diante com 180 a mais. Só o trecho da negociação foi renderizado: `node exportar.js <pasta> pt 16 4 44.7 53`.
+
+A quarta versão reaproveitou os quadros da terceira: até o 1970 com o mesmo número, e do 2388 ao 2630 com 360 a mais. Foram renderizados a Coops (`node exportar.js <pasta> pt 16 4 65.7 79.6`) e a planta até o fim (`node exportar.js <pasta> pt 8 4 87.7 101`).

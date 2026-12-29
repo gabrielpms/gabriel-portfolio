@@ -3,11 +3,11 @@
 Uso: python3 trilha.py saida.wav   (depois: ffmpeg ajusta para -16 LUFS, ver design.md)"""
 import sys, wave
 import numpy as np
-SR=48000; DUR=89.0; S=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
+SR=48000; DUR=101.0; S=0.0; N=int(SR*DUR); rg=np.random.default_rng(7)
 dry=np.zeros((N,2)); wet=np.zeros((N,2)); duck=np.ones(N)
 f=lambda m:440*2**((m-69)/12)
 def put(sig,t,g=1.,pan=0.,rev=.25):
-    i=int((t+S)*SR)  # S desloca o relógio das cenas que vieram depois da GetNinjas e da negociação
+    i=int((t+S)*SR)  # S desloca o relógio das cenas que vieram depois da GetNinjas, da negociação e da Coops
     if i>=N: return
     sig=sig[:N-i]; a=(pan+1)*np.pi/4; st=np.stack([sig*np.cos(a),sig*np.sin(a)],1)*g
     dry[i:i+len(sig)]+=st*(1-rev*.5); wet[i:i+len(sig)]+=st*rev
@@ -123,18 +123,47 @@ hit(42.0,[57,64],.6); bed(42,['Dm','C','Bb'],.052,.27,.36,1500); kicks(42,48,.5,
 hit(45.75,[69,76],.5); put(bell(81,2),45.85,.13,.4,.5); put(whoosh(.8,True,500,8000),47.4,.22,0,.3); put(whoosh(1.2,False,300,5000),48.1,.14,0,.4)
 for i in range(8): put(bell([62,65,69,72,74,77,81,86][i],2),48.65+i*.22,.10,-.5+i*.14,.6)
 bed(48,['F','C'],.0,.18,.46,1500); kicks(48,51.5,1.,.55); hit(50.0,[65,72,77,81],.8,29)
-# ---- 8: Times, o respiro
+# ---- 8: Coops, com IA. tempo do filme; cartas são estalos secos com um sopro curto
+S=0.0
+def flick(t,pan=0.,g=.10,d=.05): put(bp(rg.normal(size=int(d*SR)),1400,7500)*np.exp(-T(d)*(5/d))*np.minimum(1,T(d)/.0015),t,g*3.2,pan,.16)
+def land(t,pan=0.,g=.16): put(np.sin(2*np.pi*(92*T(.12)+1.1*(1-np.exp(-40*T(.12)))))*np.exp(-T(.12)*38),t,g*1.5,pan,.12); flick(t,pan,g*.55,.035)
+def swish(t,pan=0.,g=.05,d=.32): put(whoosh(d,True,700,5200),t,g,pan,.25)
+for i in range(8): swish(65.74+i*.045,-.3+i*.12,.035); flick(66.36+i*.045,-.2+i*.1,.07)
+for i in range(8): flick(66.52+i*.036,(-1)**i*.35,.085)                       # embaralhar
+for i in range(8): flick(67.02+i*.045,-.1+i*.09,.075); put(pluck([62,65,69,72,74,77,81,84][i],.3,.7),67.02+i*.045,.045,-.1+i*.09,.4)   # leque
+put(pad(CH['Dm'],3.5,.5,.6,1500),66.1,.42,0,.45); put(pad(CH['Bb'],2.4,.4,.4,1500),69.3,.42,0,.45); kicks(67,69,1.,.4); kicks(69.9,72.2,.5,.38); hats(70,72,.03)
+for j in range(4): put(sub(38,.21),67.25+j*.5,.16)
+for j in range(9): put(sub(34,.21),69.95+j*.25,.14*(1 if j%2==0 else .7))
+swish(69.3,0,.08,.5); land(69.88,0,.24); put(bell(74,1.6),69.9,.08,0,.5)
+PX=[-.6,-.3,.3,.6]
+for j in range(4):
+    swish(69.66+.14*j,PX[j]*.5,.05); land(70.16+.14*j,PX[j],.15); flick(70.38+.16*j,PX[j],.10); put(pluck([69,72,77,81][j],.4,.8),70.44+.16*j,.10,PX[j],.4); put(bell([69,72,77,81][j],1.3),70.44+.16*j,.05,PX[j],.5)
+flick(72.2,0,.16,.03); put(pluck(74,.25,.8),72.22,.12,0,.35)                    # toque no botão
+put(whoosh(1.25,True,300,7000),72.2,.17,0,.45)                                  # a leitura cresce
+t=T(1.2); put(sum(np.sin(2*np.pi*np.cumsum(f(m+5*(t/1.2)**2))/SR) for m in (62,69,74))*(t/1.2)**1.8*np.minimum(1,(1.2-t)/.04),72.24,.05,0,.6)
+for j in range(5): put(pluck([74,77,79,81,86][j],.3,.6),72.42+j*.11,.085,-.6+j*.3,.45); flick(72.42+j*.11,-.6+j*.3,.05)
+for j in range(5): swish(72.95+j*.03,-.4+j*.2,.05,.4)
+hit(73.46,[65,69,72,77,81],.72,29)                                              # transformação
+for j in range(4):
+    swish(73.48+.05*j,PX[j]*.6,.05); land(73.97+.05*j,PX[j],.13); flick(74.0+.12*j,PX[j],.10); put(bell([72,77,81,84][j],1.6),74.1+.12*j,.085,PX[j],.5)
+bed(73.5,['F'],.03,.18,.42,1700,dl=2.1); kicks(74,75.6,.5,.42)
+for j in range(4): swish(75.62+.04*j,.5-.3*j,.05); land(76.12+.05*j,.4-.3*j,.15)
+hit(76.3,[62,65,69,74,77,81],1.0,26); bed(76.3,['Dm'],.045,.2,.44,1900,dl=1.65); kicks(76.5,77.9,.5,.55); hats(76.5,77.9,.045)
+put(whoosh(1.1,False,300,6000),77.92,.15,0,.45)
+for i in range(16): put(pluck([81,77,74,72,69,65,62,57][i//2]+(12 if i%2 else 0),.22,.5),77.95+i*.05,.035,(-1)**i*.5,.5)   # pontos
+S=26.0  # daqui em diante, tempo do filme menos 26 s
+# ---- 9: Times, o respiro
 put(pad([38,45,50,54,57,64],6,1.2,1.5,1000),52,.5,0,.6); put(pad([43,50,57,59,62,66],5.4,1.2,1.4,1200),57,.5,0,.6)
 for t0,m in [(52.7,69),(53.4,66),(54.2,62),(55.0,64),(56.4,69),(57.8,74),(59.2,78),(60.0,76),(60.8,74)]: put(bell(m,3),t0,.10,.3*np.sin(t0),.75)
 for t0,ch in [(55.7,[50,57,62]),(57.1,[55,59,66]),(58.5,[57,62,69])]:
     put(boom(26,2.),t0,.22,0,.4)
     for k,m in enumerate(ch): put(bell(m+12,3),t0+k*.06,.09,(k-1)*.4,.7)
 put(whoosh(1.6,True,200,6000),60.7,.20,0,.5)
-# ---- 9: conjunto
+# ---- 10: conjunto
 hit(62.3,[62,69],.9); bed(62,['Dm','Bb','C'],.055,.25,.42,2000); kicks(63,68); hats(63,68)
 for k,t0 in enumerate([64.0,64.5,65.0]): hit(t0,[[69,74],[72,77],[76,81,88]][k],.62)
 put(whoosh(1.2,True,300,7000),67.0,.18,0,.4)
-# ---- 10: ré maior
+# ---- 11: ré maior
 hit(68.0,[],.5); put(pad(CH['A'],1.6,.1,.5,1900),68,.42,0,.5)
 for i in range(6): put(pluck([57,61,64,69,73,76][i]+12,.5),68.0+i*.25,.07,(-1)**i*.4,.5)
 hit(69.5,[62,66,69,74,78,81],1.1); put(pad([38,45,50,57,62,66,69,76],5.5,.1,3.2,1800),69.5,.62,0,.6)

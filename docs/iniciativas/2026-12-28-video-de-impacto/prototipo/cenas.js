@@ -1,8 +1,9 @@
-/* As dez cenas. Cada cena tem fundo (a), frente (b), textos (c) e o caminho do fio (th).
+/* As cenas do filme. Cada cena tem fundo (a), frente (b), textos (c) e o caminho do fio (th).
    As cenas 7 a 10 foram escritas antes da GetNinjas e contam o tempo num relógio próprio: tempo do filme menos LATE.
-   A negociação da GetNinjas (negociacao.js) para esse relógio por NSH segundos no meio da cena 6: frame() converte. */
+   A negociação da GetNinjas (negociacao.js) para esse relógio por NSH segundos no meio da cena 6, e a Coops (coops.js)
+   por mais COSH segundos entre o Banco BV e os times: frame() converte. */
 "use strict";
-const DURATION=89,LATE=8,N=420;
+const DURATION=101,LATE=8,N=420;
 const T0=[0,7,13,25,35,42,50,60,70,76,83];
 let SIL,TX={};
 const path=()=>new Float32Array(N*2);
@@ -25,7 +26,7 @@ async function loadAll(){const ims={};await Promise.all(Object.entries(FILES).ma
  TX.prof=cardTex(ims.wcli,26,272,544,500,40);TX.nodes=NODES.map(n=>cardTex(ims.bv,...n,n[3]<200?n[3]*.42:60));
  TX.tags=TAGS.map(q=>{const s=3,c=off((q[2]+26)*s,(q[3]+18)*s),x=c.x;x.fillStyle="#fff";x.beginPath();x.roundRect(0,0,c.width,c.height,c.height/2);x.fill();x.imageSmoothingQuality="high";x.drawImage(ims.wpdp,q[0],q[1],q[2],q[3],13*s,9*s,q[2]*s,q[3]*s);x.strokeStyle=rgba(C.mint2);x.lineWidth=7;x.beginPath();x.roundRect(4,4,c.width-8,c.height-8,c.height/2);x.stroke();return tex(c)});
  {const c=off(300,620);c.x.fillStyle="#050807";c.x.beginPath();c.x.roundRect(0,0,300,620,42);c.x.fill();c.x.strokeStyle="rgba(191,240,210,.45)";c.x.lineWidth=4;c.x.stroke();SIL=tex(c)}
- TX.sign=D.n6.map((_,i)=>null);TX.cards=D.c9.map(cardFace);negInit();grainInit()}
+ TX.sign=D.n6.map((_,i)=>null);TX.cards=D.c9.map(cardFace);negInit();coInit();grainInit()}
 /* cartões de categoria do site, redesenhados com os ícones de lá */
 const ICN={wheel:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.2"/><path d="M3.6 10.6h6.3M14.1 10.6h6.3M12 14.2v6.4"/>',layers:'<path d="M12 3.5 21 8l-9 4.5L3 8l9-4.5Z"/><path d="M3 12.2l9 4.5 9-4.5M3 16.2l9 4.5 9-4.5"/>',sparkle:'<path d="M12 3.5c.6 3.6 2 5.4 5.4 6-3.4.6-4.8 2.4-5.4 6-.6-3.6-2-5.4-5.4-6 3.4-.6 4.8-2.4 5.4-6Z"/><path d="M18.5 15c.3 1.6.9 2.4 2.5 2.7-1.6.3-2.2 1-2.5 2.6-.3-1.6-.9-2.3-2.5-2.6 1.6-.3 2.2-1.1 2.5-2.7Z"/>',cpu:'<path d="M7 7h10v10H7zM10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/>',bolt:'<path d="M13 2.5 5 13.5h5.3L10 21.5l8-11.8h-5.3L13 2.5Z"/>',card:'<path d="M3 6h18v12H3zM3 10h18"/>',play:'<circle cx="12" cy="12" r="8.4"/><path d="M10.2 8.6 15.6 12l-5.4 3.4V8.6Z"/>',cap:'<path d="M12 4 21 8.3 12 12.6 3 8.3 12 4Z"/><path d="M7 10.3v4.1c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.1"/><path d="M21 8.3v5.6"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',tag:'<path d="M12.2 3.5H20v7.8l-8.9 8.9-7.8-7.8 8.9-8.9Z"/><circle cx="16.2" cy="7.3" r="1.4"/>',chat:'<path d="M3.5 5h11v8h-6l-3 2.8V13h-2V5Z"/><path d="M17 9h3.5v8h-2v2.8l-3-2.8h-5v-1.5"/>',check:'<circle cx="12" cy="12" r="8.6"/><path d="m8 12.3 2.8 2.8L16 9.6"/>',bottle:'<path d="M10 2.5h4v5c0 2 2 2.6 2 5v9H8v-9c0-2.4 2-3 2-5v-5ZM8 14h8"/>'};
 const CICN=[["wheel","card","bottle","wheel"],["layers","cpu","bolt","layers"],["play","cap","grid","sparkle"]],HERO=["wheel","layers","sparkle"];
@@ -41,7 +42,7 @@ function cardFace(t,i){const w=1080,h=940,c=off(w,h),x=c.x,r=rng(90+i);x.beginPa
 const BG=[ /* t, luz1, x,y,r,a, luz2, x,y,r,a */
  [0,"coral",.15,.7,.5,.10,"teal2",.8,.2,.7,.16],[6,"coral",.55,.5,.75,.24,"teal2",.1,.1,.6,.22],[7.6,"coral",.5,.56,.8,.15,"teal",.8,.4,.8,.18],[10.5,"teal",.62,.5,.95,.52,"coral",.02,.6,.4,.16],[14,"teal2",.7,.42,.7,.62,"coral",.1,.95,.7,.17],[19,"teal",.66,.4,.7,.45,"coral",.05,.9,.6,.12],[21,"g2",.5,.5,.95,.8,"teal",.2,.2,.8,.3],[27,"teal2",.75,.45,.75,.7,"coral",.0,.4,.6,.14],[31.5,"g1",.5,.45,.95,.85,"teal",.8,.25,.7,.25],[36,"coral",.72,.62,.55,.12,"teal2",.2,.2,.8,.4],[38.4,"teal2",.7,.6,.8,.42,"teal2",.15,.3,.7,.35],[40,"g2",.25,.5,.9,.7,"coral",.85,.7,.5,.1],[42.4,"coral",.55,.6,.85,.20,"teal2",.1,.15,.7,.35],[44.6,"coral",.62,.66,.85,.20,"teal2",.15,.3,.7,.42],[46.8,"g2",.5,.42,.9,.85,"coral",.0,.92,.55,.24],[49.4,"g1",.5,.45,.9,.75,"coral",.02,.8,.6,.26],[52,"teal2",.5,.36,.8,.65,"coral",.05,.55,.6,.24],[57,"g1",.65,.5,.9,.8,"coral",.02,.95,.6,.17],[62,"teal2",.4,.5,.8,.45,"coral",.8,.8,.6,.17],[68,"g1",.5,.4,1,.75,"coral",.95,.9,.6,.13],[72,"g0",.5,.4,.9,.85,"coral",.04,.1,.6,.15],[78,"g1",.5,.8,.8,.7,"teal",.08,.05,.8,.42],[83,"g1",.5,.85,.85,.75,"teal",.12,.02,.85,.46]];
 const BGN={};
-function bg(t){const df=(m,q)=>NG?nmix(v=>drift(v*m,q)):drift(t*m,q);let i=0;while(i<BG.length-2&&t>BG[i+1][0])i++;const a=BG[i],b=BG[i+1],k=cl((t-a[0])/(b[0]-a[0])),e=k*k*(3-2*k);const x=bgc.x,w=bgc.width,h=bgc.height;x.globalCompositeOperation="source-over";x.fillStyle=rgba(C.page);x.fillRect(0,0,w,h);x.globalCompositeOperation="lighter";
+function bg(t){const df=(m,q)=>NG?nmix(v=>drift(v*m,q)):CO?cmix(v=>drift(v*m,q)):drift(t*m,q);let i=0;while(i<BG.length-2&&t>BG[i+1][0])i++;const a=BG[i],b=BG[i+1],k=cl((t-a[0])/(b[0]-a[0])),e=k*k*(3-2*k);const x=bgc.x,w=bgc.width,h=bgc.height;x.globalCompositeOperation="source-over";x.fillStyle=rgba(C.page);x.fillRect(0,0,w,h);x.globalCompositeOperation="lighter";
  for(const o of[1,6]){const col=mixc(C[a[o]],C[b[o]],e),px=(lerp(a[o+1],b[o+1],e)+.03*df(1.6,o))*w,py=(lerp(a[o+2],b[o+2],e)+.04*df(1.3,o+3))*h,r=lerp(a[o+3],b[o+3],e)*w,al=lerp(a[o+4],b[o+4],e);const g=x.createRadialGradient(px,py,0,px,py,r);for(let j=0;j<=6;j++){const q=j/6;g.addColorStop(q,rgba(col,al*Math.pow(1-q,1.7)))}x.fillStyle=g;x.fillRect(0,0,w,h)}
  X.save();X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation="source-over";X.globalAlpha=1;X.imageSmoothingQuality="high";X.drawImage(bgc,0,0,W,H);X.restore()}
 /* rastros de longa exposição do retrato do site */
@@ -253,7 +254,7 @@ const PEO=(()=>{const r=rng(41),o=[];const mk=(g,n)=>{for(let i=0;i<n;i++){let a
 const AMB=(()=>{const r=rng(43);return Array.from({length:70},()=>({x:r(),y:r(),z:.3+r()*1.4,p:r()*TAU}))})();
 const GT=[55.6,57.0,58.4];
 function peo(p,t){const g=GT[p.g],e=IO(t,g-.75+p.i*.035,g+.55+p.i*.035);const a=p.a+(t-g)*.16,lx=140+p.lx*1640+26*drift(t*.8,p.ph),ly=lerp(170,300,IO(t,54.7,55.8))+p.ly*lerp(760,310,IO(t,54.7,55.8))+26*drift(t*.7,p.ph+3);const y=Math.sin(a)*p.rad,x=Math.cos(a)*p.rad*1.12,dz=Math.sin(a*2+p.v)*.12;let px=lerp(lx,GX[p.g]+x,e),py=lerp(ly,GY+y*.86,e);
- const b=E(t,52,53.6);if(b<1){const n=NODES[(p.g*3+p.i)%8];setCam({});const q=mp(map6(Math.min(t,52.9)),n[0]+n[2]/2,n[1]+n[3]/2);px=lerp(q[0],px,b);py=lerp(q[1],py,b)}
+ const b=E(t,52,53.6);if(b<1){const q=coPt(p,t);/* as pessoas nascem dos decks da Coops */px=lerp(q[0],px,b);py=lerp(q[1],py,b)}
  return[px,py,lerp(p.lz,1+dz,e),e]}
 const z8=t=>xlerp(1,.118,IO(t,61.75,63.5));
 const SC7={a(t){if(t>63.6)return;const f=1-L(t,62.4,63.4);for(const p of AMB){const z=p.z,x=((p.x+t*.004*z)%1.1-.05)*W,y=p.y*H+18*drift(t*.6,p.p);const q=s7p(x,y,t);dot(q[0],q[1],(z>1.3?7:2.2)*z*q[2],z>1.3?C.teal:C.mint2,(z>1.3?.10:.32)*L(t,52,53.5)*f,2)}},
@@ -267,24 +268,24 @@ const SC7={a(t){if(t>63.6)return;const f=1-L(t,62.4,63.4);for(const p of AMB){co
  w:t=>3.4*Math.max(.7,z8(t)),col:(t,u)=>{let k=0;const m=[.55,.78,1];for(let i=0;i<3;i++){const u0=i?m[i-1]:0;if(u<=m[i]){k=L(t,GT[i]-.1+(u-u0)*1.2,GT[i]+.3+(u-u0)*1.2);break}}return k},front:false};
 
 /* ================= 9 · O conjunto ================= */
-/* na ordem do filme: fundo da esquerda para a direita, volta pela frente (VW, BV, Times) */
-const RM=[{x:-1130,z:440,w:570,d:450},{x:-490,z:440,w:570,d:450},{x:150,z:440,w:570,d:450},{x:790,z:440,w:570,d:450},{x:-900,z:-230,w:600,d:460},{x:-150,z:-230,w:740,d:460},{x:680,z:-230,w:760,d:460}],TIMES=4;
+/* na ordem do filme: fundo da esquerda para a direita, volta pela frente (VW, BV, Coops, Times). A Coops é o último item da lista */
+const RM=[{x:-1130,z:440,w:570,d:450},{x:-490,z:440,w:570,d:450},{x:150,z:440,w:570,d:450},{x:790,z:440,w:570,d:450},{x:-970,z:-230,w:480,d:460},{x:140,z:-230,w:540,d:460},{x:770,z:-230,w:620,d:460},{x:-430,z:-230,w:500,d:460}],TIMES=4;
 const c8=t=>{const e=t-62;const a=.10-.028*e;const d=2230-e*16;const pi=.82;return{x:-Math.sin(a)*d*Math.cos(pi)-80,y:Math.sin(pi)*d+0,z:-Math.cos(a)*d*Math.cos(pi)+120,yaw:a,pitch:pi,cy:386,f:1250}};
 /* recuo de uma vez: a cena 7 inteira vira a sala Times */
 function room4(t){const b=base;base=[1,0,0];setCam(c8(Math.max(t,62)));const r=RM[TIMES],c=P(r.x,70,r.z);base=b;return c}
-function s7p(x,y,t){const z=z8(t);if(z>=.9999)return[x,y,1];const c=room4(t),k=L(t,61.75,63.5),m=IO(t,61.75,63.5);const ax=lerp(960,c[0],m),ay=lerp(540,c[1]-34,m);return[ax+(x-960)*z,ay+(y-520)*z,z]}
-function base8(t){const z=z8(t)/.118;if(z<=1.0001)return[1,0,0];const c=room4(t),m=IO(t,61.75,63.5);const ax=lerp(960,c[0],m),ay=lerp(540,c[1]-34,m);return[z,ax-c[0]*z,ay-(c[1]-34)*z]}
+function s7p(x,y,t){const z=z8(t);if(z>=.9999)return[x,y,1];const c=room4(t),k=L(t,61.75,63.5),m=IO(t,61.75,63.5);const ax=lerp(960,c[0],m),ay=lerp(520,c[1]-34,m);return[ax+(x-960)*z,ay+(y-520)*z,z]}
+function base8(t){const z=z8(t)/.118;if(z<=1.0001)return[1,0,0];const c=room4(t),m=IO(t,61.75,63.5);const ax=lerp(960,c[0],m),ay=lerp(520,c[1]-34,m);return[z,ax-c[0]*z,ay-(c[1]-34)*z]}
 const CARD=[[126,372,540,470],[690,372,540,470],[1254,372,540,470]];
-/* em qual cartão, em qual metade e em qual fatia da largura cada sala se dobra: Wine e GetNinjas dividem a capa do terceiro */
-const MAPC=[[0,0,0,1],[1,0,0,1],[2,0,0,.5],[2,0,.5,1],[0,1,0,1],[1,1,0,1],[2,1,0,1]];
-const foldC=(c,t)=>IO(t,67.75+c*.12,69.05+c*.12),FOLD=(i,t)=>foldC(MAPC[i][0],t);
+/* em qual cartão, em qual metade e em qual fatia da largura cada sala se dobra: Wine e GetNinjas dividem a capa do terceiro; Coops e Volkswagen, a base */
+const MAPC=[[0,0,0,1],[1,0,0,1],[2,0,0,.5],[2,0,.5,1],[0,1,0,1],[1,1,0,1],[2,1,.5,1],[2,1,0,.5]];
+const foldC=(c,t)=>IO(t,67.75+c*.12,69.05+c*.12),FOLD=(i,t)=>foldC(i===7?0:MAPC[i][0],t);/* a Coops cruza na frente do BV: sai antes */
 function roomQuad(i,t){const r=RM[i];const p=(x,z)=>P(r.x+x*r.w/2,0,r.z+z*r.d/2);const q=[p(-1,1),p(1,1),p(1,-1),p(-1,-1)].map(a=>a?[a[0],a[1]]:[-999,-999]);const e=FOLD(i,t);if(e<=0)return q;const[c,h,f0,f1]=MAPC[i],k=CARD[c],xa=k[0]+k[2]*f0,xb=k[0]+k[2]*f1,lift=10*drift(t*.8,c)*0,H0=270,y0=k[1]+(h?H0:0)+lift,y1=k[1]+(h?k[3]:H0)+lift;const d=[[xa,y0],[xb,y0],[xb,y1],[xa,y1]];const fl=Math.sin(Math.PI*e)*90*(h?1:-1);return q.map((a,j)=>[lerp(a[0],d[j][0],e),lerp(a[1],d[j][1],e)+fl*(j<2?.4:1)*.5])}
 const SC8={a(t){if(t<61.75)return;base=base8(t);setCam(c8(t));const ap=L(t,61.8,62.6),ot=1-L(t,67.7,68.3);
   for(let i=-16;i<=16;i++){const p=P(i*150,0,-900),q=P(i*150,0,1500);if(p&&q)seg(p[0],p[1],q[0],q[1],C.mint2,1,.07*ap*ot,0)}for(let i=-6;i<=10;i++){const p=P(-2400,0,i*150),q=P(2400,0,i*150);if(p&&q)seg(p[0],p[1],q[0],q[1],C.mint2,1,.07*ap*ot,0)}
   RM.forEach((r,i)=>{const e=FOLD(i,t);const q=roomQuad(i,t);const lit=i===TIMES?1:L(t,62.5+i*.12,63.2+i*.12);const g=X.createLinearGradient(q[0][0],q[0][1],q[2][0],q[2][1]);g.addColorStop(0,rgba(mixc(C.g0,C.ink2,e),.93*ap));g.addColorStop(1,rgba(mixc(C.ink,C.g1,Math.max(lit*.7,e)),.93*ap));quad(q,g,rgba(C.mint,(.35+.5*lit)*ap),2.2,5);
    const wh=74*(1-L(t,67.6,68.3));if(wh>1){const p=(x,z,y)=>P(r.x+x*r.w/2,y,r.z+z*r.d/2);const face=(a,b,al)=>quad([p(...a,0),p(...b,0),p(...b,wh),p(...a,wh)],rgba(C.mint,al*ap*(.4+.6*lit)),rgba(C.mint,.45*ap*(.5+.5*lit)),1.4,0);face([-1,1],[1,1],.13);face([-1,1],[-1,-1],.08);face([1,1],[1,-1],.08)}})},
  b(t){if(t<61.75)return;base=base8(t);setCam(c8(t));const g=1-easeIO((t-67.55)/.6);if(g>0)RM.forEach((r,i)=>{const e=i===TIMES?1:E(t,62.45+i*.13,63.5+i*.13);if(e<=0)return;const s=e*g,yw=.0;const put=(k,x,z,h,asp,ya=0)=>{const hh=h*s;if(hh>2)device(TX[k],plane(r.x+x,hh/2+6,r.z+z,hh*asp,hh,ya,.42),{n:3,th:k==="wpdp"||k==="vw"||k==="bv"?0:8})};
-   if(i===0)PH3.forEach((k,j)=>put(k,-195+j*130,10+(j%2)*30,235,.455,.14));if(i===1){for(let a=-6;a<=6;a++)for(let b=-3;b<=4;b++){const q=P(r.x+a*42,4+10*Math.sin(a+b+t*2),r.z+b*48);if(q)dot(q[0],q[1],2.2*q[2]*s,C.mint2,.6*s,2)}put("sini",0,0,290,.519,-.12)}if(i===2)put("wpdp",0,20,290,2420/1578,-.1);if(i===3){put("gvp",-150,20,250,.472,.12);put("gne",0,-10,290,.472);put("gn1",150,20,250,.472,-.12)}if(i===5)put("bv",0,10,310,2306/1778,.06);if(i===6)put("vw",0,0,290,2.155,-.1)})},
+   if(i===0)PH3.forEach((k,j)=>put(k,-195+j*130,10+(j%2)*30,235,.455,.14));if(i===1){for(let a=-6;a<=6;a++)for(let b=-3;b<=4;b++){const q=P(r.x+a*42,4+10*Math.sin(a+b+t*2),r.z+b*48);if(q)dot(q[0],q[1],2.2*q[2]*s,C.mint2,.6*s,2)}put("sini",0,0,290,.519,-.12)}if(i===2)put("wpdp",0,20,290,2420/1578,-.1);if(i===3){put("gvp",-150,20,250,.472,.12);put("gne",0,-10,290,.472);put("gn1",150,20,250,.472,-.12)}if(i===5)put("bv",0,10,300,2306/1778,.06);if(i===6)put("vw",0,0,252,2.155,-.1);if(i===7)coMini(r,s,t)})},
  c(t){if(t<62.4)return;const o=67.45;RM.forEach((r,i)=>{base=[1,0,0];setCam(c8(t));const a=63.1+i*.1;if(t<a||t>o+.4)return;const p=P(r.x-r.w/2+14,0,r.z-r.d/2);if(!p)return;X.save();X.globalAlpha=L(t,a,a+.4)*(1-L(t,o,o+.3));setFont("mono",19);const w=X.measureText(D.r8[i]).width+26;X.fillStyle=rgba(C.page,.86);X.beginPath();X.roundRect(p[0]-8,p[1]-30,w,34,8);X.fill();X.fillStyle=rgba(C.mint);X.fillText(D.r8[i],p[0]+5,p[1]-6);X.restore()});
   scrim(960,940,1300,260,.92*L(t,63,63.6)*(1-L(t,67.5,68)));D.n8.forEach((n,i)=>{const a=63.4+i*.5,x=[150,760,1300][i];const w=num(n[0],x,956,196,t,a,a+.8,o);body(n[1],x+8,1020,t,a+.2,o,{s:38,col:C.on})})},
  th(t){base=base8(t);setCam(c8(t));const y=14,p=[[-2600,-560],[-1640,-420],[-1580,60],[-1420,300],[-1130,275],[-810,325],[-490,275],[-170,325],[150,275],[470,325],[790,275],[1130,290],[1290,60],[1210,-250],[1000,-370],[680,-385],[260,-330],[-150,-385],[-560,-330],[-900,-385],[-1300,-420],[-1480,-700],[-900,-960],[600,-1010],[2600,-900]].map(a=>{const q=P(a[0],y,a[1]);return q?[q[0],q[1]]:null}).filter(Boolean);const o=sample(spline(p,12),path());base=[1,0,0];return o},
@@ -293,7 +294,7 @@ const SC8={a(t){if(t<61.75)return;base=base8(t);setCam(c8(t));const ap=L(t,61.8,
 /* ================= 10 · O convite ================= */
 const SC9={a(t){if(t<69.05&&t>=68)SC8.a(t);streaks(t*.1,.12*L(t,68.6,70),.0,1);},
  b(t){if(t<68)return;base=[1,0,0];setCam(c8(t));if(t<69.2)SC8.b(t);base=[1,0,0];
-  D.c9.forEach((_,c)=>{const e=foldC(c,t),a=cl((e-.72)/.26);if(a<=0)return;let up=roomQuad(c,t);if(c===2){const g=roomQuad(3,t);up=[up[0],g[1],g[2],up[3]]}const dn=roomQuad(c+4,t),fy=-7*ease((t-69.6-c*.12)/1.2)*0;const bil=(q,u,v)=>[lerp(lerp(q[0][0],q[1][0],u),lerp(q[3][0],q[2][0],u),v),lerp(lerp(q[0][1],q[1][1],u),lerp(q[3][1],q[2][1],u),v)];
+  D.c9.forEach((_,c)=>{const e=foldC(c,t),a=c===2?cl((e-.88)/.11):cl((e-.72)/.26);if(a<=0)return;let up=roomQuad(c,t);if(c===2){const g=roomQuad(3,t);up=[up[0],g[1],g[2],up[3]]}let dn=roomQuad(c+4,t);if(c===2){const g=roomQuad(7,t);dn=[g[0],dn[1],dn[2],g[3]]}const fy=-7*ease((t-69.6-c*.12)/1.2)*0;const bil=(q,u,v)=>[lerp(lerp(q[0][0],q[1][0],u),lerp(q[3][0],q[2][0],u),v),lerp(lerp(q[0][1],q[1][1],u),lerp(q[3][1],q[2][1],u),v)];
    const s=.574;/* a capa ocupa 57% da altura do cartão */if(e<.999){surf(TX.cards[c],(u,v)=>bil(up,u,v),4,3,{a,src:[0,0,1,s]});surf(TX.cards[c],(u,v)=>bil(dn,u,v),4,3,{a,src:[0,s,1,1-s]})}else{const k=CARD[c],br=1+.012*Math.sin((t-69.3)*.9+c)*L(t,69.3,70.5);const w=k[2]*br,h=k[3]*br;surf(TX.cards[c],(u,v)=>[k[0]+k[2]/2+(u-.5)*w,k[1]+k[3]/2+(v-.5)*h],1,1)}
    /* brilho do anel, como o hover do site, passa pelos três */const g=Math.exp(-Math.pow((t-70.2-c*.5)*2.2,2))+Math.exp(-Math.pow((t-73-c*.35)*2.2,2));if(g>.02){const k=CARD[c];for(const x of[X,G]){x.strokeStyle=rgba(C.mint,g*.9);x.lineWidth=x===G?9:3;x.beginPath();x.roundRect(k[0]-3,k[1]-3,k[2]+6,k[3]+6,23);x.stroke()}}})},
  c(t){line(D.s9[0],122,180,t,69.2,99,{s:94});line(D.s9[1],117,314,t,69.6,99,{k:"serif",s:146,col:C.mint})},
@@ -307,17 +308,19 @@ const SC=[SC1,SC2,SC3,SC4,SC5,SCG,...[SC6,SC7,SC8,SC9].map(late)];
 const TR=[null,[12.3,13.7],[25.0,26.3],[34.5,36.0],[41.7,43.0],[49.3,50.7],[59.8,61.4],[69.8,71.3],[75.6,77.4]];
 const PRE=[0,0,.7,0,.6,.3,.3,.25,.3,0],POST=[0,.6,.5,.6,.5,1.2,.8,6,0,0];
 const fr=(s,t)=>typeof s.front==="function"?s.front(t):s.front;
+/* desenha o fio: p em pontos de tela, co(u) de coral a menta, bd = posição da luz que puxa o fio */
+function strokeThread(p,wd,co,t,bd=-1){X.lineCap=X.lineJoin="round";const M=6;let i0=0;
+ while(i0<N-1){const c=co((i0+M/2)/N);let i1=i0+M;while(i1<N-1&&Math.abs(co((i1+M/2)/N)-c)<.02&&i1-i0<60)i1+=M;i1=Math.min(N-1,i1);const col=mixc(C.coral,C.mint,c);const draw=x=>{x.beginPath();x.moveTo(p[i0*2],p[i0*2+1]);for(let i=i0+1;i<=i1;i++)x.lineTo(p[i*2],p[i*2+1])};draw(G);G.lineCap="butt";G.lineJoin="round";G.strokeStyle=rgba(col,.95);G.lineWidth=wd*2.6;G.stroke();draw(X);X.strokeStyle=rgba(col);X.lineWidth=wd;X.stroke();X.strokeStyle=rgba(mixc(col,C.white,.6),.85);X.lineWidth=wd*.38;X.stroke();i0=i1}
+ /* pulsos que correm pelo fio */
+ const run=(u,len,r)=>{const e0=u*(N-1);if(e0<0||e0>N-1)return;const i=e0|0;for(let j=0;j<len;j++){const n=i-j;if(n<1)break;const x0=p[n*2],y0=p[n*2+1],x1=p[n*2-2],y1=p[n*2-1];seg(x0,y0,x1,y1,C.white,wd*(1-j/len)*1.1,(1-j/len)*.8,3)}dot(p[i*2],p[i*2+1],r,C.white,1,3.4)};
+ if(bd>=0&&bd<1)run(bd,30,11);if(t>1&&(t<6||t>10))for(let j=0;j<2;j++){const v=.22+j*.05,u=(((NG?nph(v):CO?cph(v):t*v)+j*.47)%1+1)%1;run(u,14,wd*.95)}}
 function thread(t,front){let k=0;while(k<9&&t>=T0[k+1])k++;let a=k,b=-1,e=0;for(let i=1;i<TR.length;i++){const r=TR[i];if(r&&t>r[0]&&t<r[1]){a=i;b=i+1;e=L(t,r[0],r[1])}else if(r&&t>=r[1]&&a===i&&k===i){a=i+1}}
  const inFront=b>=0?(e<.5?fr(SC[a],t):fr(SC[b],t)):fr(SC[a],t);if(inFront!==front)return;base=[1,0,0];let p=SC[a].th(t);base=[1,0,0];let q=null;if(b>=0){q=SC[b].th(t);base=[1,0,0];p=morph(p,q,e,.35)}
  const wd=b>=0?lerp(SC[a].w(t),SC[b].w(t),e):SC[a].w(t),ap=1;
  const co=u=>b>=0?lerp(SC[a].col(t,u),SC[b].col(t,u),easeIO(cl(e*1.3-u*.3))):SC[a].col(t,u);
- X.lineCap=X.lineJoin="round";const M=6;let i0=0;
- while(i0<N-1){const c=co((i0+M/2)/N);let i1=i0+M;while(i1<N-1&&Math.abs(co((i1+M/2)/N)-c)<.02&&i1-i0<60)i1+=M;i1=Math.min(N-1,i1);const col=mixc(C.coral,C.mint,c);const draw=x=>{x.beginPath();x.moveTo(p[i0*2],p[i0*2+1]);for(let i=i0+1;i<=i1;i++)x.lineTo(p[i*2],p[i*2+1])};draw(G);G.lineCap="butt";G.lineJoin="round";G.strokeStyle=rgba(col,.95);G.lineWidth=wd*2.6;G.stroke();draw(X);X.strokeStyle=rgba(col);X.lineWidth=wd;X.stroke();X.strokeStyle=rgba(mixc(col,C.white,.6),.85);X.lineWidth=wd*.38;X.stroke();i0=i1}
- /* pulsos que correm pelo fio */
- const bd=SC[a].bead?SC[a].bead(t):-1;const run=(u,len,r)=>{const e0=u*(N-1);if(e0<0||e0>N-1)return;const i=e0|0;for(let j=0;j<len;j++){const n=i-j;if(n<1)break;const x0=p[n*2],y0=p[n*2+1],x1=p[n*2-2],y1=p[n*2-1];seg(x0,y0,x1,y1,C.white,wd*(1-j/len)*1.1,(1-j/len)*.8,3)}dot(p[i*2],p[i*2+1],r,C.white,1,3.4)};
- if(bd>=0&&bd<1)run(bd,30,11);if(t>1&&(t<6||t>10))for(let j=0;j<2;j++){const v=.22+j*.05,u=(((NG?nph(v):t*v)+j*.47)%1+1)%1;run(u,14,wd*.95)}
+ strokeThread(p,wd,co,t,SC[a].bead?SC[a].bead(t):-1);
  if(SC[a].arrow||(b>=0&&SC[b].arrow&&e>.9)){const a1=L(t,77.4,78.2),n=N-1,x=p[n*2],y=p[n*2+1]+0;const bob=0;for(const z of[X,G]){z.strokeStyle=rgba(C.mint,a1);z.lineWidth=z===G?12:6;z.lineCap=z.lineJoin="round";z.beginPath();z.moveTo(x-20,y-20+bob);z.lineTo(x,y+bob);z.lineTo(x+20,y-20+bob);z.stroke()}const k=(t*.75)%1;if(a1>0)dot(960,lerp(985,1034,k),5,C.white,a1*Math.sin(Math.PI*k),4)}}
-function frame(t){t=cl(t,0,DURATION-1e-4);const T=t;if(T>=NEG1)t=T-NSH;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);if(T>=NEG0&&T<NEG1)return frameNeg(T);bg(t);
+function frame(t){t=cl(t,0,DURATION-1e-4);const T=t;if(T>=NEG1)t=T-NSH;if(T>=COB)t-=COSH;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation="source-over";G.setTransform(GS,0,0,GS,0,0);if(T>=NEG0&&T<NEG1)return frameNeg(T);if(T>=COA&&T<COB)return frameCoops(T);bg(t);
  const act=[];for(let i=0;i<10;i++)if(t>=T0[i]-PRE[i]&&t<T0[i+1]+POST[i])act.push(i);
  const reset=()=>{base=[1,0,0];X.setTransform(1,0,0,1,0,0);X.globalAlpha=1};
  for(const i of act){reset();SC[i].a(t)}reset();thread(t,false);const gk=t<9?lerp(1,lerp(.26,1,L(t,8,8.8)),L(t,1.5,5)):1;reset();bloom(gk);for(const i of act){reset();SC[i].b(t)}reset();thread(t,true);reset();bloom(.9*gk);vignette(X);for(const i of act){reset();SC[i].c(t)}reset();if(D.n6&&t>53&&t<56.7)bloom(.6)}
