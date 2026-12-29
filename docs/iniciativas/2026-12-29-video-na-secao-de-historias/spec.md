@@ -79,3 +79,6 @@ No Clarity: quantas pessoas pulam e em que ponto, quantas chegam ao fim e se o c
 - Entra a versão inteira, de 108 s. O corte curto foi oferecido e o Gabriel não respondeu; o botão de pular fica bem visível por isso.
 - A marca da casa de apostas segue coberta nas telas do vídeo.
 - O site abre em inglês por padrão, então o vídeo em inglês é exportado agora. Os textos dentro das telas dos produtos continuam em português.
+- Em janelas baixas, o vídeo fica mais estreito que o conteúdo, para caber inteiro com os controles.
+- "Pular vídeo" fica sobre o canto superior direito do vídeo, e não na barra, para aparecer assim que o vídeo começa. Os outros controles ficam na barra abaixo.
+- Ao pular, o Clarity recebe também a etiqueta `video_pulou_em`, com a faixa do vídeo (`0-25`, `25-50`, `50-75` ou `75-100`).
