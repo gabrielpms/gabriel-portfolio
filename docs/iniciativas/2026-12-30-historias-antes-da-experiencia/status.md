@@ -1,12 +1,12 @@
 # Status
 
-**Etapa atual:** desenvolvimento
+**Etapa atual:** teste
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
 | Especificação | product-manager | concluída | |
-| Front-end | frontend | em andamento | |
-| Teste | qa | pendente | |
+| Front-end | frontend | concluída | |
+| Teste | qa | em andamento | |
 | Publicação | product-manager | pendente | É um teste: só com ok do Gabriel |
 
 ## Histórico
