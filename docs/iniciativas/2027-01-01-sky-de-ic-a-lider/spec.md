@@ -18,8 +18,8 @@ O resto do parágrafo do "Sobre" não muda. "Liderança de design" continua em u
 
 ## Critérios de aceite
 
-- [ ] CA1: textos exatos nos dois idiomas, inclusive trocando o idioma na página.
-- [ ] CA2: "6 anos", anos e cargos das outras empresas iguais aos da `main`.
-- [ ] CA3: sem corte nem quebra estranha em 1440, 768 e 390px.
+- [x] CA1: textos exatos nos dois idiomas, inclusive trocando o idioma na página.
+- [x] CA2: "6 anos", anos e cargos das outras empresas iguais aos da `main`.
+- [x] CA3: sem corte nem quebra estranha em 1440, 768 e 390px.
 
 Participam front-end e QA (`qa.md`).
