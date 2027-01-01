@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/assets/js/medicao-v1.js"></script>
+<script defer src="/assets/js/medicao-v3.js"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -722,8 +722,28 @@ body.qlock{overflow:hidden}
     const hvPode=!!document.createElement("video").canPlayType("video/mp4")&&"IntersectionObserver" in window;
     const hvVoltou=()=>[document.referrer,window.navigation?.activation?.from?.url].some(u=>{try{const x=new URL(u);return x.origin===location.origin&&x.pathname.startsWith("/cases/")}catch(e){return false}});
     const hvVisto=()=>{try{return sessionStorage.getItem("gp-video")==="1"}catch(e){return false}};
-    if(hvPode&&!hvVisto()&&!hvVoltou()&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true;document.getElementById("impacto").classList.add("cena");document.getElementById("hvamb").classList.add("on")}
+    /* atualizar a página é pedir para começar de novo: vale mais que "já viu" e que a origem, que o navegador mantém */
+    const hvAtualizou=performance.getEntriesByType?.("navigation")[0]?.type==="reload";
+    if(hvAtualizou)try{sessionStorage.removeItem("gp-video")}catch(e){}
+    if(hvPode&&!hvVisto()&&(hvAtualizou||!hvVoltou())&&!navigator.connection?.saveData&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(prefers-reduced-data: reduce)").matches){document.getElementById("hv").hidden=false;document.getElementById("hvcards").hidden=true;document.getElementById("impacto").classList.add("cena");document.getElementById("hvamb").classList.add("on")}
     document.getElementById("hvmore").hidden=!hvPode;
+    /* os cartões são bem mais altos que o vídeo: se a atualização troca um pelo outro, a rolagem que o navegador restaura cai no lugar errado. Ao sair com os cartões abertos, guarda onde a pessoa estava: "video" na seção, ou a distância até "Conteúdo" para quem já passou. Quem estava antes dela não precisa */
+    (()=>{
+    const id=i=>document.getElementById(i);let pos=null,parado=false;
+    try{pos=sessionStorage.getItem("gp-pos");sessionStorage.removeItem("gp-pos")}catch(e){}
+    if(!hvAtualizou||id("hv").hidden)pos=null;
+    if(pos&&location.hash==="#impacto")pos="video";
+    history.scrollRestoration=pos?"manual":"auto";
+    addEventListener("pagehide",()=>{history.scrollRestoration="auto";
+     const c=id("conteudo");let p=null;if(pos&&!parado)p=pos;else if(c&&!id("hvcards").hidden&&id("impacto").getBoundingClientRect().top<innerHeight/2){const y=c.getBoundingClientRect().top;p=y<innerHeight*.35?String(y):"video"}
+     try{if(p)sessionStorage.setItem("gp-pos",p);else sessionStorage.removeItem("gp-pos")}catch(e){}});
+    if(!pos)return;
+    /* reaplica enquanto a página monta e muda de altura, até o load ou até a pessoa mexer. "auto" só um pouco depois: no próprio load o Chrome ainda restauraria a rolagem antiga */
+    const vai=()=>{if(parado)return;if(pos==="video")id("hv").scrollIntoView({block:"center",behavior:"instant"});else if(id("conteudo"))scrollBy({top:id("conteudo").getBoundingClientRect().top-pos,behavior:"instant"})};
+    const ro=new ResizeObserver(vai);ro.observe(document.body);
+    ["wheel","touchstart","pointerdown","keydown"].forEach(e=>addEventListener(e,()=>{parado=true},{once:true,passive:true,capture:true}));
+    addEventListener("load",()=>{vai();parado=true;ro.disconnect();setTimeout(()=>{history.scrollRestoration="auto"},300)});
+    })();
     </script>
   </div>
 </section>
