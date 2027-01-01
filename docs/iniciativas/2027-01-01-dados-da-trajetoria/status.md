@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** desenvolvimento
+**Etapa atual:** teste
 
 ## Histórico
 
