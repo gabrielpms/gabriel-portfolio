@@ -1,5 +1,5 @@
 /* Medição de uso: envia ao Clarity só nomes de evento, nunca texto ou dado pessoal.
-   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v2.js e troque a linha nas 16 páginas. */
+   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v3.js e troque a linha nas 16 páginas. */
 (() => {
   const envia = nome => {
     try { if (typeof window.clarity === "function") window.clarity("event", nome); } catch (e) {}
@@ -23,6 +23,8 @@
   ];
   const daHistoria = [
     ["[data-shot]", () => "imagem_ampliada"],
+    ['.cta a[href*="linkedin.com"]', () => "historia_linkedin"],
+    [".cta #copy", () => "historia_email"],
     ["a.nextp", el => "proxima_" + slug(el)]
   ];
   /* a captura roda antes da troca, então aria-pressed ainda mostra o idioma anterior */
