@@ -32,5 +32,5 @@ Participam front-end e QA (`qa.md`).
 
 ## Em aberto com o Gabriel
 
-- Com a SKY como liderança desde 2019, os "6 anos" de liderança podem estar subestimados. Não mudamos o número sem ele.
-- O que veio antes de 2013, para explicar os 19 anos.
+- Resolvido em 2027-01-01: ele foi IC por um tempo na SKY e a liderança conta de 2020, então os "6 anos" ficam. Ver `docs/iniciativas/2027-01-01-sky-de-ic-a-lider`.
+- Antes de 2013: 5 anos em uma software house. Faltam nome, cargo e anos.
