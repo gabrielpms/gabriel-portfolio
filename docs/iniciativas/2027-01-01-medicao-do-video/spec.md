@@ -28,13 +28,13 @@ Nada muda para quem visita. `assets/js/medicao-v3.js` substitui `medicao-v2.js` 
 
 ## Critérios de aceite
 
-- [ ] CA1: assistindo do início ao fim, os cinco eventos novos disparam uma vez cada, na ordem, junto com `video_inicio` e `video_fim`.
-- [ ] CA2: pular, sair da seção ou pausar no meio dispara só as marcas já atingidas.
-- [ ] CA3: salto de posição não conta como tempo assistido; troca de idioma no meio preserva a soma.
-- [ ] CA4: "Rever vídeo" zera a soma e não repete evento já enviado no mesmo carregamento.
-- [ ] CA5: sem o vídeo (volta de história, movimento reduzido ou qualquer caso em que ele não aparece) nenhum evento novo dispara e não há erro.
-- [ ] CA6: os eventos anteriores, do vídeo e do resto do site, seguem iguais e sem duplicar.
-- [ ] CA7: nenhuma mudança visual nem no comportamento do vídeo.
+- [x] CA1: assistindo do início ao fim, os cinco eventos novos disparam uma vez cada, na ordem, junto com `video_inicio` e `video_fim`.
+- [x] CA2: pular, sair da seção ou pausar no meio dispara só as marcas já atingidas.
+- [x] CA3: salto de posição não conta como tempo assistido; troca de idioma no meio preserva a soma.
+- [x] CA4: "Rever vídeo" zera a soma e não repete evento já enviado no mesmo carregamento.
+- [x] CA5: sem o vídeo (volta de história, movimento reduzido ou qualquer caso em que ele não aparece) nenhum evento novo dispara e não há erro.
+- [x] CA6: os eventos anteriores, do vídeo e do resto do site, seguem iguais e sem duplicar.
+- [x] CA7: nenhuma mudança visual nem no comportamento do vídeo.
 
 ## Quem participa
 

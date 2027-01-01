@@ -19,8 +19,8 @@ Ordem: Volkswagen, GetNinjas, Involves Design System, Wine, Zé Delivery, Ferram
 
 ## Critérios de aceite
 
-- [ ] CA1: seguindo "Próxima história" a partir de qualquer página, passa-se pelas 15 uma vez e volta-se à primeira.
-- [ ] CA2: o bloco da Avanade mostra os textos acima nos dois idiomas, sem corte em 1440, 768, 390 e 360px.
-- [ ] CA3: o clique registra `proxima_flutter`.
+- [x] CA1: seguindo "Próxima história" a partir de qualquer página, passa-se pelas 15 uma vez e volta-se à primeira.
+- [x] CA2: o bloco da Avanade mostra os textos acima nos dois idiomas, sem corte em 1440, 768, 390 e 360px.
+- [x] CA3: o clique registra `proxima_flutter`.
 
 Participam front-end e QA (parecer em `qa.md`).
