@@ -1,14 +1,14 @@
 # Status
 
-**Etapa atual:** desenvolvimento
+**Etapa atual:** teste
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
 | Especificação | product-manager | pronta | |
 | Design | designer | não participa | reaproveita componentes |
 | Back-end | backend | não participa | |
-| Front-end | frontend | | |
-| Teste | qa | | |
+| Front-end | frontend | pronto | 15 histórias e medicao-v2.js |
+| Teste | qa | em andamento | |
 | Publicação | product-manager | | |
 
 ## Histórico
