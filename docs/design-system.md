@@ -43,7 +43,7 @@ Título de seção (`.ttl`): linha em serifada itálica seguida do título forte
 | Troca de idioma | `.lang` | Botões com `aria-pressed` |
 | Botão principal e secundário | `.btn`, `.btn.o` | Pílula |
 | Link em pílula | `.golink` | |
-| Convite de contato das histórias | `.panel.paper.cta` | Fim de cada história, antes da próxima; botões próprios para fundo claro |
+| Convite de contato das histórias | `.panel.paper.cta` | Último bloco de cada história, depois da próxima; botões próprios para fundo claro |
 | Cartão de competência | `.ft` em `.feats` | Três colunas |
 | Número de destaque | `.st` em `.stats`, `.kpi` | Número em degradê de branco para menta |
 | Etiquetas | `.chips` | |

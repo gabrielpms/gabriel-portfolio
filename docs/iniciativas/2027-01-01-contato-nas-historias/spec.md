@@ -13,7 +13,7 @@ Quem abre uma história por link direto termina a leitura sem nenhum jeito de fa
 
 ## Comportamento
 
-- Painel novo entre "Aprendizados" (escuro) e "Próxima história" (verde), por isso claro: `section.panel.paper`, classe `cta`, sem `id` de capítulo nem `data-l`, para não entrar no índice nem na barra de progresso.
+- Painel novo como último bloco da página, depois de "Próxima história" (verde), por isso claro: `section.panel.paper`, classe `cta`, sem `id` de capítulo nem `data-l`, para não entrar no índice nem na barra de progresso.
 - Compacto: respiro vertical menor que o de uma seção de capítulo (referência `clamp(44px,5vw,72px)`). Em telas largas, título à esquerda e botões à direita; até 760px, tudo empilhado e alinhado à esquerda, como a "Próxima história", com os dois botões cabendo em 360px de largura.
 - Botão principal abre o LinkedIn em nova aba (`rel="noopener"`). Botão secundário copia o e-mail e mostra "E-mail copiado" por 2,2 s, com aviso para leitor de tela. Se a cópia falhar, o endereço é selecionado e o botão mostra "Selecionado: Ctrl+C", como na inicial.
 - O e-mail fica visível e selecionável, abaixo dos botões.
@@ -39,13 +39,13 @@ LinkedIn e e-mail são os mesmos da página inicial, que já são públicos.
 
 ## Critérios de aceite
 
-- [x] CA1: o painel aparece nas 15 histórias, na posição descrita, com marcação, estilo e texto idênticos.
-- [x] CA2: LinkedIn e e-mail funcionam por clique e por teclado, inclusive quando a cópia falha.
-- [x] CA3: textos certos em português e inglês, inclusive o do botão depois de copiar e a troca de idioma com ele nesse estado.
-- [x] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px.
-- [x] CA5: contraste AA, foco visível e movimento reduzido respeitado.
-- [x] CA6: índice de capítulos, barra de progresso e "Próxima história" iguais a antes.
-- [x] CA7: `historia_linkedin` e `historia_email` disparam uma vez por ação; os demais eventos seguem iguais.
+- [ ] CA1: o painel aparece nas 15 histórias, na posição descrita, com marcação, estilo e texto idênticos.
+- [ ] CA2: LinkedIn e e-mail funcionam por clique e por teclado, inclusive quando a cópia falha.
+- [ ] CA3: textos certos em português e inglês, inclusive o do botão depois de copiar e a troca de idioma com ele nesse estado.
+- [ ] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px.
+- [ ] CA5: contraste AA, foco visível e movimento reduzido respeitado.
+- [ ] CA6: índice de capítulos, barra de progresso e "Próxima história" iguais a antes.
+- [ ] CA7: `historia_linkedin` e `historia_email` disparam uma vez por ação; os demais eventos seguem iguais.
 
 ## Quem participa
 
@@ -64,3 +64,4 @@ Sessões com `historia_linkedin` ou `historia_email` no Clarity, comparadas às 
 
 - O texto retoma o convite da página inicial ("História completa, vamos marcar um café"). É proposta nossa; o Gabriel pode trocar.
 - O PR 64 altera `cases/plots.html` em outros trechos; quem for publicado depois atualiza com a `main`.
+- 2027-01-01: o Gabriel pediu o convite como último bloco da página. Antes ele ficava entre "Aprendizados" e "Próxima história".
