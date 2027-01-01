@@ -10,16 +10,15 @@ Nova etapa no fim de `#tl`, depois da Wine.com.br, com a mesma marcação e a cl
 | --- | --- | --- |
 | Anos | 2008 — 2013 | igual |
 | Empresa | Highlan | igual |
-| Cargo | sem linha de cargo até ele informar | |
-| Texto | Atuei no desenvolvimento de sistemas para os geólogos da Petrobras, em uma software house que prestava serviços à companhia. | I worked on the development of systems for Petrobras geologists, at a software house that provided services to the company. |
+| Cargo | Designer UX/UI | UX/UI Designer |
+| Texto | Desenhei a experiência e a interface de sistemas para os geólogos da Petrobras, em uma software house que prestava serviços à companhia. | I designed the experience and interface of systems for Petrobras geologists, at a software house that provided services to the company. |
 
 Nada mais muda: "19 anos", "6 anos", setores e demais etapas ficam iguais.
 
-## A confirmar com o Gabriel antes de publicar
+## Confirmado pelo Gabriel (2027-01-01)
 
-- Grafia do nome (ele escreveu "highlan").
-- Cargo.
-- Anos: 2008 a 2013 é conta nossa, a partir dos 5 anos e da entrada na Wine em 2013.
+- Nome: Highlan. Cargo: UX/UI.
+- Saiu de lá para entrar na Wine (2013). Com os 5 anos que informou, fica 2008 a 2013.
 
 ## Critérios de aceite
 
