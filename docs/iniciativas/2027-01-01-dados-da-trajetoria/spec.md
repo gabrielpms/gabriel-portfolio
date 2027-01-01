@@ -23,10 +23,10 @@ Os cargos exercidos em cada empresa (linha do tempo, cartões e histórias), com
 
 ## Critérios de aceite
 
-- [ ] CA1: textos exatos nos dois idiomas, inclusive trocando o idioma na página.
-- [ ] CA2: nenhum "IC" associado à SKY no site.
-- [ ] CA3: cargos por empresa iguais aos da `main`.
-- [ ] CA4: sem corte nem mudança de layout em 1440, 768 e 390px.
+- [x] CA1: textos exatos nos dois idiomas, inclusive trocando o idioma na página.
+- [x] CA2: nenhum "IC" associado à SKY no site.
+- [x] CA3: cargos por empresa iguais aos da `main`.
+- [x] CA4: sem corte nem mudança de layout em 1440, 768 e 390px.
 
 Participam front-end e QA (`qa.md`).
 
