@@ -1,6 +1,6 @@
 # Sequência de "Próxima história"
 
-**Origem:** sugestão nossa, que o coordenador entendeu como aceita pelo Gabriel em 2027-01-01. A confirmação vem com o ok para publicar.
+**Origem:** sugestão nossa, aceita pelo Gabriel em 2027-01-01 ("Pode sim").
 
 ## Problema
 

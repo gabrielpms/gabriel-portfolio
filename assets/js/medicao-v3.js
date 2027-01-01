@@ -1,5 +1,5 @@
 /* Medição de uso: envia ao Clarity só nomes de evento, nunca texto ou dado pessoal.
-   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v3.js e troque a linha nas 16 páginas. */
+   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v4.js e troque a linha nas 16 páginas. */
 (() => {
   const envia = nome => {
     try { if (typeof window.clarity === "function") window.clarity("event", nome); } catch (e) {}
@@ -55,4 +55,42 @@
     });
     io.observe(fim);
   }
+
+  /* vídeo da página inicial: se foi visto e quanto dele tocou de verdade. Cada evento, uma vez por carregamento */
+  const video = document.getElementById("hvv"), quadro = document.getElementById("hvq");
+  if (!video || !quadro) return;
+  const enviados = new Set();
+  const umaVez = nome => {
+    if (enviados.has(nome)) return;
+    enviados.add(nome);
+    envia(nome);
+  };
+
+  /* metade do quadro na tela por 1 segundo seguido, com a aba à vista */
+  if ("IntersectionObserver" in window) {
+    let naTela = false, espera = 0;
+    const confere = () => {
+      clearTimeout(espera);
+      if (naTela && !document.hidden) espera = setTimeout(umaVez, 1000, "video_visto");
+    };
+    new IntersectionObserver(itens => {
+      naTela = itens[itens.length - 1].intersectionRatio >= .5;
+      confere();
+    }, { threshold: .5 }).observe(quadro);
+    document.addEventListener("visibilitychange", confere);
+  }
+
+  /* soma só os avanços entre um timeupdate e outro; salto de posição e troca de arquivo só movem o ponto de partida */
+  let assistido = 0, ultimo = 0;
+  const reposiciona = () => { ultimo = video.currentTime; };
+  video.addEventListener("seeking", reposiciona);
+  video.addEventListener("emptied", reposiciona);
+  video.addEventListener("timeupdate", () => {
+    if (!video.seeking) assistido += Math.max(0, video.currentTime - ultimo);
+    reposiciona();
+    if (assistido >= 10) umaVez("video_10s");
+    for (const p of [25, 50, 75]) if (assistido >= video.duration * p / 100) umaVez("video_" + p);
+  });
+  const rever = document.getElementById("hvagain");
+  if (rever) rever.addEventListener("click", () => { assistido = 0; reposiciona(); });
 })();
