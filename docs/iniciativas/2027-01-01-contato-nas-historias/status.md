@@ -1,6 +1,6 @@
 # Status
 
-**Etapa atual:** pronta para publicar
+**Etapa atual:** publicada
 
 | Etapa | Agente | Situação | Observação |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@
 | Back-end | backend | não participa | |
 | Front-end | frontend | pronto | 15 histórias e medicao-v2.js |
 | Teste | qa | aprovado | rodada 2 |
-| Publicação | product-manager | aguarda ok do Gabriel | |
+| Publicação | product-manager | publicada | |
 
 ## Histórico
 
@@ -17,3 +17,4 @@
 - 2027-01-01: QA aprovou na primeira rodada; pull request aberto.
 - 2027-01-01: Gabriel pediu o convite como último bloco; de volta ao front-end.
 - 2027-01-01: QA aprovou a rodada 2, com o convite como último bloco.
+- 2027-01-01: publicada com ok do Gabriel (PR 67) e conferida em produção.
