@@ -39,13 +39,13 @@ LinkedIn e e-mail são os mesmos da página inicial, que já são públicos.
 
 ## Critérios de aceite
 
-- [ ] CA1: o painel aparece nas 15 histórias, na posição descrita, com marcação, estilo e texto idênticos.
-- [ ] CA2: LinkedIn e e-mail funcionam por clique e por teclado, inclusive quando a cópia falha.
-- [ ] CA3: textos certos em português e inglês, inclusive o do botão depois de copiar e a troca de idioma com ele nesse estado.
-- [ ] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px.
-- [ ] CA5: contraste AA, foco visível e movimento reduzido respeitado.
-- [ ] CA6: índice de capítulos, barra de progresso e "Próxima história" iguais a antes.
-- [ ] CA7: `historia_linkedin` e `historia_email` disparam uma vez por ação; os demais eventos seguem iguais.
+- [x] CA1: o painel aparece nas 15 histórias, na posição descrita, com marcação, estilo e texto idênticos.
+- [x] CA2: LinkedIn e e-mail funcionam por clique e por teclado, inclusive quando a cópia falha.
+- [x] CA3: textos certos em português e inglês, inclusive o do botão depois de copiar e a troca de idioma com ele nesse estado.
+- [x] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px.
+- [x] CA5: contraste AA, foco visível e movimento reduzido respeitado.
+- [x] CA6: índice de capítulos, barra de progresso e "Próxima história" iguais a antes.
+- [x] CA7: `historia_linkedin` e `historia_email` disparam uma vez por ação; os demais eventos seguem iguais.
 
 ## Quem participa
 

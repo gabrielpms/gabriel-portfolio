@@ -1,5 +1,36 @@
 # QA
 
+## Rodada 2, 2027-01-01: aprovado
+
+Só a posição mudou: o painel passou a ser o último bloco, depois de "Próxima história". Testado no Chromium o que a posição pode afetar, nas 15 histórias, em comparação com a `main`. Clarity, LinkedIn e Vercel foram simulados.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA1 | passou | Nas 15, a ordem é "Aprendizados", "Próxima história", contato. O commit só moveu linhas, e a marcação do painel é idêntica nas 15 páginas. |
+| CA2 | passou | O Tab segue a ordem visual: "Próxima história", LinkedIn, e-mail, fim da página; Shift+Tab faz o caminho inverso. LinkedIn e cópia funcionam por clique e teclado, inclusive com a cópia recusada ou sem suporte. |
+| CA3 | passou | A troca de idioma durante "E-mail copiado" e "Selecionado: Ctrl+C" traduz o botão, que volta ao texto inicial no idioma certo. |
+| CA4 | passou | 120 combinações (1440, 768, 390 e 360px, PT e EN), rolando até o fim com a animação ligada: painel inteiro na tela, totalmente visível, sem corte nem rolagem lateral. Capturas vistas em banco-bv nas oito combinações, coops em 390px e plots em 360px. |
+| CA5 | passou | Foco visível em `--gd`. Com movimento reduzido, o painel já aparece visível, sem deslocamento nem transição. Contraste não medido de novo: as cores não mudaram desde a rodada 1. |
+| CA6 | passou | Índice, rótulos, ampliação de imagens e posição dos demais painéis iguais aos da `main`. A barra chega a 100% no fim da página, com o rótulo ainda em "Aprendizados". O destino da "Próxima história" não mudou e responde. |
+| CA7 | passou | `historia_fim`, `historia_email`, `historia_linkedin` e `proxima_*` disparam uma vez por ação, e `historia_fim` não se repete ao rolar de volta. |
+
+Nenhum erro de console.
+
+### Falhas
+
+Nenhuma.
+
+### Problemas que já existiam
+
+Nenhum encontrado neste escopo.
+
+### Não testado e por quê
+
+- Chegada dos eventos ao painel do Clarity: rede externa bloqueada. Conferir depois da publicação.
+- Linha em serifada com a Instrument Serif: a fonte externa não carregou, e as capturas usam a fonte substituta.
+- Safari, Firefox e leitor de tela real: não disponíveis no ambiente.
+- Página inicial: fora desta rodada, porque não mudou desde a rodada 1.
+
 ## Rodada 1, 2027-01-01: aprovado
 
 Testado no Chromium, comparando a branch com a `main` nas 15 histórias e na página inicial. Clarity, LinkedIn e Vercel foram simulados.
