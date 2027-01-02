@@ -8,13 +8,13 @@ As 15 histórias só aparecem depois de abrir uma das 3 categorias, e antes dela
 
 ## Solução
 
-Uma faixa curta na seção Histórias (`#impacto`), logo abaixo do palco do vídeo e das categorias, sempre visível, inclusive enquanto o vídeo toca. Três cartões, cada um leva direto à página da história.
+Uma faixa curta na seção Histórias (`#impacto`), entre o vídeo e as categorias, sempre visível. Enquanto o vídeo toca, ela fica logo abaixo dele; depois do vídeo, é a primeira coisa depois do título, com as categorias em seguida. Três cartões, cada um leva direto à página da história.
 
 | Ordem | História | Ângulo | Número | Legenda |
 | --- | --- | --- | --- | --- |
 | 1 | Santander Way (`/cases/santander`) | Liderança em escala | +30% | de transações dos clientes que usam o app. 13 designers em 4 frentes. |
 | 2 | Flutter · PAM (`/cases/flutter`) | Liderança de pessoas | 4,85/5 | de satisfação do time, com 100% de adesão ao PDI. |
-| 3 | Avanade (`/cases/avanade`) | Estruturação de time | ~0% | de turnover em um time de 12 designers, com 2 promoções em 5 meses. |
+| 3 | Avanade (`/cases/avanade`) | Estruturação de time | 12 | designers com processo e PDI em 5 meses, com 2 promoções e quase nenhuma saída. |
 
 Título da faixa: "Com pouco tempo? Comece por estas três." Link do cartão: "Ler a história".
 

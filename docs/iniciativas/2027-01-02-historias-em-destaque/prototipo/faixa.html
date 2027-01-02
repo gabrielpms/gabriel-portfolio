@@ -1,0 +1,52 @@
+<!-- Faixa "três histórias em destaque". Entra em index.html dentro de #impacto > .in, entre #hv e #hvcards. Usa só tokens do site. -->
+
+<!-- CSS: junto do bloco "04 · cases por categoria" -->
+<style>
+/* ===== três histórias em destaque: sempre visíveis, com vídeo ou com categorias ===== */
+.dst{margin-bottom:clamp(28px,3vw,40px);background:rgba(9,13,11,.34);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:background .6s}
+.dst h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2vw,28px);line-height:1.15;color:var(--on);margin:0;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.dstl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dstl li+li{border-left:1px solid var(--line)}
+.dstl a{position:relative;box-sizing:border-box;height:100%;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px;color:inherit;text-decoration:none;transition:background .3s}
+.dstl a:hover{background:rgba(191,240,210,.07)}
+.dstl a:focus-visible{outline:2px solid var(--mint);outline-offset:-4px;border-radius:18px}
+.dsta{grid-column:1/-1;font-size:12px;font-weight:600;line-height:1.3;color:var(--mint2)}
+.dst h4{grid-column:1/-1;margin:3px 0 0;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--on)}
+.dstn{margin-top:12px;font-weight:800;font-size:30px;letter-spacing:-.045em;line-height:1.1;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dstk{margin-top:14px;font-size:13.5px;line-height:1.5;text-wrap:pretty;color:var(--on2)}
+.dstg{grid-column:1/-1;margin-top:14px;font-size:13px;font-weight:600;color:var(--mint)}
+.dstg i{display:inline-block;font-style:normal;margin-left:6px;transition:transform .45s var(--ease)}
+.dstl a:hover .dstg i{transform:translateX(4px)}
+/* com o vídeo, .in perde a margem lateral e o fundo é a luz da cena: a faixa repõe a margem e escurece, para o texto continuar legível nas cenas claras */
+#impacto.cena .dst{margin-top:clamp(36px,4vw,52px);margin-bottom:0;width:calc(100% - 2*var(--pad));max-width:calc(1160px - 2*var(--pad));box-sizing:border-box; margin-inline:auto;background:rgba(9,13,11,.72)}
+/* empilhada: número à esquerda, texto à direita, seta no canto; "Ler a história" continua no nome do link */
+@media (max-width:900px){
+.dst h3{padding:16px 14px 14px}
+.dstl{grid-template-columns:minmax(0,1fr)}
+.dstl li+li{border-left:0;border-top:1px solid var(--line)}
+.dstl a{grid-template-columns:72px minmax(0,1fr) 16px;grid-template-rows:auto auto auto;column-gap:12px;padding:14px 14px 15px}
+.dsta,.dst h4,.dstk{grid-column:2}
+.dstn{grid-column:1;grid-row:1/4;margin:0;font-size:24px;align-self:center}
+.dstk{margin-top:4px;font-size:13px;line-height:1.45}
+.dstg{grid-column:3;grid-row:1/4;align-self:center;margin:0}
+.dstg span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dstg i{margin:0;font-size:16px}
+}
+@media (max-width:560px){.dst h3{font-size:21px}#impacto.cena .dst{margin-top:clamp(36px,4vw,52px);margin-bottom:0;width:calc(100% - 36px)}}
+@media (prefers-reduced-motion:reduce){.dst,.dstl a,.dstg i{transition:none}.dstl a:hover .dstg i{transform:none}}
+</style>
+
+<!-- HTML -->
+<div class="dst" id="destaque">
+  <h3 id="dstH">Com pouco tempo? Comece por estas três.</h3>
+  <ul class="dstl" aria-labelledby="dstH">
+    <li><a href="/cases/santander"><span class="dsta">Liderança em escala</span><h4>Santander Way</h4><b class="dstn">+30%</b><span class="dstk">de transações dos clientes que usam o app. 13 designers em 4 frentes.</span><span class="dstg"><span>Ler a história</span><i aria-hidden="true">→</i></span></a></li>
+    <li><a href="/cases/flutter"><span class="dsta">Liderança de pessoas</span><h4>Flutter · PAM</h4><b class="dstn">4,85/5</b><span class="dstk">de satisfação do time, com 100% de adesão ao PDI.</span><span class="dstg"><span>Ler a história</span><i aria-hidden="true">→</i></span></a></li>
+    <li><a href="/cases/avanade"><span class="dsta">Estruturação de time</span><h4>Avanade</h4><b class="dstn">12</b><span class="dstk">designers com processo e PDI em 5 meses, com 2 promoções e quase nenhuma saída.</span><span class="dstg"><span>Ler a história</span><i aria-hidden="true">→</i></span></a></li>
+  </ul>
+</div>
+
+<!-- Inglês: junto dos outros Object.assign(EN, …) -->
+<script>
+Object.assign(EN,{"Com pouco tempo? Comece por estas três.":"Short on time? Start with these three.","Liderança em escala":"Leadership at scale","Liderança de pessoas":"People leadership","Estruturação de time":"Building a team","de transações dos clientes que usam o app. 13 designers em 4 frentes.":"more transactions from customers who use the app. 13 designers across 4 fronts.","4,85/5":"4.85/5","de satisfação do time, com 100% de adesão ao PDI.":"team satisfaction, with 100% adoption of development plans.","designers com processo e PDI em 5 meses, com 2 promoções e quase nenhuma saída.":"designers with processes and development plans in 5 months, with 2 promotions and almost no turnover.","Ler a história":"Read the story"});
+</script>
