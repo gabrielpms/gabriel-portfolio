@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/assets/js/medicao-v3.js"></script>
+<script defer src="/assets/js/medicao-v4.js"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -457,6 +457,33 @@ table.sp{width:100%;border-collapse:collapse;min-width:640px}
 .catfoot b{color:var(--on);font-weight:600}
 .catcta{color:var(--mint);font-weight:600}
 @media (prefers-reduced-motion:reduce){.catcard{transition:none}}
+/* ===== "Está com pouco tempo?": flutua embaixo, 1 minuto depois do vídeo, e abre três histórias ===== */
+.dst{position:fixed;z-index:55;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(380px,calc(100% - 32px));pointer-events:none;animation:fade .6s both}
+.dst [hidden],.dst[hidden]{display:none}
+.dsts{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.dstp,.dstc{pointer-events:auto;background:var(--ink);border:1px solid var(--line2);box-shadow:0 12px 32px -12px rgba(0,0,0,.5)}
+.dstp{display:flex;width:fit-content;height:44px;margin-left:auto;border-radius:999px}
+.dstb,.dstx{all:unset;box-sizing:border-box;cursor:pointer}
+.dstb{display:flex;align-items:center;gap:10px;padding-left:18px;border-radius:999px;font-size:14px;color:var(--on)}
+.dstb b{padding:6px 13px;border-radius:999px;background:var(--on);color:var(--g0);font-size:13px;font-weight:600;line-height:1.3}
+.dstx{width:44px;display:grid;place-items:center;border-radius:999px;font-size:18px;color:var(--on2)}
+.dstx:hover{color:var(--on)}
+.dstb:focus-visible,.dstx:focus-visible,.dstl a:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+.dstc{border-radius:16px;overflow:hidden}
+.dstc.segura a{pointer-events:none}
+.dsth{display:flex;align-items:stretch;justify-content:space-between;height:40px;padding-left:16px}
+.dst h3{margin:0;align-self:center;font-size:13px;font-weight:600;line-height:1.3;color:var(--on2)}
+.dstl{list-style:none;margin:0;padding:0}
+.dstl li{border-top:1px solid var(--line)}
+.dstl a{padding:9px 16px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:12px;border-radius:12px;color:inherit;text-decoration:none;transition:background .3s}
+.dstl a:hover{background:rgba(191,240,210,.07)}
+.dstn{font-weight:800;font-size:18px;letter-spacing:-.04em;line-height:1;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dstl h4{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--on)}
+.dstk{display:block;font-size:12.5px;line-height:1.35;color:var(--on2)}
+.dstg{color:var(--mint);font-size:15px}
+/* acima do botão "Perguntas" */
+@media (max-width:900px){.dst{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}}
+@media (prefers-reduced-motion:reduce){.dst{animation:none}.dstl a{transition:none}}
 /* vídeo antes dos cartões: o JS mostra .hv e oculta .hvcards. Com .cena, a seção inteira vira a cena: o canvas .hvamb continua as cores do vídeo pelo painel */
 .hvamb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(#0b120e,#0c1d15 60%,#0a110d);transition:opacity 1.1s ease-in-out,visibility 0s 1.1s}
 .hvamb.on{opacity:1;visibility:visible;transition-delay:0s}
@@ -747,6 +774,18 @@ body.qlock{overflow:hidden}
     </script>
   </div>
 </section>
+<p class="dsts" id="dstS" role="status"></p>
+<div class="dst" id="destaque" role="region" aria-label="Três histórias em destaque" hidden>
+  <div class="dstp" id="dstP"><button class="dstb" type="button" id="dstB"><span>Está com pouco tempo?</span><b>Sim</b></button><button class="dstx" type="button" aria-label="Fechar">×</button></div>
+  <div class="dstc" id="dstC" hidden>
+    <div class="dsth"><h3 id="dstH">Comece por estas três</h3><button class="dstx" type="button" id="dstX" aria-label="Fechar">×</button></div>
+    <ul class="dstl" aria-labelledby="dstH">
+      <li><a href="/cases/flutter"><b class="dstn">4,85/5</b><div><h4>Flutter · PAM</h4><span class="dstk">de satisfação do time</span></div><span class="dstg" aria-hidden="true">→</span></a></li>
+      <li><a href="/cases/santander"><b class="dstn">+30%</b><div><h4>Santander Way</h4><span class="dstk">transações de quem usa o app</span></div><span class="dstg" aria-hidden="true">→</span></a></li>
+      <li><a href="/cases/getninjas"><b class="dstn">15%</b><div><h4>GetNinjas</h4><span class="dstk">de ROI estimado em 2 anos</span></div><span class="dstg" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</div>
 
 <div class="qsheet" id="czsheet" role="dialog" aria-modal="true" aria-labelledby="czsH" hidden><div class="qsbg" data-czclose></div><div class="qsp"><div class="qsgrab" aria-hidden="true"></div><button class="qsx" type="button" data-czclose aria-label="Fechar">×</button><div class="qsin"><div class="qah"><span class="eyebrow" id="czsEyebrow"></span><h3 id="czsH"></h3></div><p class="cs-desc" id="czsDesc"></p><div class="cnav" id="czsNav"><div class="czcount"><b id="czsCur">01</b><span>/</span><span id="czsTot">05</span></div><div class="dots" aria-hidden="true"></div><div class="arr"><button type="button" aria-label="Anterior">←</button><button type="button" aria-label="Próximo">→</button></div></div><div class="cs-row" id="czsCases"></div></div></div></div>
 
@@ -1219,7 +1258,8 @@ const BIO_EN={"Liderança":"Leadership","6 anos":"6 years","50+ mentoradas":"50+
 "Comecei desenhando software e apps, passei por Wine, SKY, Handmade, Thoughtworks, Avanade e Involves, e hoje sou Design Manager na Flutter Brazil, liderando designers em vários squads, com IA integrada ao processo do time. No caminho, trabalhei para marcas como Santander, Nubank, Natura e Volkswagen.":"I started out designing software and apps, went through Wine, SKY, Handmade, Thoughtworks, Avanade and Involves, and today I'm a Design Manager at Flutter Brazil, leading designers across several squads, with AI built into how the team works. Along the way I've worked for brands like Santander, Nubank, Natura and Volkswagen.",
 "Lidero perto do time, com a mão no arquivo. Fora das entregas, escrevo, dou palestras e já mentorei mais de 50 designers.":"I lead close to the team, hands on the file. Beyond the work itself, I write, give talks and have mentored more than 50 designers.",
 "Hoje":"Now","Trajetória":"Career","Foco":"Focus","19 anos":"19 years","40+ projetos entregues":"40+ projects delivered","Outcome":"Outcome","Estratégia de produto, Design Ops e IA":"Product strategy, Design Ops and AI",
-"Ver a trajetória completa":"See the full career path","Gabriel Pinheiro palestrando com um microfone, em efeito de longa exposição com rastros de luz coral":"Gabriel Pinheiro speaking with a microphone, in a long-exposure effect with coral light trails","_x":"Gabriel Pinheiro smiling, in a black t-shirt, against a dark background","Liderança estratégica e hands-on.":"Strategic, hands-on leadership.","Times e produtos que assumi dentro de empresas e clientes — da leitura estratégica à execução, liderando squads sêniores sob pressão real.":"Teams and products I took on inside companies and clients — from strategic thinking to execution, leading senior squads under real pressure.","Estratégia e fundação de time.":"Strategy and team foundation.","Áreas e times que precisavam de uma base: processo, sistema e direção construídos do zero, dentro e fora da empresa que fundei.":"Areas and teams that needed a foundation: process, system and direction built from scratch, inside and outside the company I founded.","Comunidade e experimentação.":"Community and experimentation.","Projetos mais autorais: cultura de teste, conteúdo para a comunidade e ferramentas que construí por conta própria.":"More personal projects: a testing culture, content for the community, and tools I built on my own.","Categoria 01":"Category 01","Categoria 02":"Category 02","Categoria 03":"Category 03","Ler as histórias →":"Read the stories →","Categoria 01 · 7 histórias":"Category 01 · 7 stories","Categoria 02 · 6 histórias":"Category 02 · 6 stories","Categoria 03 · 2 histórias":"Category 03 · 2 stories","Avanade · Consultoria":"Avanade · Consulting","De um time sem voz, a um time de consultores.":"From a team with no voice, to a team of consultants.","Um time de 12 designers, distribuído em projetos, sem processo, PDI ou way of working.":"A team of 12 designers, spread across projects, with no process, development plan or way of working.","12 pessoas":"12 people","Até 4h":"Up to 4h","designers alocados em projetos estratégicos para clientes como XP, Ambev, Natura e Hapvida":"designers staffed on strategic projects for clients like XP, Ambev, Natura and Hapvida","nos chamados sobre recuperação de senha, com mais cadastros concluídos e mais depósitos":"in password recovery tickets, with more completed sign-ups and more deposits"};Object.assign(EN,BIO_EN);
+"Ver a trajetória completa":"See the full career path","Gabriel Pinheiro palestrando com um microfone, em efeito de longa exposição com rastros de luz coral":"Gabriel Pinheiro speaking with a microphone, in a long-exposure effect with coral light trails","_x":"Gabriel Pinheiro smiling, in a black t-shirt, against a dark background","Liderança estratégica e hands-on.":"Strategic, hands-on leadership.","Times e produtos que assumi dentro de empresas e clientes — da leitura estratégica à execução, liderando squads sêniores sob pressão real.":"Teams and products I took on inside companies and clients — from strategic thinking to execution, leading senior squads under real pressure.","Estratégia e fundação de time.":"Strategy and team foundation.","Áreas e times que precisavam de uma base: processo, sistema e direção construídos do zero, dentro e fora da empresa que fundei.":"Areas and teams that needed a foundation: process, system and direction built from scratch, inside and outside the company I founded.","Comunidade e experimentação.":"Community and experimentation.","Projetos mais autorais: cultura de teste, conteúdo para a comunidade e ferramentas que construí por conta própria.":"More personal projects: a testing culture, content for the community, and tools I built on my own.","Categoria 01":"Category 01","Categoria 02":"Category 02","Categoria 03":"Category 03","Ler as histórias →":"Read the stories →","Categoria 01 · 7 histórias":"Category 01 · 7 stories","Categoria 02 · 6 histórias":"Category 02 · 6 stories","Categoria 03 · 2 histórias":"Category 03 · 2 stories","Avanade · Consultoria":"Avanade · Consulting","De um time sem voz, a um time de consultores.":"From a team with no voice, to a team of consultants.","Um time de 12 designers, distribuído em projetos, sem processo, PDI ou way of working.":"A team of 12 designers, spread across projects, with no process, development plan or way of working.","12 pessoas":"12 people","Até 4h":"Up to 4h","designers alocados em projetos estratégicos para clientes como XP, Ambev, Natura e Hapvida":"designers staffed on strategic projects for clients like XP, Ambev, Natura and Hapvida","nos chamados sobre recuperação de senha, com mais cadastros concluídos e mais depósitos":"in password recovery tickets, with more completed sign-ups and more deposits"};Object.assign(EN,{"Está com pouco tempo?":"Short on time?","Sim":"Yes","Comece por estas três":"Start with these three","Três histórias em destaque":"Three featured stories","transações de quem usa o app":"transactions from app users","4,85/5":"4.85/5","de satisfação do time":"team satisfaction","de ROI estimado em 2 anos":"estimated ROI over 2 years"});
+Object.assign(EN,BIO_EN);
 const ORIG=new WeakMap(),ATTR=new WeakMap();let lang="pt",busy=false;
 const norm=t=>t.replace(/\s+/g," ").trim();
 function trText(n){const pe=n.parentElement;if(!pe||pe.closest("script,style"))return;
@@ -1391,6 +1431,30 @@ bFull.addEventListener("click",telaCheia);bRever.addEventListener("click",reve);
 document.addEventListener("click",e=>{if(e.target.closest('a[href^="/cases/"]'))lembra()},true);
 addEventListener("pagehide",pausaAuto);
 addEventListener("pageshow",e=>{if(!e.persisted||!ativo)return;if(hvVisto()||hvVoltou())abre("volta");else sinc()});
+})();
+
+/* ===== "Está com pouco tempo?" ===== */
+(()=>{
+const ESPERA=60; /* segundos com a aba à vista, depois do vídeo ou de as categorias aparecerem, sem abrir uma história */
+const $=id=>document.getElementById(id),dst=$("destaque"),hv=$("hv");let s=0,conta=false,antes=null,acabou=hvVoltou();
+try{acabou=acabou||sessionStorage.getItem("gp-tempo")==="1"}catch(e){}
+/* vale para a visita inteira: respondeu, fechou ou abriu uma história */
+const encerra=()=>{acabou=true;clearInterval(relogio);try{sessionStorage.setItem("gp-tempo","1")}catch(e){}};
+const some=()=>{if(dst.contains(document.activeElement))antes?.focus({preventScroll:true});dst.hidden=true;$("dstS").textContent=""};
+const relogio=setInterval(()=>{
+ if(acabou)return clearInterval(relogio);
+ if(!hv.hidden){conta=true;s=0;return}
+ if(document.hidden||!dst.hidden)return;
+ if(!conta){const r=$("catgrid").getBoundingClientRect();conta=r.top<innerHeight&&r.bottom>0;return}
+ if(++s>=ESPERA&&!document.querySelector('[role="dialog"]:not([hidden])')){dst.hidden=false;$("dstS").textContent="Está com pouco tempo?"}
+},1000);
+$("dstB").addEventListener("click",()=>{encerra();$("dstP").hidden=true;$("dstC").hidden=false;/* clique duplo em "Sim" não pode cair na história que surge ali */$("dstC").classList.add("segura");setTimeout(()=>$("dstC").classList.remove("segura"),500);$("dstX").focus({preventScroll:true})});
+dst.querySelectorAll(".dstx").forEach(b=>b.addEventListener("click",()=>{encerra();some()}));
+dst.addEventListener("keydown",e=>{if(e.key==="Escape"){encerra();some()}});
+dst.addEventListener("focusin",e=>{if(!dst.contains(e.relatedTarget))antes=e.relatedTarget});
+$("hvagain").addEventListener("click",()=>{s=0;some()});
+["click","auxclick"].forEach(t=>document.addEventListener(t,e=>{if(e.button<2&&e.target.closest('a[href^="/cases/"]')){encerra();if(!dst.contains(e.target))some()}},true));
+addEventListener("pagehide",()=>{if(acabou)some()});
 })();
 </script>
 <div class="qsheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qsH" hidden><div class="qsbg" data-qclose></div><div class="qsp"><div class="qsgrab" aria-hidden="true"></div><button class="qsx" type="button" data-qclose aria-label="Fechar">×</button><div class="qsin"><div class="qah"><span class="eyebrow">Perguntas frequentes</span><h3 id="qsH">O que costumam me perguntar.</h3></div>
