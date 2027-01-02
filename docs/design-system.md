@@ -47,6 +47,7 @@ Título de seção (`.ttl`): linha em serifada itálica seguida do título forte
 | Cartão de competência | `.ft` em `.feats` | Três colunas |
 | Número de destaque | `.st` em `.stats`, `.kpi` | Número em degradê de branco para menta |
 | Etiquetas | `.chips` | |
+| Pergunta flutuante | `.dst` | Pílula de 44px (`.dstp`) no canto inferior direito, acima de "Perguntas" no celular; "Sim" abre a caixa de três linhas (`.dstc`, `.dstl`) no lugar. Fundo sólido em `--ink`, para servir sobre seções claras e escuras |
 | Abas | `.tabs` | Item ativo com `aria-selected` |
 | Cartão de conteúdo | `.it` em `.grid3` | Sobre painel claro |
 | Colunas de liderança | `.ldg`, `.ldc` | Quatro colunas separadas por linha |

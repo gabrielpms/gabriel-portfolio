@@ -20,7 +20,10 @@ O nome do evento carrega o detalhe, porque o Clarity conta eventos por nome. `<s
 | Evento | Onde | Quando dispara |
 | --- | --- | --- |
 | `categoria_1`, `categoria_2`, `categoria_3` | inicial | clique no cartão da categoria (`.catcard`, `data-cat` começa em 0) |
-| `cartao_<slug>` | inicial | clique em link para `/cases/<slug>` |
+| `cartao_<slug>` | inicial | clique em link para `/cases/<slug>`, fora da faixa "Está com pouco tempo?" |
+| `pouco_tempo_visto` | inicial | a pergunta "Está com pouco tempo?" surge, uma vez por carregamento |
+| `pouco_tempo_sim` | inicial | responde "Sim" e vê as três histórias |
+| `destaque_<slug>` | inicial | clique em uma das três histórias da faixa |
 | `depoimentos_aberto` | inicial | clique em `#tbtn` |
 | `perguntas_celular` | inicial | clique em `.qafab` (o `top_questions_click` do outro botão não muda) |
 | `conteudo_livro`, `conteudo_palestra`, `conteudo_podcast`, `conteudo_artigo` | inicial | clique em `a.it`, conforme a aba selecionada |
@@ -31,6 +34,8 @@ O nome do evento carrega o detalhe, porque o Clarity conta eventos por nome. `<s
 | `imagem_ampliada` | histórias | clique em `[data-shot]` |
 | `proxima_<slug>` | histórias | clique em `a.nextp`, com o slug do destino |
 | `idioma_pt`, `idioma_en` | todas | clique no idioma que ainda não está ativo |
+
+Em 2027-01-02, `medicao-v4.js` acrescentou `pouco_tempo_visto`, `pouco_tempo_sim` e `destaque_<slug>` (iniciativa `2027-01-02-historias-em-destaque`).
 
 Clique com o botão do meio em link conta como clique. Se o Clarity estiver bloqueado ou falhar, o site funciona igual, sem erro no console.
 

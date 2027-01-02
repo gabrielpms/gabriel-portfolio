@@ -1,5 +1,5 @@
 /* Medição de uso: envia ao Clarity só nomes de evento, nunca texto ou dado pessoal.
-   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v4.js e troque a linha nas 16 páginas. */
+   /assets/ tem cache de um ano: para mudar algo aqui, crie medicao-v5.js e troque a linha nas 16 páginas. */
 (() => {
   const envia = nome => {
     try { if (typeof window.clarity === "function") window.clarity("event", nome); } catch (e) {}
@@ -10,6 +10,8 @@
   /* [seletor, nome do evento]; vale a primeira linha que combinar com o clique */
   const daInicial = [
     [".catcard", el => "categoria_" + (+el.dataset.cat + 1)],
+    ["#dstB", () => "pouco_tempo_sim"],
+    [".dstl a", el => "destaque_" + slug(el)], /* antes da regra geral: senão, contaria como cartao_ */
     ['a[href^="/cases/"]', el => "cartao_" + slug(el)],
     ["#tbtn", () => "depoimentos_aberto"],
     [".qafab", () => "perguntas_celular"],
@@ -45,6 +47,13 @@
   };
   document.addEventListener("click", aoClicar, true);
   document.addEventListener("auxclick", aoClicar, true);
+
+  const faixa = document.getElementById("destaque");
+  if (faixa) new MutationObserver((_, mo) => {
+    if (faixa.hidden) return;
+    mo.disconnect();
+    envia("pouco_tempo_visto");
+  }).observe(faixa, { attributes: true, attributeFilter: ["hidden"] });
 
   const fim = historia && document.getElementById("aprendizados");
   if (fim && "IntersectionObserver" in window) {
