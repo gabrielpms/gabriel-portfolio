@@ -1,5 +1,27 @@
 # QA
 
+## Rodada 2, 2027-01-02: aprovado com ressalva
+
+Reteste só das duas correções e dos acionamentos da pílula e da lista, em 1440 e 390, em português (commit `a210372`). O resto vale da rodada 1.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA2 | passou | As três linhas abrem a história certa por mouse em 1440 e por toque em 390. Pelo teclado, retestada a primeira linha |
+| CA5 | passou | O clique e o toque 25px à esquerda da pílula agora abrem a categoria que está atrás |
+| CA6 | passou | Um evento por linha aberta |
+
+"Sim", os dois ×, Enter, Espaço e Esc funcionam. O × da lista responde mesmo durante a trava de 500 ms, com uso normal.
+
+### Falhas
+
+| Gravidade | Problema e como reproduzir | Responsável |
+| --- | --- | --- |
+| média | O clique duplo em "Sim" não abre mais GetNinjas, mas o segundo toque atravessa a lista travada e aciona o que está atrás. Em 390x844, com a categoria 03 atrás da pílula, dois toques seguidos em "Sim" abrem o painel dela e registram `categoria_3`. Reproduzido com intervalos de 0, 80, 200 e 400 ms. Em 1440, o segundo clique também chega à página, mas ali não havia botão nem link atrás. Causa: `.dstc.segura` tira os cliques da caixa inteira; tirá-los só dos links (`.dstc.segura a`) faria a caixa absorver o toque | frontend |
+
+### Não testado e por quê
+
+Nada novo além do que consta na rodada 1.
+
 ## Rodada 1, 2027-01-02: reprovado
 
 Chromium, com relógio simulado, serviços externos bloqueados e Clarity simulado. O vídeo foi uma versão curta em WebM (12 s), porque o navegador de teste não toca MP4.
