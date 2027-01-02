@@ -10,6 +10,8 @@ Protótipo: `prototipo/faixa.html` (CSS, HTML e entradas do `EN`). Injetado numa
 - **Lugar:** dentro de `#impacto > .in`, entre `#hv` e `#hvcards`, para aparecer durante o vídeo e antes das categorias depois dele (ajuste do PM: abaixo das categorias ela ficava a 1.850px do topo no celular).
 - **Reaproveitado:** tokens, `.cena`, linhas finas, serifada dos títulos de cartão, seta. **Novo:** `.dst`, porque `.catcard` e `.cs-card` são cartões altos e soltos. Se aprovado, entra no design system como "Faixa de destaque".
 
+- **Pergunta antes das histórias** (pedido do Gabriel, 2027-01-02): fechada, a faixa tem só a pergunta, uma linha de apoio e o botão "Sim" (78px em 390). "Sim" abre os cartões no mesmo lugar; "Fechar", em contorno, volta à pergunta. Não há botão "Não": quem não tem pressa segue a página.
+
 ## Responsividade
 
 | Largura | Comportamento |
@@ -18,7 +20,7 @@ Protótipo: `prototipo/faixa.html` (CSS, HTML e entradas do `EN`). Injetado numa
 | Até 900px | Três linhas: número, texto e seta. "Ler a história" fica só para leitor de tela, para encurtar a faixa |
 | Até 560px | Título em 21px; margem lateral de 18px durante o vídeo |
 
-Altura da faixa: 428px em 390, 453px em 360, 337px em 768 e 265px em 1440. Cada linha inteira é o link (mínimo de 92px de altura).
+Altura da faixa aberta: 449px em 390, 468px em 360, 355px em 768 e 275px em 1440. Cada linha inteira é o link (mínimo de 92px de altura).
 
 ## Estados
 
@@ -36,7 +38,10 @@ Sem vídeo, com hover, no ponto mais claro do painel: legenda 5,0:1, ângulo 5,3
 
 | Português | Inglês |
 | --- | --- |
-| Com pouco tempo? Comece por estas três. | Short on time? Start with these three. |
+| Está com pouco tempo? | Short on time? |
+| Mostro 3 histórias para começar. | I'll show you 3 stories to start with. |
+| Comece por estas três. | Start with these three. |
+| Sim / Fechar | Yes / Close |
 | Liderança em escala | Leadership at scale |
 | Liderança de pessoas | People leadership |
 | Estruturação de time | Building a team |
