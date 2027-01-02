@@ -10,13 +10,15 @@ As 15 histórias só aparecem depois de abrir uma das 3 categorias, e antes dela
 
 Uma faixa curta na seção Histórias (`#impacto`), entre o vídeo e as categorias, com a pergunta sempre visível. Enquanto o vídeo toca, ela fica logo abaixo dele; depois do vídeo, é a primeira coisa depois do título, com as categorias em seguida. Três cartões, cada um leva direto à página da história.
 
-| Ordem | História | Ângulo | Número | Legenda |
-| --- | --- | --- | --- | --- |
-| 1 | Santander Way (`/cases/santander`) | Liderança em escala | +30% | de transações dos clientes que usam o app. 13 designers em 4 frentes. |
-| 2 | Flutter · PAM (`/cases/flutter`) | Liderança de pessoas | 4,85/5 | de satisfação do time, com 100% de adesão ao PDI. |
-| 3 | Avanade (`/cases/avanade`) | Estruturação de time | 12 | designers com processo e PDI em 5 meses, com 2 promoções e quase nenhuma saída. |
+| Ordem | História | Número | Legenda |
+| --- | --- | --- | --- |
+| 1 | Santander Way (`/cases/santander`) | +30% | transações de quem usa o app |
+| 2 | Flutter · PAM (`/cases/flutter`) | 4,85/5 | de satisfação do time |
+| 3 | Avanade (`/cases/avanade`) | 12 | designers com processo e PDI |
 
-**Pergunta antes das histórias** (Gabriel, 2027-01-02: "as opções deveriam aparecer se o usuário responder que está com pouco tempo"). Fechada, a faixa mostra "Está com pouco tempo?", "Mostro 3 histórias para começar." e o botão "Sim". Ao tocar, abre no lugar com o título "Comece por estas três." e o botão vira "Fechar". Quem não está com pressa segue sem responder. Link do cartão: "Ler a história".
+**Pergunta antes das histórias** (Gabriel, 2027-01-02: "as opções deveriam aparecer se o usuário responder que está com pouco tempo"). Fechada, é uma pílula centralizada: "Está com pouco tempo?" e "Sim". Ao tocar, abre no lugar com o título "Comece por estas três" e um × para fechar. Quem não está com pressa segue sem responder.
+
+**Tamanho** (Gabriel, 2027-01-02: "achei um pouco grande", sobre a versão anterior): em 390px, 44px fechada (antes 78) e cerca de 206px aberta (antes 449).
 
 Os números vêm das páginas das histórias; nenhum dado novo.
 
