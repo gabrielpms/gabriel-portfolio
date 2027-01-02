@@ -1,6 +1,6 @@
 # Três histórias em destaque na página inicial
 
-**Pedido do Gabriel:** em 2027-01-01 pediu uma proposta de 3 histórias de liderança para destacar. Em 2027-01-02: "Como isso ficaria no site?". A seleção ainda não foi confirmada por ele.
+**Pedido do Gabriel:** em 2027-01-01 pediu uma proposta de 3 histórias de liderança para destacar. Em 2027-01-02: "Como isso ficaria no site?". 
 
 ## Problema
 
@@ -12,9 +12,11 @@ Uma faixa curta na seção Histórias (`#impacto`), entre o vídeo e as categori
 
 | Ordem | História | Número | Legenda |
 | --- | --- | --- | --- |
-| 1 | Santander Way (`/cases/santander`) | +30% | transações de quem usa o app |
-| 2 | Flutter · PAM (`/cases/flutter`) | 4,85/5 | de satisfação do time |
-| 3 | Avanade (`/cases/avanade`) | 12 | designers com processo e PDI |
+| 1 | Flutter · PAM (`/cases/flutter`) | 4,85/5 | de satisfação do time |
+| 2 | Santander Way (`/cases/santander`) | +30% | transações de quem usa o app |
+| 3 | GetNinjas (`/cases/getninjas`) | 15% | de ROI estimado em 2 anos |
+
+Seleção e ordem do Gabriel (2027-01-02): "Coloque Flutter, Santander e GetNinjas". Ele não disse qual Flutter; ficou a PAM, que já estava no protótipo que ele viu.
 
 **Pergunta antes das histórias** (Gabriel, 2027-01-02: "as opções deveriam aparecer se o usuário responder que está com pouco tempo"). Fechada, é uma pílula centralizada: "Está com pouco tempo?" e "Sim". Ao tocar, abre no lugar com o título "Comece por estas três" e um × para fechar. Quem não está com pressa segue sem responder.
 
