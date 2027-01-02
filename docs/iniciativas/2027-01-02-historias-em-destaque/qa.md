@@ -1,5 +1,23 @@
 # QA
 
+## Rodada 3, 2027-01-02: aprovado
+
+Reteste só do clique duplo em "Sim" e de um clique depois da trava (commit `9f7c1e4`). O resto vale das rodadas 1 e 2.
+
+| Critério | Resultado | O que foi observado |
+| --- | --- | --- |
+| CA2 | passou | Depois da trava, a linha do GetNinjas abre a história, por mouse em 1440 e por toque em 390 |
+| CA5 | passou | Dois toques em "Sim" em 390, com a categoria 03 atrás, e dois cliques em 1440, com intervalos de 0, 80, 200 e 400 ms: a lista fica aberta, a caixa absorve o segundo, e nenhuma história ou categoria abre |
+| CA6 | passou | O clique duplo registra só `pouco_tempo_sim` |
+
+### Falhas
+
+Nenhuma. As das rodadas 1 e 2 estão corrigidas.
+
+### Não testado e por quê
+
+O mesmo da rodada 1.
+
 ## Rodada 2, 2027-01-02: aprovado com ressalva
 
 Reteste só das duas correções e dos acionamentos da pílula e da lista, em 1440 e 390, em português (commit `a210372`). O resto vale da rodada 1.

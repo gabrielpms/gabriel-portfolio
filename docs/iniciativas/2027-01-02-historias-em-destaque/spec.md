@@ -45,9 +45,9 @@ Os números vêm das páginas das histórias; nenhum dado novo.
 
 ## Critérios de aceite
 
-- [ ] CA1: a pergunta segue todas as regras de "Quando aparece".
-- [ ] CA2: cada cartão abre a história certa, por mouse, toque e teclado, e conserva o idioma.
-- [ ] CA3: números iguais aos das páginas das histórias, nos dois idiomas.
-- [ ] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px; contraste mínimo de 4,5:1.
-- [ ] CA5: a pergunta não muda a rolagem nem o foco; vídeo, categorias, painel e eventos existentes funcionam como antes.
-- [ ] CA6: a exibição da pergunta, o "Sim" e o clique em cada cartão têm evento próprio de medição (arquivo de medição com nome novo).
+- [x] CA1: a pergunta segue todas as regras de "Quando aparece".
+- [x] CA2: cada cartão abre a história certa, por mouse, toque e teclado, e conserva o idioma.
+- [x] CA3: números iguais aos das páginas das histórias, nos dois idiomas.
+- [x] CA4: sem corte nem rolagem lateral em 1440, 768, 390 e 360px; contraste mínimo de 4,5:1.
+- [x] CA5: a pergunta não muda a rolagem nem o foco; vídeo, categorias, painel e eventos existentes funcionam como antes.
+- [x] CA6: a exibição da pergunta, o "Sim" e o clique em cada cartão têm evento próprio de medição (arquivo de medição com nome novo).
